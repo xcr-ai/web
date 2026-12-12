@@ -1,0 +1,33 @@
+name: Fix web asset paths
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make dinosaur and favicon paths relative
+        run: |
+          python3 <<'PY'
+          for name in ('index.html','404.html'):
+              try:
+                  with open(name,encoding='utf-8') as f:
+                      text=f.read()
+              except FileNotFoundError:
+                  continue
+              for asset in ('manga-avatar.jpg','favicon.png','favicon.ico','apple-touch-icon.png'):
+                  text=text.replace('/'+asset,asset)
+              with open(name,'w',encoding='utf-8') as f:
+                  f.write(text)
+          print('asset paths fixed')
+          PY
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Use relative dinosaur and favicon paths"
+          git push
