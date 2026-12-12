@@ -1,0 +1,40 @@
+name: Adjust web layout to academic style
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  adjust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep saturated blue academic layout
+        run: |
+          python3 <<'PY'
+          import re
+          css='''<style id="kyoryu-academic-layout">
+          nav{border-bottom:3px solid #111111}
+          .hero{border-bottom:3px solid #111111}
+          .hero-visual img,.hero img{border:3px solid #111111;border-radius:20px;box-shadow:8px 8px 0 #111111;background:#ffffff}
+          .btn{border:3px solid #111111;box-shadow:4px 4px 0 #111111}
+          .card,.price-card,.plan,details{border:3px solid #111111;border-radius:18px;box-shadow:5px 5px 0 #111111}
+          </style>'''
+          guard='''<script id="kyoryu-switch-guard">(function(){function ensure(){if(document.getElementById('kyoryu-switch'))return;var n=document.createElement('nav');n.id='kyoryu-switch';n.setAttribute('aria-label','Site switcher');n.style.cssText='display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;background:#dbeafe;border-bottom:3px solid #1a1a2e;font-family:sans-serif;font-weight:800;position:relative;z-index:9999';n.innerHTML='<a href="https://kyoryustudio.com/" style="background:#ffffff;color:#1a1a2e;border:2px solid #1a1a2e;border-radius:999px;padding:5px 16px;text-decoration:none;box-shadow:2px 2px 0 #1a1a2e">🎓 学術支援</a><a href="https://web.kyoryustudio.com/" aria-current="page" style="background:#93c5fd;color:#1a1a2e;border:2px solid #1a1a2e;border-radius:999px;padding:5px 16px;text-decoration:none;box-shadow:2px 2px 0 #1a1a2e">💻 Web・AI支援</a>';document.body.insertBefore(n,document.body.firstChild);}ensure();new MutationObserver(ensure).observe(document.body,{childList:true});})();</script>'''
+          with open('index.html',encoding='utf-8') as f:
+              text=f.read()
+          text=re.sub(r'<style id="kyoryu-academic-layout">.*?</style>','',text,flags=re.S)
+          text=text.replace('</head>',css+'</head>',1)
+          if 'kyoryu-switch-guard' not in text:
+              text=text.replace('</body>',guard+'</body>',1)
+          with open('index.html','w',encoding='utf-8') as f:
+              f.write(text)
+          print('adjusted web layout')
+          PY
+      - name: Commit adjustment
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Match academic layout in blue and guard switcher"
+          git push
