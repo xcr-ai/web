@@ -1,0 +1,51 @@
+name: Single switch v2 web
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Single button beside language mobile row
+        run: |
+          rm -f .github/workflows/switch-single.yml
+          python3 <<'PY'
+          import re
+          css='''<style id="kyoryu-single-style">
+          #kyoryu-switch{display:none!important}
+          body{padding-top:0!important}
+          nav:not(#kyoryu-switch),header{top:0!important}
+          html{scroll-padding-top:90px!important}
+          #kyoryu-single{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;background:#facc15;color:#111!important;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0}
+          @media(max-width:700px){
+          nav:not(#kyoryu-switch),header{flex-wrap:nowrap!important;gap:5px!important;padding-left:8px!important;padding-right:8px!important;justify-content:space-between!important}
+          nav>*{min-width:0!important}
+          nav a,nav button,nav select{font-size:11px!important;white-space:nowrap!important;padding-left:6px!important;padding-right:6px!important}
+          nav>a:first-child{font-size:13px!important;gap:4px!important;padding-left:0!important;order:1}
+          nav>a:first-child img{width:28px!important;height:28px!important}
+          #kyoryu-single{padding:6px 7px!important;font-size:11px!important;order:2}
+          nav>*:nth-child(2){order:3}
+          }
+          </style>'''
+          script='''<script id="kyoryu-single-script">document.addEventListener('DOMContentLoaded',function(){if(document.getElementById('kyoryu-single'))return;var a=document.createElement('a');a.id='kyoryu-single';a.href='https://kyoryustudio.com/';a.textContent='\U0001f393 \u5b66\u8853\u652f\u63f4';var lang=[...document.querySelectorAll('button,select,a')].find(function(e){return /\u65e5\u672c\u8a9e|English/.test(e.textContent)});var target=lang||[...document.querySelectorAll('a,button')].find(function(e){return e.textContent.includes('\u7121\u6599\u898b\u7a4d\u3082\u308a')});if(target&&target.parentNode){target.parentNode.insertBefore(a,target.nextSibling)}else{document.querySelector('nav,header').appendChild(a)}});</script>'''
+          for name in ('index.html','404.html'):
+              try:
+                  with open(name,encoding='utf-8') as f: text=f.read()
+              except FileNotFoundError:
+                  continue
+              text=re.sub(r'<nav id="kyoryu-switch".*?</nav>','',text,flags=re.S)
+              text=re.sub(r'<style id="kyoryu-single-style">.*?</style>',css,text,flags=re.S)
+              text=re.sub(r'<script id="kyoryu-single-script">.*?</script>',script,text,flags=re.S)
+              if 'kyoryu-single-style' not in text: text=text.replace('</head>',css+'</head>')
+              if 'kyoryu-single-script' not in text: text=text.replace('</body>',script+'</body>')
+              with open(name,'w',encoding='utf-8') as f: f.write(text)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Place single switch button in mobile header row"
+          git push
