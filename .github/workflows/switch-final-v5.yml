@@ -1,0 +1,32 @@
+name: switch-final-v5
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/switch-final-v5.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch index
+        run: |
+          python3 - <<'PY'
+          import re,pathlib
+          p=pathlib.Path('index.html');s=p.read_text(encoding='utf-8')
+          s=re.sub(r'<style id="kyoryu-single-style">.*?</style>','',s,flags=re.S)
+          s=re.sub(r'<script id="kyoryu-single-script">.*?</script>','',s,flags=re.S)
+          css="#kyoryu-switch{display:none!important}.kyoryu-group{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}#kyoryu-single,.kyoryu-lang-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:36px!important;box-sizing:border-box!important;padding:0 14px!important;border:1.5px solid #111!important;border-radius:999px!important;background:#fff!important;color:#111!important;font-family:inherit!important;font-size:13px!important;font-weight:700!important;line-height:1!important;text-decoration:none!important;white-space:nowrap!important;flex:0 0 auto!important;cursor:pointer;box-shadow:none!important}@media(max-width:700px){#kyoryu-single,.kyoryu-lang-btn{height:32px!important;padding:0 9px!important;font-size:11px!important}header nav,nav{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:6px!important;padding-left:8px!important;padding-right:8px!important;overflow:visible!important}header nav a:not(#kyoryu-single):not([href*='contact']):not([href*='#contact']):not(.kyoryu-logo){display:none!important}.kyoryu-logo{font-size:13px!important;white-space:nowrap!important;flex:0 1 auto!important;min-width:0!important;gap:4px!important}.kyoryu-logo *{font-size:13px!important}.kyoryu-logo img{width:26px!important;height:26px!important}header nav a[href*='contact']{height:32px!important;padding:0 9px!important;font-size:11px!important;display:inline-flex!important;align-items:center!important;box-sizing:border-box!important;white-space:nowrap!important;flex:0 0 auto!important}header nav a[href*='contact'] *{font-size:11px!important}}"
+          js="(function(){function vis(e){var r=e.getBoundingClientRect();return r.width>0&&r.height>0}function run(){document.querySelectorAll('#kyoryu-switch').forEach(function(e){e.remove()});document.querySelectorAll('footer a').forEach(function(e){var t=(e.textContent||'').trim();if(/^(学術支援サイト|Web・AI支援サイト|学術支援|Web・AI支援)$/.test(t))e.remove()});if(document.getElementById('kyoryu-single'))return;var nav=document.querySelector('header nav')||document.querySelector('nav')||document.querySelector('header');if(!nav)return;Array.prototype.slice.call(nav.querySelectorAll('a,button')).forEach(function(e){var t=(e.textContent||'').trim();if(/Web・AI支援|学術支援|学術サイト/.test(t)&&t.indexOf('無料見積もり')<0&&t.indexOf('恐竜')<0){var li=e.closest('li');(li||e).remove()}});var els=Array.prototype.slice.call(nav.querySelectorAll('a,button,select'));var lang=null,est=null;els.forEach(function(e){var t=(e.textContent||'').trim();if(t.indexOf('恐竜スタジオ')>=0)e.classList.add('kyoryu-logo');if(!lang&&vis(e)&&/(日本語|English|中文|한국어)/.test(t)&&t.length<20)lang=e;if(!est&&vis(e)&&t.indexOf('無料見積もり')>=0)est=e});if(lang)lang.classList.add('kyoryu-lang-btn');var a=document.createElement('a');a.id='kyoryu-single';a.href='https://kyoryustudio.com/';a.textContent='学術支援';if(lang){lang.after(a)}else if(est){var w=document.createElement('span');w.className='kyoryu-group';est.before(w);w.appendChild(a);w.appendChild(est);if(window.innerWidth<=700)w.style.setProperty('margin-left','auto','important')}else{nav.appendChild(a)}var par=a.parentElement;if(par){par.style.setProperty('display','flex','important');par.style.setProperty('align-items','center','important');par.style.setProperty('flex-wrap','nowrap','important');par.style.setProperty('gap','6px','important')}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();"
+          block='<style id="kyoryu-single-style">'+css+'</style><script id="kyoryu-single-script">'+js+'</script>'
+          s=s.replace('</body>',block+'</body>',1) if '</body>' in s else s+block
+          p.write_text(s,encoding='utf-8')
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add index.html
+          git diff --cached --quiet || git commit -m "style: fix switch button placement v5"
+          git push
