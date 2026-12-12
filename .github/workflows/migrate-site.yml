@@ -1,0 +1,108 @@
+name: Migrate web site to Pages
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch public site and inject switcher
+        run: |
+          python3 <<'PY'
+          import os, re, hashlib, urllib.request, urllib.parse, urllib.error
+          BASE='https://web.kyoryustudio.com'
+          DOMAIN='web.kyoryustudio.com'
+          switcher=('<nav id="kyoryu-switch" aria-label="Site switcher" style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;background:#dbeafe;border-bottom:3px solid #1a1a2e;font-family:sans-serif;font-weight:800;position:relative;z-index:9999">'
+            '<a href="https://kyoryustudio.com/" style="background:#ffffff;color:#1a1a2e;border:2px solid #1a1a2e;border-radius:999px;padding:5px 16px;text-decoration:none;box-shadow:2px 2px 0 #1a1a2e">\U0001f393 \u5b66\u8853\u652f\u63f4</a>'
+            '<a href="https://web.kyoryustudio.com/" aria-current="page" style="background:#93c5fd;color:#1a1a2e;border:2px solid #1a1a2e;border-radius:999px;padding:5px 16px;text-decoration:none;box-shadow:2px 2px 0 #1a1a2e">\U0001f4bb Web\u30fbAI\u652f\u63f4</a></nav>')
+          def fetch(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; KyoryuMigration/1.0)'})
+              try:
+                  with urllib.request.urlopen(req,timeout=30) as r:
+                      return r.status, r.headers.get_content_type(), r.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.headers.get_content_type() if e.headers else '', e.read()
+              except Exception as e:
+                  return 0, str(e), b''
+          known=['/','/privacy.html','/terms.html','/tokushoho.html','/blog/','/404.html','/robots.txt','/favicon.ico','/favicon.png','/apple-touch-icon.png','/ogp.png','/og-image.png','/manifest.json','/site.webmanifest']
+          queue=[(p,0) for p in known]
+          seen=set(); report=[]; notes=[]; index_hash=None
+          while queue and len(seen)<250:
+              path,depth=queue.pop(0)
+              url=urllib.parse.urljoin(BASE+'/',path)
+              parsed=urllib.parse.urlparse(url)
+              if parsed.netloc!=urllib.parse.urlparse(BASE).netloc:
+                  continue
+              path=urllib.parse.unquote(parsed.path) or '/'
+              if path in seen:
+                  continue
+              seen.add(path)
+              status,ctype,data=fetch(BASE+urllib.parse.quote(path))
+              if status!=200 and not (path=='/404.html' and data):
+                  report.append(f'SKIP {path} status={status} type={ctype} bytes={len(data)}')
+                  continue
+              ext=os.path.splitext(path)[1].lower()
+              if ext in ('.ico','.png','.jpg','.jpeg','.gif','.webp','.svg','.json','.txt','.xml','.css','.js','.woff','.woff2') and ctype=='text/html':
+                  report.append(f'SKIP-HTML-FALLBACK {path} status={status} type={ctype} bytes={len(data)}')
+                  continue
+              digest=hashlib.sha256(data).hexdigest()
+              if path=='/':
+                  index_hash=digest
+              elif index_hash and digest==index_hash and path in known and path not in ('/blog/',):
+                  report.append(f'SKIP-DUPLICATE-INDEX {path} bytes={len(data)}')
+                  continue
+              is_html=(ctype=='text/html' or ext in ('.html','.htm',''))
+              if is_html:
+                  text=data.decode('utf-8','replace')
+                  refs=[m.group(1) for m in re.finditer(r'(?:href|src)\s*=\s*["\']([^"\']+)["\']',text)]
+                  refs+=[m.group(1) for m in re.finditer(r'url\(\s*["\']?([^)"\']+)',text)]
+                  for ref in refs:
+                      ref=ref.strip()
+                      if ref.startswith(('data:','#','mailto:','tel:','javascript:')):
+                          continue
+                      joined=urllib.parse.urljoin(BASE+path,ref)
+                      jp=urllib.parse.urlparse(joined)
+                      if jp.netloc==urllib.parse.urlparse(BASE).netloc and jp.path not in seen:
+                          if depth<3 or os.path.splitext(jp.path)[1].lower() in ('.css','.js','.png','.jpg','.jpeg','.gif','.webp','.svg','.ico','.woff','.woff2','.json'):
+                              queue.append((jp.path,depth+1))
+                  for line in text.splitlines():
+                      low=line.lower()
+                      if ('netlify' in low or '/api/' in low or 'fetch(' in low) and len(line)<600:
+                          item=f'{path}: '+line.strip()[:300]
+                          if item not in notes:
+                              notes.append(item)
+                  icons=re.findall(r'<link[^>]+rel=["\'][^"\']*icon[^"\']*["\'][^>]*>',text,re.I)
+                  notes.append(f'ICONS {path}: '+(' | '.join(i[:200] for i in icons) if icons else 'none'))
+                  if 'kyoryu-switch' not in text:
+                      text2,n=re.subn(r'(<body[^>]*>)',lambda m:m.group(1)+switcher,text,count=1,flags=re.I)
+                      text=text2 if n else switcher+text
+                  data=text.encode('utf-8')
+              if path=='/':
+                  out='index.html'
+              elif path.endswith('/'):
+                  out=path.lstrip('/')+'index.html'
+              elif ext:
+                  out=path.lstrip('/')
+              else:
+                  out=path.lstrip('/')+'/index.html'
+              os.makedirs(os.path.dirname(out) or '.',exist_ok=True)
+              with open(out,'wb') as f:
+                  f.write(data)
+              report.append(f'OK {path} -> {out} status={status} type={ctype} bytes={len(data)}')
+          with open('CNAME','w') as f:
+              f.write(DOMAIN+'\n')
+          with open('MIGRATION_REPORT.txt','w') as f:
+              f.write('\n'.join(report+['','NOTES']+notes[:200])+'\n')
+          print('\n'.join(report))
+          print('\n'.join(notes[:100]))
+          PY
+      - name: Commit migrated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Migrate web.kyoryustudio.com from Netlify to GitHub Pages"
+          git push
