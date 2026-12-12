@@ -1,0 +1,29 @@
+name: reveal-fix-v7
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/reveal-fix-v7.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch index
+        run: |
+          python3 - <<'PY'
+          import re,pathlib
+          p=pathlib.Path('index.html');s=p.read_text(encoding='utf-8')
+          s=re.sub(r'<style id="kyoryu-v7-style">.*?</style>','',s,flags=re.S)
+          block='<style id="kyoryu-v7-style">.reveal{opacity:1!important;transform:none!important}</style>'
+          s=s.replace('</body>',block+'</body>',1) if '</body>' in s else s+block
+          p.write_text(s,encoding='utf-8')
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add index.html
+          git diff --cached --quiet || git commit -m "fix: ensure reveal content visible v7"
+          git push
