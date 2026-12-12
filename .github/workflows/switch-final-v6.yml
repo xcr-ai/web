@@ -1,0 +1,32 @@
+name: switch-final-v6
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/switch-final-v6.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch index
+        run: |
+          python3 - <<'PY'
+          import re,pathlib
+          p=pathlib.Path('index.html');s=p.read_text(encoding='utf-8')
+          s=re.sub(r'<style id="kyoryu-v6-style">.*?</style>','',s,flags=re.S)
+          s=re.sub(r'<script id="kyoryu-v6-script">.*?</script>','',s,flags=re.S)
+          css="#kyoryu-single,.kyoryu-lang-btn,.kyoryu-est{height:36px!important;min-height:36px!important;max-height:36px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}.kyoryu-lang-btn *,.kyoryu-est *{font-size:13px!important;line-height:1!important}.kyoryu-est{padding:0 14px!important;font-size:13px!important;white-space:nowrap!important;flex:0 0 auto!important}@media(max-width:700px){#kyoryu-single,.kyoryu-lang-btn,.kyoryu-est{height:32px!important;min-height:32px!important;max-height:32px!important}.kyoryu-lang-btn *,.kyoryu-est *{font-size:11px!important}.kyoryu-est{padding:0 9px!important;font-size:11px!important}}"
+          js="document.querySelectorAll('header nav a,nav a').forEach(function(e){if((e.textContent||'').indexOf('無料見積もり')>=0)e.classList.add('kyoryu-est')});"
+          block='<style id="kyoryu-v6-style">'+css+'</style><script id="kyoryu-v6-script">'+js+'</script>'
+          s=s.replace('</body>',block+'</body>',1) if '</body>' in s else s+block
+          p.write_text(s,encoding='utf-8')
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add index.html
+          git diff --cached --quiet || git commit -m "style: equalize header button heights v6"
+          git push
