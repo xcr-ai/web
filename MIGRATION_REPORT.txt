@@ -1,0 +1,21 @@
+OK / -> index.html status=200 type=text/html bytes=13051
+SKIP /privacy.html status=404 type=text/html bytes=3449
+SKIP /terms.html status=404 type=text/html bytes=3449
+SKIP /tokushoho.html status=404 type=text/html bytes=3449
+SKIP /blog/ status=404 type=text/html bytes=3449
+OK /404.html -> 404.html status=404 type=text/html bytes=4177
+SKIP /robots.txt status=404 type=text/html bytes=3449
+OK /favicon.ico -> favicon.ico status=200 type=image/vnd.microsoft.icon bytes=15086
+OK /favicon.png -> favicon.png status=200 type=image/png bytes=594514
+OK /apple-touch-icon.png -> apple-touch-icon.png status=200 type=image/png bytes=82953
+SKIP /ogp.png status=404 type=text/html bytes=3449
+SKIP /og-image.png status=404 type=text/html bytes=3449
+SKIP /manifest.json status=404 type=text/html bytes=3449
+SKIP /site.webmanifest status=404 type=text/html bytes=3449
+OK /manga-avatar.jpg -> manga-avatar.jpg status=200 type=image/jpeg bytes=188384
+
+NOTES
+ICONS /: <link rel="icon" href="/favicon.ico" sizes="any"> | <link rel="icon" type="image/png" href="/favicon.png"> | <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+/404.html: please visit Netlify’s
+/404.html: href="https://answers.netlify.com/t/support-guide-i-ve-deployed-my-site-but-i-still-see-page-not-found/125?utm_source=404page&utm_campaign=community_tracking"
+ICONS /404.html: none

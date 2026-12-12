@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Web制作・AI自動化・LINE構築 ¥5,000〜｜恐竜スタジオ Web/AI</title>
+<meta name="description" content="恐竜スタジオ Web/AI：Web制作・AI自動化・LINE構築・チャットボット・Excel業務効率化。¥5,000〜、無料相談・無料見積もり。ご満足いただけなければ料金不要。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:#111;background:#fffdf4;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{background:#00aef0;border-bottom:3px solid #111;position:sticky;top:0;z-index:10}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-weight:900;font-size:20px;display:flex;align-items:center;gap:10px}
+.logo .dino{background:#fff;border:3px solid #111;border-radius:50%;width:42px;height:42px;overflow:hidden}
+.logo .dino img{display:block;width:100%;height:100%;object-fit:cover}
+nav .links{display:flex;gap:24px;font-weight:700;font-size:15px;margin-left:auto}
+.btn{display:inline-block;border:3px solid #111;font-weight:900;padding:12px 26px;box-shadow:5px 5px 0 #111;transition:.15s;background:#fff}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #111}
+.btn.black{background:#111;color:#fff;box-shadow:5px 5px 0 rgba(0,0,0,.35);padding:8px 20px}
+.btn.red{background:#e60012;color:#fff}
+.btn.cream{background:#fff8e1}
+.btn.blue{background:#00aef0;color:#111}
+.hero{background:#00aef0;background-image:radial-gradient(rgba(255,255,255,.45) 2px,transparent 2.5px);background-size:26px 26px;border-bottom:3px solid #111;padding:72px 0 84px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.sticker{display:inline-block;background:#e60012;color:#fff;font-weight:900;padding:6px 18px;border:3px solid #111;box-shadow:4px 4px 0 #111;transform:rotate(-2deg);margin-bottom:24px}
+h1{font-size:52px;line-height:1.25;font-weight:900;letter-spacing:.01em}
+.hero p.lead{font-size:18px;font-weight:700;margin:22px 0 32px}
+.hero .cta{display:flex;gap:18px;flex-wrap:wrap}
+.hero .note{margin-top:26px;font-weight:900;font-size:15px}
+.dinocard{background:#fff;border:4px solid #111;box-shadow:10px 10px 0 #111;transform:rotate(2deg);padding:36px 24px;text-align:center;position:relative}
+.dinocard .big{font-size:150px;height:1.1em;display:grid;place-items:center}
+.dinocard .big img{display:block;width:1em;height:1em;object-fit:cover}
+.dinocard .speech{font-weight:900;font-size:20px;margin-top:10px}
+.burst{position:absolute;top:-34px;right:-24px;background:#fff;color:#e60012;font-weight:900;font-size:20px;width:128px;height:128px;display:grid;place-items:center;text-align:center;transform:rotate(12deg);clip-path:polygon(50% 0,61% 12%,76% 5%,79% 20%,94% 18%,91% 34%,100% 44%,90% 54%,98% 68%,85% 73%,87% 89%,72% 86%,65% 100%,53% 89%,39% 98%,34% 84%,18% 89%,17% 73%,2% 68%,10% 55%,0 43%,12% 35%,7% 19%,22% 20%,27% 5%,40% 13%)}
+section{padding:76px 0}
+h2{font-size:36px;font-weight:900;text-align:center;margin-bottom:14px}
+.sub{text-align:center;font-weight:700;color:#444;margin-bottom:44px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.card{background:#fff;border:3px solid #111;box-shadow:7px 7px 0 #111;padding:28px;position:relative}
+.card .num{background:#00aef0;border:3px solid #111;width:44px;height:44px;display:grid;place-items:center;font-weight:900;font-size:20px;margin-bottom:16px}
+.card h3{font-size:23px;font-weight:900;margin-bottom:8px}
+.card p{color:#333;font-size:15px}
+.price{color:#e60012;font-weight:900;font-size:24px;margin-top:16px}
+.price small{font-size:13px;color:#111}
+.checks{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:48px}
+.checks span{background:#fff;border:3px solid #111;box-shadow:4px 4px 0 #111;font-weight:900;padding:10px 18px}
+.checks b{color:#0090d0}
+.flow{background:#e8f7ff;border-top:3px solid #111;border-bottom:3px solid #111}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+.step{background:#fff;border:3px solid #111;box-shadow:7px 7px 0 #00aef0;padding:26px}
+.step .n{font-weight:900;color:#0090d0;font-size:15px}
+.step h3{font-size:20px;font-weight:900;margin:6px 0}
+.faq .item{background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;padding:24px 28px;margin-bottom:22px}
+.faq h3{font-size:19px;font-weight:900;margin-bottom:6px}
+.cta-sec{background:#111;color:#fff;text-align:center;padding:84px 0}
+.cta-sec h2{color:#fff}
+.cta-sec p{color:#ddd;font-weight:700;margin-bottom:40px}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:900px;margin:0 auto;text-align:left}
+.cta-card{border:3px solid #111;box-shadow:7px 7px 0 rgba(255,255,255,.35);padding:28px;display:block}
+.cta-card h3{font-size:24px;font-weight:900}
+.cta-card.blue{background:#00aef0;color:#111}
+.cta-card.white{background:#fff;color:#111}
+.cta-sec .mail{display:inline-block;margin-top:36px;color:#00c2ff;font-weight:900;text-decoration:underline;font-size:18px}
+footer{background:#111;color:#ccc;border-top:3px solid #00aef0;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+footer .flogo{color:#fff;font-weight:900;font-size:17px}
+footer a{color:#00c2ff;font-weight:700;text-decoration:underline}
+@media(max-width:820px){nav .links{display:none}h1{font-size:36px}.hero .wrap{grid-template-columns:1fr}.cta-grid{grid-template-columns:1fr}.dinocard .big{font-size:110px}}
+@media(max-width:640px){
+  :root{--mobile-header-row-height:56px;--mobile-header-offset:calc(var(--mobile-header-row-height) + 3px + 16px)}
+  nav .wrap{height:var(--mobile-header-row-height);padding-inline:16px;gap:8px;justify-content:space-between;flex-wrap:nowrap}
+  nav .logo{font-size:15px;gap:6px;white-space:nowrap}
+  nav .logo .dino{flex:none;width:34px;height:34px}
+  nav .btn.black{white-space:nowrap;flex:0 0 auto;font-size:13px;padding:6px 10px}
+  .hero{padding-top:var(--mobile-header-offset)}
+  section[id]{scroll-margin-top:var(--mobile-header-offset)}
+  .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+}
+</style>
+</head>
+<body><nav id="kyoryu-switch" aria-label="Site switcher" style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;background:#dbeafe;border-bottom:3px solid #1a1a2e;font-family:sans-serif;font-weight:800;position:relative;z-index:9999"><a href="https://kyoryustudio.com/" style="background:#ffffff;color:#1a1a2e;border:2px solid #1a1a2e;border-radius:999px;padding:5px 16px;text-decoration:none;box-shadow:2px 2px 0 #1a1a2e">🎓 学術支援</a><a href="https://web.kyoryustudio.com/" aria-current="page" style="background:#93c5fd;color:#1a1a2e;border:2px solid #1a1a2e;border-radius:999px;padding:5px 16px;text-decoration:none;box-shadow:2px 2px 0 #1a1a2e">💻 Web・AI支援</a></nav>
+<nav><div class="wrap">
+<a class="logo" href="#"><span class="dino"><img src="/favicon.png" alt=""></span>恐竜スタジオ Web/AI</a>
+<div class="links"><a href="#services">サービス・料金</a><a href="#flow">ご依頼の流れ</a><a href="#faq">よくある質問</a><a href="https://kyoryustudio.com">学術支援</a></div>
+<a class="btn black" href="mailto:3834196su@gmail.com">無料見積もり</a>
+</div></nav>
+<header class="hero"><div class="wrap">
+<div>
+<span class="sticker">Web・AI・LINE まるごと対応！</span>
+<h1>Web制作からAI自動化まで、まるごと任せてください。</h1>
+<p class="lead">ホームページ制作、AIによる業務自動化、LINE公式アカウント構築、チャットボット、Excel業務効率化まで。企業の「面倒」をまとめて解決します。</p>
+<div class="cta"><a class="btn red" href="mailto:3834196su@gmail.com">無料相談する →</a><a class="btn cream" href="#services">料金を見る</a></div>
+<p class="note">¥5,000〜 ・ 無料相談・無料見積もり ・ ご満足いただけなければ料金不要</p>
+</div>
+<div class="dinocard"><div class="burst">¥5,000〜</div><div class="big"><img src="/manga-avatar.jpg" alt="スーツ姿の恐竜キャラクター（恐竜スタジオ）"></div><p class="speech">まずは無料相談から！</p></div>
+</div></header>
+<section id="services"><div class="wrap">
+<h2>何をお手伝いしましょうか？</h2>
+<p class="sub">料金は目安です。内容に応じて無料でお見積もりします。</p>
+<div class="cards">
+<div class="card"><div class="num">1</div><h3>Web制作</h3><p>ホームページ・ランディングページ・店舗サイトの制作。スマホ対応、公開後の更新もご相談ください。</p><p class="price">¥5,000〜</p></div>
+<div class="card"><div class="num">2</div><h3>AI自動化</h3><p>ChatGPTなどのAIを活用し、定型業務・文章作成・データ整理を自動化。業務フローに合わせた仕組みを構築します。</p><p class="price">¥5,000〜</p></div>
+<div class="card"><div class="num">3</div><h3>LINE構築</h3><p>LINE公式アカウントの開設・設定、自動応答、予約・クーポン・リッチメニューの構築まで対応します。</p><p class="price">¥5,000〜</p></div>
+<div class="card"><div class="num">4</div><h3>チャットボット</h3><p>Webサイト・LINE向けチャットボットで、よくある質問への自動応答を実現。問い合わせ対応の負担を減らします。</p><p class="price">¥10,000〜</p></div>
+<div class="card"><div class="num">5</div><h3>Excel業務効率化</h3><p>マクロ・関数による集計、帳票作成、データ入力の自動化。毎日の手作業をぐっと減らします。</p><p class="price"><small>内容に応じて無料見積もり</small></p></div>
+</div>
+<div class="checks"><span><b>✓</b> 相談・見積もりは無料</span><span><b>✓</b> 着手前に料金確定・追加請求なし</span><span><b>✓</b> ご満足いただけなければ料金不要</span></div>
+</div></section>
+<section class="flow" id="flow"><div class="wrap">
+<h2>ご依頼の流れ</h2>
+<p class="sub">まずは無料相談から。無理な勧誘はいたしません。</p>
+<div class="steps">
+<div class="step"><p class="n">STEP 1</p><h3>無料相談</h3><p>メールまたはココナラから、やりたいことをお聞かせください。</p></div>
+<div class="step"><p class="n">STEP 2</p><h3>無料見積もり</h3><p>内容を確認し、料金と納期を事前にご提示します。</p></div>
+<div class="step"><p class="n">STEP 3</p><h3>制作・構築</h3><p>ご了承いただいてから着手。進捗は随時ご報告します。</p></div>
+<div class="step"><p class="n">STEP 4</p><h3>納品・サポート</h3><p>納品後の使い方や修正もお気軽にご相談ください。</p></div>
+</div></div></section>
+<section class="faq" id="faq"><div class="wrap">
+<h2>よくある質問</h2>
+<p class="sub">その他のご質問も無料相談でお答えします。</p>
+<div class="item"><h3>Q. 相談や見積もりに料金はかかりますか？</h3><p>A. 無料です。内容をお聞きしたうえで、料金と納期をご提示します。</p></div>
+<div class="item"><h3>Q. 仕上がりに満足できなかった場合は？</h3><p>A. ご満足いただけなければ料金不要です。まずはお気軽にご相談ください。</p></div>
+<div class="item"><h3>Q. 何から頼めばいいか分かりません。</h3><p>A. 「こんなことで困っている」という段階で大丈夫です。最適な方法をご提案します。</p></div>
+</div></section>
+<section class="cta-sec"><div class="wrap">
+<h2>まずは無料相談から。</h2>
+<p>メールで見積もり返信 → 正式注文はココナラ。ご満足いただけなければ料金不要です。</p>
+<div class="cta-grid">
+<a class="cta-card blue" href="mailto:3834196su@gmail.com"><h3>✉ メールで相談する →</h3><p>無料相談・無料見積もりはこちら</p></a>
+<a class="cta-card white" href="https://coconala.com/users/6443532"><h3>ココナラで相談・注文 ↗</h3><p>正式なご注文・お支払いはこちら</p></a>
+</div>
+<a class="mail" href="mailto:3834196su@gmail.com">3834196su@gmail.com</a>
+</div></section>
+<footer><div class="wrap">
+<span class="flogo">恐竜スタジオ</span>
+<span>Web制作・AI自動化・LINE構築・チャットボット・Excel業務効率化</span>
+<a href="https://kyoryustudio.com">学術支援サイト</a>
+<a href="https://coconala.com/users/6443532">ココナラ</a>
+<a href="mailto:3834196su@gmail.com">3834196su@gmail.com</a>
+</div></footer>
+</body>
+</html>
