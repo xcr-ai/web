@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COUGUE — パールジュエリー | 自由が丘</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#2b2620;--gold:#a98a4f;--gold2:#c9ab6d;--cream:#faf6ef;--pearl:#f3ece1;--line:#e3d8c6;--mut:#7a6f5f}
+body{font-family:"Noto Serif CJK JP","Hiragino Mincho ProN",serif;color:var(--ink);background:#fff}
+button{font-family:inherit;cursor:pointer}
+.topbar{background:var(--ink);color:#e9dcc3;text-align:center;font-size:12px;letter-spacing:.18em;padding:8px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:34px;padding:16px 40px}
+.logo{font-size:30px;letter-spacing:.34em;font-weight:700;cursor:pointer}
+.logo small{display:block;font-size:9px;letter-spacing:.42em;color:var(--gold);font-weight:400;margin-top:2px}
+nav{display:flex;gap:28px;margin-left:auto}
+nav button{background:none;border:0;font-size:15px;letter-spacing:.12em;color:var(--ink);padding:6px 2px;border-bottom:2px solid transparent}
+nav button.on{border-color:var(--gold);color:var(--gold)}
+.cartbtn{white-space:nowrap;margin-left:8px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-size:14px;letter-spacing:.1em}
+.cartbtn b{background:var(--gold2);color:var(--ink);border-radius:999px;padding:1px 8px;margin-left:6px}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;font-size:20px;padding:4px 12px}
+.view{display:none}.view.on{display:block}
+.hero{background:linear-gradient(120deg,#fbf7ef 0%,#f3e9d7 55%,#e9dcc3 100%);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:64px 72px;gap:40px}
+.eyebrow{color:var(--gold);letter-spacing:.4em;font-size:12px;margin-bottom:18px}
+.hero h1{font-size:52px;line-height:1.35;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin:22px 0 30px;font-size:17px;line-height:2;color:#574d3e}
+.cta{background:var(--ink);color:#fff;border:0;padding:16px 38px;font-size:16px;letter-spacing:.14em;border-radius:2px}
+.cta2{background:none;border:1px solid var(--gold);color:var(--gold);padding:15px 30px;font-size:15px;letter-spacing:.14em;margin-left:12px;border-radius:2px}
+.heroart{display:flex;justify-content:center}
+.pearlart{width:min(430px,90%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fffdf8,#f1e6d2 68%,#e2d0ae);box-shadow:inset 0 0 60px #fff,0 24px 50px rgba(120,95,50,.18);display:flex;align-items:center;justify-content:center}
+.note{font-size:11px;color:var(--mut);text-align:center;margin-top:10px;letter-spacing:.08em}
+.sec{padding:64px 72px}
+.sec h2{font-size:32px;letter-spacing:.16em;text-align:center}
+.sec .sub{text-align:center;color:var(--gold);letter-spacing:.34em;font-size:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:40px}
+.card{border:1px solid var(--line);background:#fff;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(120,95,50,.16)}
+.thumb{height:210px;background:linear-gradient(160deg,#fdfaf4,#f0e5d0);display:flex;align-items:center;justify-content:center}
+.card .bd{padding:16px 18px 20px}
+.tag{display:inline-block;background:var(--pearl);color:var(--gold);font-size:11px;letter-spacing:.14em;padding:3px 10px;border-radius:999px}
+.card h3{font-size:16px;margin:10px 0 6px;line-height:1.5}
+.price{font-size:17px}.price small{color:var(--mut);font-size:11px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 24px;font-size:15px;letter-spacing:.1em}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.count{text-align:center;color:var(--mut);margin-top:16px;font-size:14px}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:56px 72px;align-items:start}
+.dthumb{height:520px;background:linear-gradient(160deg,#fdfaf4,#eee1c9);display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.detail h2{font-size:34px;line-height:1.45;margin:12px 0}
+.dprice{font-size:30px;margin:14px 0}.dprice small{font-size:13px;color:var(--mut)}
+.opt{margin:24px 0}.opt h4{font-size:14px;letter-spacing:.2em;color:var(--gold);margin-bottom:10px}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opts button{border:1px solid var(--line);background:#fff;padding:11px 18px;font-size:15px;border-radius:2px}
+.opts button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.addcart{width:100%;background:var(--gold);color:#fff;border:0;padding:18px;font-size:17px;letter-spacing:.18em;margin-top:8px}
+.spec{margin-top:28px;border-top:1px solid var(--line);font-size:14px;line-height:2.1;color:#574d3e}
+.story{max-width:880px;margin:0 auto;padding:72px 40px;text-align:center}
+.story h2{font-size:36px;line-height:1.6;margin-bottom:26px}
+.story p{font-size:17px;line-height:2.2;color:#574d3e;margin-bottom:20px;text-align:left}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:0 72px 72px}
+.col{border:1px solid var(--line);padding:34px 28px;background:var(--cream)}
+.col h3{font-size:20px;margin-bottom:14px;color:var(--gold)}
+.col p{line-height:2;font-size:15px;color:#574d3e}
+footer{background:var(--ink);color:#d8c9a8;padding:52px 72px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;font-size:14px;line-height:2.1}
+footer h4{color:#fff;letter-spacing:.2em;margin-bottom:10px}
+.drawer{position:fixed;top:0;right:-430px;width:400px;max-width:92vw;height:100%;background:#fff;z-index:90;box-shadow:-16px 0 44px rgba(0,0,0,.18);transition:right .35s;padding:30px;display:flex;flex-direction:column}
+.drawer.on{right:0}
+.drawer h3{font-size:22px;letter-spacing:.14em;margin-bottom:20px}
+.citem{border-bottom:1px solid var(--line);padding:16px 0;line-height:1.8;font-size:15px}
+.ctotal{margin-top:auto;font-size:20px;display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:18px}
+.checkout{background:var(--ink);color:#fff;border:0;padding:16px;font-size:16px;letter-spacing:.16em;margin-top:16px}
+.scrim{position:fixed;inset:0;background:rgba(30,25,18,.4);z-index:80;display:none}.scrim.on{display:block}
+.tools{padding:48px 72px 72px;background:var(--cream);min-height:70vh}
+.tools h2{font-size:30px;letter-spacing:.14em;text-align:center}
+.tools .sub{text-align:center;color:var(--gold);letter-spacing:.3em;font-size:12px;margin-bottom:10px}
+.ttabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:30px 0}
+.ttabs button{border:1px solid var(--gold);background:#fff;color:var(--gold);padding:12px 24px;font-size:15px;border-radius:999px}
+.ttabs button.on{background:var(--gold);color:#fff}
+.tpanel{display:none;max-width:980px;margin:0 auto;background:#fff;border:1px solid var(--line);padding:36px 40px}
+.tpanel.on{display:block}
+.tpanel h3{font-size:22px;margin-bottom:8px}
+.tpanel p{color:#574d3e;line-height:1.9;margin-bottom:18px;font-size:15px}
+.run{background:var(--ink);color:#fff;border:0;padding:14px 34px;font-size:16px;letter-spacing:.12em}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}
+th,td{border:1px solid var(--line);padding:11px 14px;text-align:left}
+th{background:var(--pearl);letter-spacing:.08em}
+tr.hl td{background:#f7efdb}
+.ok{color:#2e7d4f;font-weight:700}
+.bar{height:16px;background:var(--pearl);border-radius:999px;overflow:hidden;margin:16px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .25s}
+input[type=text],input[type=number]{border:1px solid var(--line);padding:13px 16px;font-size:16px;font-family:inherit;width:100%}
+.frow{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.result{margin-top:18px;background:#f4f8f2;border:1px solid #cfe3cf;padding:18px 22px;line-height:2;font-size:16px;display:none}
+.result.on{display:block}
+.mono{font-family:ui-monospace,monospace;font-size:14px;word-break:break-all}
+@media(max-width:760px){
+ header{padding:12px 18px;gap:12px}.logo{font-size:22px}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 18px}
+ nav.on{display:flex}nav button{text-align:left;padding:13px 2px;font-size:16px}
+ .burger{display:block}.cartbtn{margin-left:0;padding:8px 14px;font-size:13px}
+ .hero{grid-template-columns:1fr;padding:40px 24px;text-align:center}
+ .hero h1{font-size:30px}.logo small{letter-spacing:.18em;white-space:nowrap}.cartbtn b{padding:1px 6px}.hero p{font-size:15px}.cta2{margin:12px 0 0}
+ .sec{padding:44px 20px}.grid{grid-template-columns:repeat(2,1fr);gap:14px}
+ .thumb{height:140px}.card h3{font-size:13px}
+ .detail{grid-template-columns:1fr;padding:28px 20px;gap:24px}.dthumb{height:330px}
+ .detail h2{font-size:25px}.cols{grid-template-columns:1fr;padding:0 20px 44px}
+ .story{padding:44px 24px}.story h2{font-size:26px}
+ footer{grid-template-columns:1fr;padding:40px 24px}
+ .tools{padding:36px 16px 52px}.tpanel{padding:24px 18px}
+ .frow{grid-template-columns:1fr}table{font-size:13px}th,td{padding:8px}
+}
+
+/* ===== 5 design versions switcher ===== */
+#themebar{background:#171310;color:#e9dcc3;display:flex;align-items:center;gap:8px;padding:8px 18px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+#themebar::-webkit-scrollbar{display:none}
+#themebar .tb-label{font-size:12px;letter-spacing:.22em;color:#c9ab6d;font-weight:700;margin-right:4px}
+#themebar button{border:1px solid #6b5b3e;background:transparent;color:#e9dcc3;border-radius:999px;padding:7px 16px;font-size:13px;letter-spacing:.06em;flex:none}
+#themebar button.on{background:#c9ab6d;color:#171310;border-color:#c9ab6d;font-weight:700}
+body{transition:background .35s}
+/* 案2 ノワールリュクス 黒+金 重厚シック・中央寄せ */
+body[data-theme="2"]{--ink:#f0e6d2;--gold:#c9ab6d;--gold2:#e3c98f;--cream:#211c16;--pearl:#2c251c;--line:#4a3f2e;--mut:#b8a888;background:#171310;color:#f0e6d2}
+body[data-theme="2"] header{background:rgba(23,19,16,.97)}
+body[data-theme="2"] nav button{color:#f0e6d2}
+body[data-theme="2"] .cartbtn{background:#c9ab6d;color:#171310}
+body[data-theme="2"] .hero{background:radial-gradient(circle at 50% 30%,#3a3122,#171310 72%);grid-template-columns:1fr;text-align:center;padding:72px 72px 56px}
+body[data-theme="2"] .hero p{color:#d8c9a8;max-width:720px;margin-left:auto;margin-right:auto}
+body[data-theme="2"] .heroart{order:-1}.pearlart{transition:.3s}
+body[data-theme="2"] .pearlart{width:min(300px,70%)}
+body[data-theme="2"] .cta{background:#c9ab6d;color:#171310}
+body[data-theme="2"] .card,body[data-theme="2"] .tpanel,body[data-theme="2"] .drawer{background:#211c16}
+body[data-theme="2"] .thumb,body[data-theme="2"] .dthumb{background:linear-gradient(160deg,#2c251c,#171310)}
+body[data-theme="2"] .filters button,body[data-theme="2"] .opts button,body[data-theme="2"] .ttabs button{background:#211c16;color:#f0e6d2}
+body[data-theme="2"] .filters button.on,body[data-theme="2"] .opts button.on{background:#c9ab6d;color:#171310}
+body[data-theme="2"] input[type=text],body[data-theme="2"] input[type=number]{background:#171310;color:#f0e6d2}
+body[data-theme="2"] .result{background:#22301f;border-color:#43543c;color:#e6f0dd}
+body[data-theme="2"] .spec,body[data-theme="2"] .story p,body[data-theme="2"] .col p,body[data-theme="2"] .tpanel p{color:#cbbd9d}
+body[data-theme="2"] .hero h1{letter-spacing:.08em}
+/* 案3 エディトリアル 白底・明朝・大余白・左寄せ誌面 */
+body[data-theme="3"]{--ink:#1c1c1c;--gold:#8a8a8a;--gold2:#b5b5b5;--cream:#fff;--pearl:#f4f4f2;--line:#dcdcdc;--mut:#777;background:#fff}
+body[data-theme="3"] .topbar{background:#fff;color:#777;border-bottom:1px solid #dcdcdc}
+body[data-theme="3"] header{border-bottom:2px solid #1c1c1c;padding:22px 56px}
+body[data-theme="3"] .logo{letter-spacing:.5em}
+body[data-theme="3"] .hero{background:#fff;grid-template-columns:1.25fr .75fr;padding:110px 96px;gap:80px}
+body[data-theme="3"] .hero h1{font-size:60px;line-height:1.55;font-weight:400}
+body[data-theme="3"] .hero h1 em{color:#1c1c1c;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:10px}
+body[data-theme="3"] .pearlart{width:min(320px,90%);box-shadow:none;background:#f4f4f2}
+body[data-theme="3"] .cta{background:#fff;color:#1c1c1c;border:1px solid #1c1c1c}
+body[data-theme="3"] .cta2{border-color:#dcdcdc;color:#777}
+body[data-theme="3"] .sec{padding:96px 96px}.grid{gap:40px}
+body[data-theme="3"] .card{border:0;border-top:1px solid #1c1c1c}
+body[data-theme="3"] .thumb{background:#f4f4f2;height:240px}
+body[data-theme="3"] .detail{padding:80px 96px}
+body[data-theme="3"] .addcart{background:#1c1c1c}
+body[data-theme="3"] footer{background:#fff;color:#777;border-top:2px solid #1c1c1c}
+body[data-theme="3"] footer h4{color:#1c1c1c}
+body[data-theme="3"] .tools{background:#fff}
+/* 案4 ロゼドゥース 柔粉・玫瑰金・丸み・女性柔和 */
+body[data-theme="4"]{--ink:#5a3d42;--gold:#c98a94;--gold2:#e3b3ba;--cream:#fdf3f2;--pearl:#f9e6e4;--line:#eed3d1;--mut:#a07d82;background:#fffafa;font-family:"Noto Sans CJK JP",sans-serif}
+body[data-theme="4"] .topbar{background:#c98a94;color:#fff}
+body[data-theme="4"] header{background:rgba(255,250,250,.97)}
+body[data-theme="4"] .cartbtn{background:#c98a94}
+body[data-theme="4"] .hero{background:linear-gradient(135deg,#fdf0ee,#f9e0e2 60%,#f3d3d8);grid-template-columns:1fr;text-align:center;padding:64px 72px}
+body[data-theme="4"] .hero h1{font-weight:700;letter-spacing:.04em}
+body[data-theme="4"] .hero p{max-width:680px;margin-left:auto;margin-right:auto;color:#7a565c}
+body[data-theme="4"] .pearlart{width:min(340px,80%)}
+body[data-theme="4"] .cta{background:#c98a94;border-radius:999px;padding:16px 44px}
+body[data-theme="4"] .cta2{border-radius:999px}
+body[data-theme="4"] .card{border-radius:24px;overflow:hidden}
+body[data-theme="4"] .thumb{background:linear-gradient(160deg,#fff5f4,#f6dede)}
+body[data-theme="4"] .dthumb{border-radius:28px;background:linear-gradient(160deg,#fff5f4,#f3d8da)}
+body[data-theme="4"] .opts button,body[data-theme="4"] .addcart{border-radius:999px}
+body[data-theme="4"] .addcart{background:#c98a94}
+body[data-theme="4"] .tpanel,body[data-theme="4"] .col{border-radius:24px}
+body[data-theme="4"] footer{background:#5a3d42}
+/* 案5 ミッドナイト 深蓝+银・サンセリフ・左右反転 */
+body[data-theme="5"]{--ink:#16283f;--gold:#7d93ad;--gold2:#b9c9da;--cream:#eef2f7;--pearl:#e2eaf2;--line:#c9d6e4;--mut:#5f738a;background:#f7fafc;font-family:"Noto Sans CJK JP",sans-serif}
+body[data-theme="5"] .topbar{background:#0e1c2e;color:#b9c9da}
+body[data-theme="5"] header{background:#16283f;border-bottom:0}
+body[data-theme="5"] .logo{color:#fff}body[data-theme="5"] nav button{color:#dbe6f2}
+body[data-theme="5"] .cartbtn{background:#b9c9da;color:#16283f}
+body[data-theme="5"] .hero{background:linear-gradient(115deg,#16283f,#24425f 65%,#33597c);color:#fff}
+body[data-theme="5"] .hero>div:first-child{order:2}body[data-theme="5"] .heroart{order:1}
+body[data-theme="5"] .hero p{color:#c8d7e6}
+body[data-theme="5"] .hero h1 em{color:#b9c9da}
+body[data-theme="5"] .cta{background:#b9c9da;color:#16283f}
+body[data-theme="5"] .cta2{border-color:#b9c9da;color:#dbe6f2}
+body[data-theme="5"] .card{border-radius:6px}
+body[data-theme="5"] .thumb{background:linear-gradient(160deg,#eef2f7,#d5e1ee)}
+body[data-theme="5"] .dthumb{background:linear-gradient(160deg,#eef2f7,#cfddeC)}
+body[data-theme="5"] .addcart{background:#16283f}
+body[data-theme="5"] footer{background:#0e1c2e}
+body[data-theme="5"] .tools{background:#eef2f7}
+@media(max-width:760px){
+ #themebar{padding:7px 12px}#themebar button{padding:6px 12px;font-size:12px}
+ body[data-theme="2"] .hero,body[data-theme="4"] .hero{padding:44px 24px}
+ body[data-theme="3"] .hero{grid-template-columns:1fr;padding:56px 28px;gap:36px}
+ body[data-theme="3"] .hero h1{font-size:34px}
+ body[data-theme="3"] .sec{padding:52px 24px}body[data-theme="3"] .detail{padding:36px 24px}
+ body[data-theme="3"] header{padding:14px 18px}
+ body[data-theme="5"] .hero{grid-template-columns:1fr}
+ body[data-theme="5"] .hero>div:first-child{order:1}body[data-theme="5"] .heroart{order:2}
+}
+
+/* theme fixes: headline breaks, mobile order, art size */
+body[data-theme="3"] .hero h1{font-size:50px}
+body[data-theme="5"] .hero h1{font-size:44px}
+body[data-theme="5"] .hero>div:last-child{order:1}
+@media(max-width:760px){
+ body[data-theme="2"] .hero h1,body[data-theme="3"] .hero h1{font-size:26px;line-height:1.55}
+ body[data-theme="5"] .hero h1{font-size:28px}
+ body[data-theme="5"] .hero>div:first-child{order:1}
+ body[data-theme="5"] .hero>div:last-child{order:2}
+ body[data-theme="5"] .pearlart{width:min(300px,82%)}
+ .pearlart{width:min(340px,88%)}
+}
+@media(min-width:761px) and (max-width:1120px){.hero{padding:52px 44px;gap:28px}.hero h1{font-size:40px}.sec,.detail,.tools{padding-left:44px;padding-right:44px}header{padding:14px 24px;gap:18px}nav{gap:18px}}
+@media(min-width:761px) and (max-width:1120px){body[data-theme="3"] .hero h1{font-size:38px}body[data-theme="3"] .hero{padding:64px 48px;gap:36px}}
+</style></head><body>
+<div id="themebar"><span class="tb-label">デザイン案（5案切替デモ）</span>
+<button data-theme-btn="1" class="on">案1 パールクラシック</button>
+<button data-theme-btn="2">案2 ノワールリュクス</button>
+<button data-theme-btn="3">案3 エディトリアル</button>
+<button data-theme-btn="4">案4 ロゼドゥース</button>
+<button data-theme-btn="5">案5 ミッドナイト</button></div>
+<div class="topbar">自由が丘の実店舗・オンライン共通　ギフト包装無料</div>
+<header>
+ <div class="logo" data-nav="top">COUGUE<small>PEARL JEWELRY — JIYUGAOKA</small></div>
+ <button class="burger" id="burger">☰</button>
+ <nav id="nav">
+  <button data-nav="list">商品一覧</button>
+  <button data-nav="brand">ブランド</button>
+  <button data-nav="care">アフターケア</button>
+  <button data-nav="shop">実店舗案内</button>
+  <button data-nav="tools">移行ツール</button>
+ </nav>
+ <button class="cartbtn" id="cartBtn">カート<b id="cartN">0</b></button>
+</header>
+
+<!-- TOP -->
+<section class="view on" id="v-top">
+ <div class="hero">
+  <div>
+   <div class="eyebrow">SINCE 30 YEARS — JIYUGAOKA</div>
+   <h1>世代を超えて愛される、<br><em>パールの繊細な輝き。</em></h1>
+   <p>自由が丘で30年。ご家族の記念日にも、日常の装いにも寄り添うパールジュエリーを、職人の目で一粒ずつ選び抜いてお届けします。新しいオンラインストアでも、その世界観はそのままに。</p>
+   <button class="cta" data-nav="list">商品一覧を見る</button>
+   <button class="cta2" data-nav="brand">ブランドストーリー</button>
+  </div>
+  <div><div class="heroart"><div class="pearlart" id="heroArt"></div></div>
+  <div class="note">※ 商品画像は構成イメージです。正式版では移行した商品画像を使用します。</div></div>
+ </div>
+ <div class="sec"><div class="sub">BEST SELLERS</div><h2>人気のパール</h2>
+  <div class="grid" id="bestGrid"></div></div>
+ <div class="cols">
+  <div class="col"><h3>ギフト包装</h3><p>全商品共通のギフト包装を、商品ページでそのまま選択できます。メッセージカードも無料です。</p></div>
+  <div class="col"><h3>アフターケア</h3><p>糸替え・金具交換・クリーニング。30年通い続けていただけるお店として、購入後もお世話します。</p></div>
+  <div class="col"><h3>実店舗のご案内</h3><p>自由が丘の実店舗では実物をご覧いただけます。オンラインで気になった一粒を、店頭で確かめてください。</p></div>
+ </div>
+</section>
+
+<!-- LIST -->
+<section class="view" id="v-list">
+ <div class="sec"><div class="sub">COLLECTION</div><h2>商品一覧</h2>
+  <div class="filters" id="filters">
+   <button data-f="all" class="on">すべて</button>
+   <button data-f="necklace">ネックレス</button>
+   <button data-f="pierce">ピアス・イヤリング</button>
+   <button data-f="ring">リング</button>
+   <button data-f="gift">ギフト向け</button>
+  </div>
+  <div class="count" id="listCount"></div>
+  <div class="grid" id="listGrid"></div>
+  <div class="note">※ 商品画像は構成イメージです（正式版：移行画像 約300点）。</div>
+ </div>
+</section>
+
+<!-- DETAIL -->
+<section class="view" id="v-detail">
+ <div class="detail">
+  <div><div class="dthumb" id="dArt"></div><div class="note">※ 構成イメージ。正式版では移行した商品画像・支給素材を使用します。</div></div>
+  <div>
+   <span class="tag" id="dTag"></span>
+   <h2 id="dName"></h2>
+   <div class="dprice" id="dPrice"></div>
+   <div class="opt"><h4>金具の変更（全商品共通）</h4><div class="opts" id="optMetal">
+     <button data-v="ピアス" data-add="0" class="on">ピアス</button>
+     <button data-v="イヤリング変更" data-add="1100">イヤリング変更 +¥1,100</button>
+     <button data-v="K18金具" data-add="3300">K18金具 +¥3,300</button></div></div>
+   <div class="opt"><h4>チェーン長さ指定（全商品共通）</h4><div class="opts" id="optChain">
+     <button data-v="40cm" data-add="0" class="on">40cm</button>
+     <button data-v="45cm" data-add="2200">45cm +¥2,200</button>
+     <button data-v="50cm" data-add="3850">50cm +¥3,850</button></div></div>
+   <div class="opt"><h4>ギフト包装（全商品共通）</h4><div class="opts" id="optGift">
+     <button data-v="なし" data-add="0" class="on">なし</button>
+     <button data-v="ギフト包装" data-add="0">ギフト包装（無料）</button>
+     <button data-v="ギフト包装+カード" data-add="0">包装+メッセージカード</button></div></div>
+   <button class="addcart" id="addCart">カートに入れる</button>
+   <div class="spec" id="dSpec"></div>
+  </div>
+ </div>
+</section>
+
+<!-- BRAND -->
+<section class="view" id="v-brand">
+ <div class="story"><div class="sub" style="color:var(--gold);letter-spacing:.34em;font-size:12px;margin-bottom:14px">BRAND STORY</div>
+  <h2>自由が丘で30年、<br>パールと向き合い続けて。</h2>
+  <p>COUGUEは、自由が丘の地で30年にわたりパールジュエリーを扱ってきた専門店です。照り・巻き・形・色——一粒ごとの個性を見極め、長く愛用いただける品質だけを店頭に並べてきました。</p>
+  <p>オンラインストアの刷新にあたっても、その世界観は変えません。スマートフォンでもパソコンでも、実店舗で手に取るように繊細な輝きが伝わる画面を、移行後もお届けします。</p>
+  <p>会員様のポイント残高やご購入履歴も、大切に引き継ぎます。これまで通ってくださったお客様が、そのまま新しいお店でもお買い物を続けられるように。</p>
+ </div>
+</section>
+
+<!-- CARE -->
+<section class="view" id="v-care">
+ <div class="sec"><div class="sub">AFTER CARE</div><h2>アフターケア</h2></div>
+ <div class="cols">
+  <div class="col"><h3>糸替え</h3><p>ネックレスの糸替えは専門職人が対応。切れる前の定期メンテナンスをご案内します。</p></div>
+  <div class="col"><h3>金具交換</h3><p>ピアス⇔イヤリングの変更、K18金具への交換も承ります。オンライン注文時にそのまま選択できます。</p></div>
+  <div class="col"><h3>クリーニング</h3><p>汗や化粧品で曇ったパールのクリーニング。実店舗・郵送のどちらでも受け付けます。</p></div>
+ </div>
+</section>
+
+<!-- SHOP -->
+<section class="view" id="v-shop">
+ <div class="story"><div class="sub" style="color:var(--gold);letter-spacing:.34em;font-size:12px;margin-bottom:14px">REAL SHOP</div>
+  <h2>実店舗のご案内</h2>
+  <p>自由が丘の実店舗では、オンライン掲載商品の実物をご覧いただけます。ご来店予約もオンラインから承ります。</p>
+  <p>店舗情報・営業時間・地図は、移行時に現行サイトの内容をそのまま引き継ぎ、スマートフォンでも見やすく表示します。</p>
+  <button class="cta" data-nav="list">オンラインで商品を見る</button>
+ </div>
+</section>
+
+<!-- TOOLS -->
+<section class="view" id="v-tools">
+ <div class="tools"><div class="sub">MIGRATION TOOLS — 実演</div><h2>移行ツール（実際に動きます）</h2>
+  <div class="ttabs" id="ttabs">
+   <button data-t="opt" class="on">オプション統一</button>
+   <button data-t="mig">データ移行</button>
+   <button data-t="red">リダイレクト</button>
+   <button data-t="man">運用マニュアル</button>
+  </div>
+
+  <div class="tpanel on" id="tp-opt">
+   <h3>オプション表記ゆれの統一</h3>
+   <p>makeshop側で商品ごとにバラバラだった表記を、全商品共通の選択肢へ統一します。変換ルール表を事前にご確認いただくため、意図しない書き換えは起きません。</p>
+   <table><tr><th>移行前の表記（例）</th><th>統一後（全商品共通）</th></tr>
+   <tbody id="optRows"></tbody></table>
+   <button class="run" id="runOpt">統一を実行する</button>
+   <div class="result" id="optResult"></div>
+  </div>
+
+  <div class="tpanel" id="tp-mig">
+   <h3>データ移行（CSV整形 + Matrixify）</h3>
+   <p>商品約300点（画像含む）・会員約922名（ポイント残高含む）を、項目マッピング表のご確認後にテストインポートし、本番前に件数・画像・価格を突合します。</p>
+   <table><tr><th>makeshop 項目</th><th>Shopify 項目</th><th>備考</th></tr>
+   <tbody id="migRows">
+    <tr><td>商品名</td><td>Title</td><td>表記統一フォーマット適用</td></tr>
+    <tr><td>商品画像</td><td>Image Src</td><td>約300点・欠落チェック</td></tr>
+    <tr><td>販売価格</td><td>Variant Price</td><td>税込表示に統一</td></tr>
+    <tr><td>会員メール</td><td>Customer Email</td><td>約922名</td></tr>
+    <tr><td>ポイント残高</td><td>ポイントアプリ残高</td><td>会員ランクと一緒に移行</td></tr>
+   </tbody></table>
+   <button class="run" id="runMig">テストインポートを実行</button>
+   <div class="bar"><i id="migBar"></i></div>
+   <div class="result" id="migResult"></div>
+  </div>
+
+  <div class="tpanel" id="tp-red">
+   <h3>リダイレクト設計（旧URL → 新URL 301）</h3>
+   <p>旧サイトの商品URLへの検索流入・ブックマークを、新Shopify URLへ301リダイレクトで引き継ぎます。ドメイン切替もサポートします。</p>
+   <label style="font-size:14px;color:var(--gold);letter-spacing:.1em">旧URL（makeshop）</label>
+   <input type="text" id="oldUrl" value="https://www.cougue.com/shopdetail/000000000123/">
+   <div style="height:14px"></div>
+   <button class="run" id="runRed">リダイレクト先を確認</button>
+   <div class="result" id="redResult"></div>
+  </div>
+
+  <div class="tpanel" id="tp-man">
+   <h3>運用マニュアル実演：新規商品登録</h3>
+   <p>非エンジニアの方でも運用できるよう、新規商品登録・オプション設定・注文／顧客管理・バナー更新の操作マニュアルを納品します。下はその登録手順の実演です。</p>
+   <div class="frow">
+    <div><label style="font-size:14px;color:var(--gold)">商品名</label><input type="text" id="newName" value="淡水パール ブレスレット"></div>
+    <div><label style="font-size:14px;color:var(--gold)">価格（税込）</label><input type="number" id="newPrice" value="19800"></div>
+    <button class="run" id="runMan">保存する</button>
+   </div>
+   <div class="result" id="manResult"></div>
+   <table><tr><th>登録済み商品（一覧に反映）</th><th>価格</th></tr><tbody id="manRows">
+    <tr><td>あこや真珠 ネックレス 8.0–8.5mm</td><td>¥55,000</td></tr>
+   </tbody></table>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div><h4>COUGUE</h4>自由が丘のパールジュエリー専門店。<br>世代を超えて愛される一粒を。</div>
+ <div><h4>ショッピング</h4>商品一覧<br>ギフト包装<br>配送・返品について</div>
+ <div><h4>サポート</h4>アフターケア<br>会員ランク・ポイント<br>配送日時指定</div>
+ <div><h4>店舗</h4>実店舗案内<br>ブランドストーリー<br>お問い合わせ</div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+ <h3>ショッピングカート</h3>
+ <div id="cartItems"><p style="color:var(--mut);line-height:2">カートは空です。</p></div>
+ <div class="ctotal"><span>合計（税込）</span><span id="cartTotal">¥0</span></div>
+ <button class="checkout" id="checkout">ご購入手続きへ</button>
+ <button class="cta2" id="closeCart" style="margin:12px 0 0;width:100%">買い物を続ける</button>
+</aside>
+
+<script>
+const yen=n=>'¥'+n.toLocaleString('ja-JP');
+let _pg=0;function pearlSVG(kind,size){const gid='pg'+(++_pg);
+ const P=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${gid})" stroke="#cbb287" stroke-width=".8"/><circle cx="${cx-r*.35}" cy="${cy-r*.4}" r="${r*.28}" fill="#fff" opacity=".9"/>`;
+ let inner='';
+ if(kind==='necklace'){let pts='';for(let i=0;i<13;i++){const a=Math.PI*(0.12+0.76*i/12);pts+=P(100+66*Math.cos(a),52+66*Math.sin(a),15);}inner=`<path d="M34 52 A66 66 0 0 0 166 52" fill="none" stroke="#c9ab6d" stroke-width="1.6"/>`+pts;}
+ else if(kind==='pierce'){inner=P(70,86,24)+P(130,86,24)+'<circle cx="70" cy="52" r="5" fill="#c9ab6d"/><circle cx="130" cy="52" r="5" fill="#c9ab6d"/>';}
+ else if(kind==='ring'){inner=`<circle cx="100" cy="112" r="46" fill="none" stroke="#c9ab6d" stroke-width="7"/>`+P(100,58,22);}
+ else{inner=P(100,92,34)+P(58,118,18)+P(142,118,18);}
+ return `<svg width="${size}" height="${size}" viewBox="0 0 200 200"><defs><radialGradient id="${gid}" cx="35%" cy="30%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#efe0c4"/><stop offset="100%" stop-color="#c3a26e"/></radialGradient></defs>${inner}</svg>`;
+}
+const PRODUCTS=[
+ {id:1,name:'あこや真珠 ネックレス 8.0–8.5mm',cat:'necklace',price:55000,tag:'Best Seller',spec:'素材：あこや真珠 8.0–8.5mm／金具：SV925<br>サイズ：40cm（45cm・50cm指定可）<br>仕様：ギフト包装・メッセージカード対応'},
+ {id:2,name:'淡水パール ロングネックレス',cat:'necklace',price:28600,tag:'人気',spec:'素材：淡水真珠／金具：SV925<br>サイズ：80cm<br>仕様：ギフト包装対応'},
+ {id:3,name:'あこや真珠 ピアス 7.5mm',cat:'pierce',price:19800,tag:'Best Seller',spec:'素材：あこや真珠 7.5mm／金具：K14WG<br>仕様：イヤリング変更可'},
+ {id:4,name:'バロックパール イヤリング',cat:'pierce',price:15400,tag:'新作',spec:'素材：バロック真珠／金具：SV925<br>仕様：ピアス変更可'},
+ {id:5,name:'パール リング K18',cat:'ring',price:46200,tag:'ギフト',spec:'素材：あこや真珠／金具：K18YG<br>サイズ：9〜15号'},
+ {id:6,name:'パール ブレスレット',cat:'gift',price:19800,tag:'ギフト',spec:'素材：淡水真珠／金具：SV925<br>サイズ：17cm'},
+ {id:7,name:'冠婚葬祭 パールネックレス セット',cat:'gift',price:63800,tag:'Best Seller',spec:'素材：あこや真珠／ピアス・イヤリング選択可<br>仕様：ケース・ギフト包装対応'},
+ {id:8,name:'ベビーパール チョーカー',cat:'necklace',price:24200,tag:'新作',spec:'素材：淡水ベビーパール／金具：SV925<br>サイズ：38cm'},
+];
+let cur=PRODUCTS[0], cart=[];
+function cardHTML(p){return `<div class="card" data-pid="${p.id}"><div class="thumb">${pearlSVG(p.cat==='gift'?'necklace':p.cat,150)}</div><div class="bd"><span class="tag">${p.tag}</span><h3>${p.name}</h3><div class="price">${yen(p.price)} <small>税込</small></div></div></div>`;}
+function bindCards(el){el.querySelectorAll('.card').forEach(c=>c.onclick=()=>openDetail(+c.dataset.pid));}
+document.getElementById('heroArt').innerHTML=pearlSVG('necklace',330);
+const best=document.getElementById('bestGrid');
+best.innerHTML=PRODUCTS.filter(p=>p.tag==='Best Seller'||p.id===2).slice(0,4).map(cardHTML).join('');bindCards(best);
+function renderList(f){
+ const items=PRODUCTS.filter(p=>f==='all'||p.cat===f);
+ const g=document.getElementById('listGrid');g.innerHTML=items.map(cardHTML).join('');bindCards(g);
+ document.getElementById('listCount').textContent=items.length+' 点を表示中（正式版：約300点）';
+}
+renderList('all');
+document.getElementById('filters').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+ renderList(b.dataset.f);
+});
+function show(v){
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.nav===v));
+ document.getElementById('nav').classList.remove('on');
+ window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(b)show(b.dataset.nav);});
+document.getElementById('burger').onclick=()=>document.getElementById('nav').classList.toggle('on');
+function selAdd(id){const b=document.querySelector('#'+id+' button.on');return b?+b.dataset.add:0;}
+function selVal(id){const b=document.querySelector('#'+id+' button.on');return b?b.dataset.v:'';}
+function updPrice(){
+ const total=cur.price+selAdd('optMetal')+selAdd('optChain')+selAdd('optGift');
+ document.getElementById('dPrice').innerHTML=yen(total)+' <small>税込（オプション込み）</small>';
+ return total;
+}
+['optMetal','optChain','optGift'].forEach(id=>{
+ document.getElementById(id).addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));
+  updPrice();
+ });
+});
+function openDetail(id){
+ cur=PRODUCTS.find(p=>p.id===id)||PRODUCTS[0];
+ document.getElementById('dArt').innerHTML=pearlSVG(cur.cat==='gift'?'necklace':cur.cat,340);
+ document.getElementById('dTag').textContent=cur.tag;
+ document.getElementById('dName').textContent=cur.name;
+ document.getElementById('dSpec').innerHTML=cur.spec;
+ updPrice();show('detail');
+}
+function renderCart(){
+ document.getElementById('cartN').textContent=cart.length;
+ const box=document.getElementById('cartItems');
+ if(!cart.length){box.innerHTML='<p style="color:var(--mut);line-height:2">カートは空です。</p>';}
+ else box.innerHTML=cart.map(c=>`<div class="citem"><b>${c.name}</b><br>${c.opts}<br>${yen(c.total)}（税込）</div>`).join('');
+ document.getElementById('cartTotal').textContent=yen(cart.reduce((s,c)=>s+c.total,0));
+}
+function openCart(){document.getElementById('drawer').classList.add('on');document.getElementById('scrim').classList.add('on');}
+function closeCart(){document.getElementById('drawer').classList.remove('on');document.getElementById('scrim').classList.remove('on');}
+document.getElementById('addCart').onclick=()=>{
+ cart.push({name:cur.name,opts:`金具：${selVal('optMetal')}／チェーン：${selVal('optChain')}／包装：${selVal('optGift')}`,total:updPrice()});
+ renderCart();openCart();
+};
+document.getElementById('cartBtn').onclick=openCart;
+document.getElementById('closeCart').onclick=closeCart;
+document.getElementById('scrim').onclick=closeCart;
+document.getElementById('checkout').onclick=function(){this.textContent='配送日時指定・ポイント利用へ進みます';};
+/* tools */
+document.getElementById('ttabs').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#ttabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.tpanel').forEach(x=>x.classList.toggle('on',x.id==='tp-'+b.dataset.t));
+});
+const OPTS=[['イヤリングに変更可能','金具：イヤリング変更'],['イヤリング変更OK','金具：イヤリング変更'],['チェーン長さ変更（45cm）','チェーン長さ指定：45cm'],['長さ指定できます','チェーン長さ指定：40/45/50cm'],['ギフト包装可','ギフト包装：あり／なし'],['ラッピング対応','ギフト包装：あり／なし']];
+document.getElementById('optRows').innerHTML=OPTS.map(o=>`<tr><td>${o[0]}</td><td class="uni" style="color:var(--mut)">（未統一）</td></tr>`).join('');
+document.getElementById('runOpt').onclick=function(){
+ const rows=document.querySelectorAll('#optRows tr');let i=0;
+ const iv=setInterval(()=>{
+  if(i>=rows.length){clearInterval(iv);
+   const r=document.getElementById('optResult');r.classList.add('on');
+   r.innerHTML='<span class="ok">統一完了：</span>表記ゆれ 6種 → 全商品共通 3項目（金具変更／チェーン長さ指定／ギフト包装）。商品説明・素材・サイズ・仕様の表記も統一フォーマットへそろえます。';
+   return;}
+  rows[i].classList.add('hl');
+  const c=rows[i].querySelector('.uni');c.textContent=OPTS[i][1];c.style.color='var(--ink)';c.style.fontWeight='700';
+  i++;
+ },260);
+};
+document.getElementById('runMig').onclick=function(){
+ const bar=document.getElementById('migBar');let p=0;
+ const rows=document.querySelectorAll('#migRows tr');
+ const iv=setInterval(()=>{
+  p+=10;bar.style.width=p+'%';
+  const ri=Math.min(rows.length-1,Math.floor(p/22));rows.forEach((r,j)=>r.classList.toggle('hl',j===ri));
+  if(p>=100){clearInterval(iv);
+   const r=document.getElementById('migResult');r.classList.add('on');
+   r.innerHTML='<span class="ok">テストインポート完了・突合OK：</span>商品 300点／画像 300点／会員 922名（ポイント残高含む）／価格・件数の不一致 0件。本番前にこの突合結果をご確認いただきます。';
+  }
+ },220);
+};
+document.getElementById('runRed').onclick=function(){
+ const v=document.getElementById('oldUrl').value.trim();
+ const m=v.match(/(\d{6,})/);const id=m?m[1]:'000000000123';
+ const r=document.getElementById('redResult');r.classList.add('on');
+ r.innerHTML=`<span class="ok">301リダイレクト設定：</span><br><span class="mono">${v}</span><br>↓<br><span class="mono">https://www.cougue.com/products/pearl-item-${id.slice(-4)}</span><br>検索流入・ブックマークを引き継ぎ、ドメイン切替までサポートします。`;
+};
+document.getElementById('runMan').onclick=function(){
+ const name=document.getElementById('newName').value.trim()||'新規商品';
+ const price=+document.getElementById('newPrice').value||0;
+ const tr=document.createElement('tr');tr.className='hl';
+ tr.innerHTML=`<td>${name}</td><td>${yen(price)}</td>`;
+ document.getElementById('manRows').appendChild(tr);
+ const r=document.getElementById('manResult');r.classList.add('on');
+ r.innerHTML=`<span class="ok">保存完了：</span>「${name}」${yen(price)} を商品一覧へ反映しました。マニュアルの手順どおり、専門知識なしで登録できます。`;
+};
+
+/* 5 design versions */
+const THEMES={1:'パールクラシック',2:'ノワールリュクス',3:'エディトリアル',4:'ロゼドゥース',5:'ミッドナイト'};
+function setTheme(n){document.body.dataset.theme=String(n);
+ document.querySelectorAll('[data-theme-btn]').forEach(b=>{const on=+b.dataset.themeBtn===+n;b.classList.toggle('on',on);if(on)document.getElementById('themebar').scrollLeft=Math.max(0,b.offsetLeft-70);});}
+window.setTheme=setTheme;
+document.getElementById('themebar').addEventListener('click',e=>{
+ const b=e.target.closest('[data-theme-btn]');if(b)setTheme(+b.dataset.themeBtn);});
+setTheme(new URLSearchParams(location.search).get('theme')||1);
+renderCart();
+</script></body></html>

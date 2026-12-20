@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webサイト立ち上げ支援デモ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans CJK JP","Hiragino Kaku Gothic ProN",sans-serif;color:#222;background:#f4f6fa}
+button{font-family:inherit;cursor:pointer}
+#switcher{position:fixed;top:10px;right:10px;z-index:99;display:flex;gap:6px;background:rgba(20,24,32,.9);padding:7px;border-radius:12px}
+#switcher button{border:0;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700;background:#39424f;color:#cfd8e3}
+#switcher button.on{background:#ffb020;color:#1c1400}
+body.bare #switcher{display:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{padding:56px 0}
+.sec-tag{font-size:12px;font-weight:800;letter-spacing:.22em}
+.sec-title{font-size:34px;line-height:1.3;margin:8px 0 10px}
+.sec-lead{font-size:15px;line-height:1.9;opacity:.82;max-width:760px}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;color:#fff;white-space:nowrap}
+.st-todo{background:#8a94a6}.st-doing{background:#e8860b}.st-check{background:#7a4fd0}.st-done{background:#1d9e62}
+.bar{height:8px;background:rgba(0,0,0,.1);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:#1450c8;border-radius:99px;transition:width .4s}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.filters button{border:2px solid #c9d2de;background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;font-size:13px}
+.filters button.on{background:#1450c8;border-color:#1450c8;color:#fff}
+.site .nm{font-weight:800;font-size:16px}
+.site .tp{font-size:12px;opacity:.7;margin-top:2px}
+.site .next{font-size:12.5px;margin-top:9px;opacity:.85;line-height:1.6}
+.site.hide{display:none}
+.note{font-size:12px;opacity:.65;margin-top:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.panel{background:#fff;border-radius:16px;padding:26px;box-shadow:0 4px 18px rgba(20,30,60,.08)}
+.panel h3{font-size:18px;margin-bottom:12px}
+.mock{border:1.5px solid #dde3ec;border-radius:12px;overflow:hidden}
+.mock .mhead{padding:12px 16px;font-weight:800;font-size:14px;background:#eef2f8;display:flex;justify-content:space-between}
+.mock .mbody{padding:16px;font-size:13.5px;line-height:1.9}
+.mock .mbody h4{font-size:19px;margin-bottom:8px}
+.chip{display:inline-block;background:#e8eefb;color:#1450c8;font-size:11px;font-weight:800;border-radius:6px;padding:3px 8px;margin:2px 2px 0 0}
+.toggle{display:flex;gap:8px;margin-bottom:14px}
+.toggle button{border:2px solid #c9d2de;background:#fff;border-radius:10px;padding:8px 16px;font-weight:800;font-size:13px}
+.toggle button.on{background:#1450c8;color:#fff;border-color:#1450c8}
+.rw{font-size:14.5px;line-height:2;background:#f7f9fc;border-radius:12px;padding:18px;min-height:150px}
+.rw mark{background:#ffe58a;padding:0 2px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.chk{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:12px;padding:16px 18px;cursor:pointer;box-shadow:0 3px 12px rgba(20,30,60,.06);border:2px solid transparent}
+.chk .box{flex:0 0 24px;height:24px;border:2.5px solid #b6c1d1;border-radius:7px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:15px}
+.chk.done{border-color:#1d9e62}
+.chk.done .box{background:#1d9e62;border-color:#1d9e62}
+.chk b{font-size:14.5px;display:block}
+.chk span{font-size:12.5px;opacity:.72;line-height:1.6}
+.progline{margin-top:20px;font-weight:800;font-size:15px}
+footer{padding:38px 0 50px;font-size:13px;opacity:.75;line-height:1.9}
+
+/* ============ 案1 管理画面ブルー：サイドバー＋ダッシュボード ============ */
+body.t1{background:#e9eef6}
+.h1{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.h1 .side{background:#0c2a5e;color:#cfe0f7;padding:26px 0;display:flex;flex-direction:column}
+.h1 .logo{padding:0 24px 22px;border-bottom:1px solid rgba(255,255,255,.16)}
+.h1 .logo b{color:#fff;font-size:19px;display:block}
+.h1 .logo span{font-size:11px;letter-spacing:.18em;color:#8fb4e8}
+.h1 nav{padding:18px 14px;display:flex;flex-direction:column;gap:4px}
+.h1 nav a{padding:11px 14px;border-radius:9px;font-size:14px;font-weight:700;color:#cfe0f7;display:flex;justify-content:space-between;align-items:center}
+.h1 nav a.on{background:#1450c8;color:#fff}
+.h1 nav a em{font-style:normal;background:rgba(255,255,255,.18);border-radius:99px;font-size:11px;padding:2px 9px}
+.h1 .sidefoot{margin-top:auto;padding:18px 24px;border-top:1px solid rgba(255,255,255,.16);font-size:12px;line-height:1.8;color:#8fb4e8}
+.h1 .main{padding:26px 34px 34px;min-width:0}
+.h1 .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.h1 .crumb{font-size:12.5px;color:#6a7a94;font-weight:700}
+.h1 h1{font-size:27px;margin-top:4px;color:#12233f}
+.h1 .search{background:#fff;border:1.5px solid #d3dcee;border-radius:10px;padding:10px 16px;font-size:13px;color:#8a97ad;min-width:230px}
+.h1 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.h1 .kpi{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 3px 12px rgba(20,40,90,.07);border-top:4px solid #1450c8}
+.h1 .kpi:nth-child(2){border-top-color:#e8860b}.h1 .kpi:nth-child(3){border-top-color:#7a4fd0}.h1 .kpi:nth-child(4){border-top-color:#1d9e62}
+.h1 .kpi b{font-size:29px;color:#12233f}
+.h1 .kpi span{display:block;font-size:12px;color:#6a7a94;margin-top:2px;font-weight:700}
+.h1 .tbl{background:#fff;border-radius:14px;box-shadow:0 3px 12px rgba(20,40,90,.07);overflow:hidden}
+.h1 .tbl .th,.h1 .tbl .tr{display:grid;grid-template-columns:1.5fr .62fr 1fr 1.25fr;gap:16px;align-items:center;padding:13px 20px}
+.h1 .tbl .th{background:#f0f4fb;font-size:12px;font-weight:800;color:#5a6c8a;letter-spacing:.06em}
+.h1 .tbl .tr{border-top:1px solid #e6ecf5;cursor:pointer;font-size:13.5px}
+.h1 .tbl .tr:hover{background:#f7faff}
+.h1 .tbl .nm{font-weight:800;color:#12233f}
+.h1 .tbl .tp{font-size:11.5px;color:#8a97ad}
+.h1 .tbl .nx{color:#43506a;font-size:12.5px;line-height:1.55}
+.h1 .tbl .pc{font-size:11.5px;color:#6a7a94;margin-top:4px;font-weight:700}
+body.t1 .sec-tag{color:#1450c8}
+body.t1 .sites{display:flex;flex-direction:column;gap:10px}
+body.t1 .site{background:#fff;border-radius:12px;padding:16px 20px;display:grid;grid-template-columns:1.4fr .8fr 1fr;gap:18px;align-items:center;box-shadow:0 3px 10px rgba(20,40,90,.07)}
+
+/* ============ 案2 カンバンポップ：ボードが画面いっぱい ============ */
+body.t2{background:#fff3e2}
+.h2{min-height:100vh;display:flex;flex-direction:column}
+.h2 .banner{background:#ff8a1e;color:#fff;padding:26px 36px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px;background-image:radial-gradient(rgba(255,255,255,.3) 3px,transparent 3.5px);background-size:26px 26px}
+.h2 .banner h1{font-size:37px;font-weight:900;line-height:1.3;text-shadow:3px 3px 0 rgba(160,60,0,.4)}
+.h2 .banner p{font-size:14.5px;font-weight:700;margin-top:6px;opacity:.96}
+.h2 .banner .big{background:#fff;color:#e86a00;border-radius:18px;padding:14px 22px;text-align:center;transform:rotate(2deg);box-shadow:0 6px 0 rgba(160,60,0,.35);flex:0 0 auto}
+.h2 .banner .big b{font-size:34px;display:block;line-height:1}
+.h2 .banner .big span{font-size:12px;font-weight:900}
+.h2 .board{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:22px 26px 28px;align-items:start}
+.h2 .col{background:#ffe7c7;border-radius:18px;padding:14px;min-height:340px}
+.h2 .col[data-st="doing"]{background:#ffe0b8}.h2 .col[data-st="check"]{background:#e7dcff}.h2 .col[data-st="done"]{background:#d2f2df}
+.h2 .colh{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:16px;padding:2px 6px 12px;color:#5a3a10}
+.h2 .colh em{font-style:normal;background:#fff;border-radius:99px;padding:2px 11px;font-size:13px}
+.h2 .kcard{background:#fff;border-radius:14px;padding:15px 16px;margin-bottom:12px;box-shadow:0 4px 0 rgba(0,0,0,.09);cursor:pointer;border-left:8px solid #8a94a6}
+.h2 .kcard[data-st="doing"]{border-left-color:#e8860b}.h2 .kcard[data-st="check"]{border-left-color:#7a4fd0}.h2 .kcard[data-st="done"]{border-left-color:#1d9e62}
+.h2 .kcard:hover{transform:translateY(-2px)}
+.h2 .kcard .nm{font-weight:900;font-size:15.5px}
+.h2 .kcard .tp{font-size:11.5px;color:#8a7a5f;margin:2px 0 9px}
+.h2 .kcard .nx{font-size:12px;color:#6a5a40;line-height:1.6;margin-top:8px}
+.h2 .kcard .mv{font-size:11px;font-weight:900;color:#e86a00;margin-top:9px}
+body.t2 .sec-tag{color:#e86a00}
+body.t2 .sec-title{font-weight:900}
+body.t2 .filters button.on{background:#ff8a1e;border-color:#ff8a1e}
+body.t2 .sites{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+body.t2 .site{background:#fff;border-radius:18px;padding:20px;border-top:10px solid #8a94a6;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+body.t2 .site[data-st="doing"]{border-top-color:#e8860b}
+body.t2 .site[data-st="check"]{border-top-color:#7a4fd0}
+body.t2 .site[data-st="done"]{border-top-color:#1d9e62}
+body.t2 .panel{border:3px solid #ffe1bd;border-radius:22px}
+body.t2 .toggle button.on{background:#ff8a1e;border-color:#ff8a1e}
+body.t2 .chk{border-radius:18px}
+</style>
+<style>
+/* ============ 案3 新聞風：多欄記事レイアウト ============ */
+body.t3{background:#f7f2e7;font-family:"Noto Serif CJK JP",serif;color:#1d1a14}
+.h3{max-width:1220px;margin:0 auto;padding:26px 34px 40px;min-height:100vh}
+.h3 .mast{border-top:5px solid #1d1a14;border-bottom:1px solid #1d1a14;padding:10px 2px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;letter-spacing:.14em}
+.h3 .mast b{font-size:27px;letter-spacing:.32em}
+.h3 .grid{display:grid;grid-template-columns:2.15fr 1fr;gap:0;margin-top:24px}
+.h3 .lead{padding-right:34px;border-right:1px solid #b9a888}
+.h3 .lead .kick{color:#a33b1f;font-weight:900;letter-spacing:.28em;font-size:13px}
+.h3 .lead h1{font-size:56px;line-height:1.28;font-weight:900;margin:12px 0 16px}
+.h3 .lead .deck{font-size:18px;line-height:1.85;border-top:2px solid #1d1a14;border-bottom:1px solid #b9a888;padding:14px 0;font-weight:700}
+.h3 .cols3{columns:3;column-gap:26px;column-rule:1px solid #d8cbb0;margin-top:18px;font-size:14.5px;line-height:2;text-align:justify}
+.h3 .cols3 p{margin-bottom:12px}
+.h3 .cols3 p:first-child::first-letter{font-size:44px;font-weight:900;float:left;line-height:1;padding:4px 8px 0 0;color:#a33b1f}
+.h3 .side{padding-left:30px}
+.h3 .side h2{font-size:17px;letter-spacing:.2em;border-bottom:3px double #1d1a14;padding-bottom:9px}
+.h3 .news{list-style:none}
+.h3 .news li{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:13px 0;border-bottom:1px dotted #b9a888;cursor:pointer}
+.h3 .news .no{font-size:24px;font-weight:900;color:#a33b1f;line-height:1.1}
+.h3 .news b{font-size:15.5px;line-height:1.5;display:block}
+.h3 .news span{font-size:12.5px;color:#6a5f4a;line-height:1.65;display:block;margin-top:3px}
+.h3 .ed{margin-top:20px;border:1.5px solid #1d1a14;padding:18px 20px;background:#fffdf6}
+.h3 .ed h3{font-size:16px;margin-bottom:8px}
+.h3 .ed p{font-size:13.5px;line-height:1.9}
+body.t3 .sec-tag{color:#a33b1f}
+body.t3 .sec-title{font-weight:900;border-bottom:2px solid #1d1a14;padding-bottom:10px}
+body.t3 .filters button{border-radius:0;border-color:#1d1a14;background:transparent;font-family:inherit}
+body.t3 .filters button.on{background:#1d1a14;color:#f7f2e7}
+body.t3 .sites{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+body.t3 .site{border-bottom:1px solid #cbbfa5;padding:18px 2px 18px 56px;position:relative}
+body.t3 .site .idx{position:absolute;left:0;top:14px;font-size:30px;font-weight:900;color:#a33b1f}
+body.t3 .badge{border-radius:0}
+body.t3 .panel{background:transparent;box-shadow:none;border:1.5px solid #1d1a14;border-radius:0}
+body.t3 .mock{border-color:#1d1a14;border-radius:0}
+body.t3 .mock .mhead{background:#1d1a14;color:#f7f2e7}
+body.t3 .rw{background:#fffdf6;border:1px solid #cbbfa5;border-radius:0}
+body.t3 .toggle button{border-radius:0;border-color:#1d1a14;font-family:inherit}
+body.t3 .toggle button.on{background:#a33b1f;border-color:#a33b1f}
+body.t3 .chk{background:transparent;box-shadow:none;border-bottom:1px solid #cbbfa5;border-radius:0}
+body.t3 .chk .box{border-radius:0;border-color:#1d1a14}
+
+/* ============ 案4 ダークターミナル：端末画面 ============ */
+body.t4{background:#070b08;color:#c9e7d4;font-family:"DejaVu Sans Mono","Noto Sans CJK JP",monospace}
+.h4{min-height:100vh;padding:30px 34px;display:flex}
+.h4 .win{flex:1;border:1.5px solid #1e4a30;border-radius:14px;background:#0b100c;box-shadow:0 0 0 6px #0e1710,0 24px 70px rgba(0,0,0,.65);overflow:hidden;display:flex;flex-direction:column}
+.h4 .bar2{background:#14231a;padding:13px 20px;display:flex;align-items:center;gap:9px;border-bottom:1px solid #1e4a30}
+.h4 .dot{width:14px;height:14px;border-radius:50%}
+.h4 .bar2 .ttl{margin-left:14px;font-size:13.5px;color:#7fb894;letter-spacing:.06em}
+.h4 .scr{padding:28px 36px 32px;font-size:16.5px;line-height:1.95;overflow:hidden}
+.h4 .cmd{color:#eafff2;font-weight:700}
+.h4 .cmd::before{content:"$ ";color:#2eff96}
+.h4 .out{color:#8fc7a5}
+.h4 .ok{color:#2eff96;font-weight:700}
+.h4 .warn{color:#ffb020}.h4 .vio{color:#b18cff}.h4 .dim{color:#5f7a68}
+.h4 .row4{display:grid;grid-template-columns:34px 300px 150px 210px 1fr;gap:14px;padding:5px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.h4 .row4:hover{background:rgba(46,255,150,.08)}
+.h4 .ascii{color:#2eff96;letter-spacing:1px}
+.h4 .cursor{display:inline-block;width:11px;height:21px;background:#2eff96;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+body.t4 .sec-tag{color:#2eff96}
+body.t4 .filters button{background:transparent;border-color:#1e4a30;color:#c9e7d4;border-radius:4px;font-family:inherit}
+body.t4 .filters button.on{background:#2eff96;color:#06240f;border-color:#2eff96}
+body.t4 .sites{display:flex;flex-direction:column;gap:8px}
+body.t4 .site{background:#10161d;border:1px solid #1e4a30;border-left:5px solid #2eff96;padding:14px 18px;display:grid;grid-template-columns:1.4fr .8fr 1fr;gap:16px;align-items:center}
+body.t4 .site[data-st="todo"]{border-left-color:#5a6b60}
+body.t4 .site[data-st="doing"]{border-left-color:#ffb020}
+body.t4 .site[data-st="check"]{border-left-color:#b18cff}
+body.t4 .bar{background:#1a242e}.body.t4 .bar i{background:#2eff96}
+body.t4 .bar i{background:#2eff96}
+body.t4 .panel{background:#10161d;border:1px solid #1e4a30;border-radius:6px;box-shadow:none}
+body.t4 .mock{border-color:#1e4a30;border-radius:4px}
+body.t4 .mock .mhead{background:#16202a;color:#2eff96}
+body.t4 .chip{background:#16281c;color:#2eff96}
+body.t4 .rw{background:#0d130e;border:1px solid #1e4a30}
+body.t4 .rw mark{background:#14532d;color:#baffd6}
+body.t4 .toggle button{background:transparent;border-color:#1e4a30;color:#c9e7d4;font-family:inherit}
+body.t4 .toggle button.on{background:#2eff96;color:#06240f;border-color:#2eff96}
+body.t4 .chk{background:#10161d;border:1px solid #1e4a30;box-shadow:none;border-radius:6px}
+body.t4 .chk .box{border-color:#2eff96;border-radius:3px}
+body.t4 .chk.done{border-color:#2eff96}
+
+/* ============ 案5 和風工房：縦書き＋暖簾＋非対称 ============ */
+body.t5{background:#f3ecdd;font-family:"Noto Serif CJK JP",serif;color:#33261a}
+.h5{min-height:100vh;display:flex;flex-direction:column}
+.h5 .noren{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;background:#2e2015;padding:0 3px}
+.h5 .noren span{background:linear-gradient(#4a3421,#3a2817);color:#e8d5ae;text-align:center;font-size:25px;font-weight:900;padding:20px 0 30px;border-bottom:4px solid #b33a1f;letter-spacing:.1em}
+.h5 .body5{flex:1;display:grid;grid-template-columns:1.25fr .75fr;max-width:1240px;width:100%;margin:0 auto;padding:44px 40px 48px;gap:30px}
+.h5 .left{position:relative;padding-right:10px}
+.h5 .enso{width:340px;height:340px;border:15px solid #5a4030;border-radius:50%;border-top-color:transparent;transform:rotate(-24deg);position:relative;margin:6px 0 0 26px}
+.h5 .enso .in{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(24deg);text-align:center}
+.h5 .enso .in b{font-size:76px;color:#33261a;display:block;line-height:1.15}
+.h5 .enso .in span{font-size:15px;letter-spacing:.4em;color:#8a6a45;font-weight:700}
+.h5 .seal{position:absolute;right:6px;top:238px;width:104px;height:104px;border-radius:50%;background:#b33a1f;color:#fff;display:grid;place-items:center;font-size:27px;font-weight:900;line-height:1.25;text-align:center;transform:rotate(9deg);box-shadow:0 8px 22px rgba(140,40,15,.35);border:4px double #f3ecdd}
+.h5 .tags{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+.h5 .tag5{background:#fbf7ec;border:1.5px solid #d8c49a;border-top:9px solid #8a94a6;border-radius:4px;padding:13px 18px;box-shadow:4px 4px 0 rgba(90,64,48,.16);min-width:128px}
+.h5 .tag5[data-st="doing"]{border-top-color:#e8860b}.h5 .tag5[data-st="check"]{border-top-color:#7a4fd0}.h5 .tag5[data-st="done"]{border-top-color:#1d9e62}
+.h5 .tag5 b{font-size:30px;display:block}
+.h5 .tag5 span{font-size:13px;font-weight:700;color:#7a5f3d}
+.h5 .left p{margin-top:30px;font-size:15.5px;line-height:2.05;max-width:560px}
+.h5 .right{display:flex;justify-content:flex-end;gap:26px}
+.h5 .vert{writing-mode:vertical-rl;font-weight:900;line-height:1.5}
+.h5 .vert.main{font-size:58px;letter-spacing:.14em;color:#2e2015}
+.h5 .vert.main em{color:#b33a1f;font-style:normal}
+.h5 .vert.sub{font-size:19px;letter-spacing:.42em;color:#8a6a45;padding-top:8px}
+body.t5 .sec-tag{color:#b33a1f}
+body.t5 .sec-title{font-weight:900}
+body.t5 .filters button{border-radius:3px;border-color:#b39b72;background:#fbf7ec;font-family:inherit}
+body.t5 .filters button.on{background:#b33a1f;border-color:#b33a1f}
+body.t5 .sites{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+body.t5 .site{background:#fbf7ec;border:1.5px solid #d8c49a;border-radius:4px;padding:20px;position:relative;box-shadow:5px 5px 0 rgba(90,64,48,.18)}
+body.t5 .site .idx{position:absolute;top:-13px;left:14px;background:#b33a1f;color:#fff;font-size:12px;font-weight:900;padding:3px 10px;border-radius:2px}
+body.t5 .bar i{background:#b33a1f}
+body.t5 .panel{background:#fbf7ec;border:1.5px solid #d8c49a;border-radius:4px;box-shadow:5px 5px 0 rgba(90,64,48,.15)}
+body.t5 .mock{border-color:#d8c49a;border-radius:3px}
+body.t5 .mock .mhead{background:#5a4030;color:#f3ecdd}
+body.t5 .chip{background:#f0e2c4;color:#8a5a1f}
+body.t5 .rw{background:#fffdf4;border:1px solid #d8c49a}
+body.t5 .toggle button{border-radius:3px;border-color:#b39b72;font-family:inherit}
+body.t5 .toggle button.on{background:#b33a1f;border-color:#b33a1f}
+body.t5 .chk{background:#fbf7ec;border:1.5px solid #d8c49a;box-shadow:none;border-radius:4px}
+body.t5 .chk .box{border-radius:50%;border-color:#b39b72}
+body.t5 .chk.done{border-color:#b33a1f}
+body.t5 .chk.done .box{background:#b33a1f;border-color:#b33a1f}
+.site .idx{display:none}
+body.t3 .site .idx,body.t5 .site .idx{display:block}
+
+@media(max-width:640px){
+ .wrap{padding:0 18px}section{padding:40px 0}
+ .sec-title{font-size:25px}.cols,.checks{grid-template-columns:1fr}
+ body.t1 .site,body.t4 .site{grid-template-columns:1fr;gap:8px}
+ body.t2 .sites,body.t3 .sites,body.t5 .sites{grid-template-columns:1fr}
+ #switcher{flex-wrap:wrap;max-width:92vw}
+ /* 案1 スマホ：上部バー＋横スクロールメニュー＋カード一覧 */
+ .h1{grid-template-columns:1fr;min-height:auto}
+ .h1 .side{padding:0}
+ .h1 .logo{padding:16px 18px 10px;border-bottom:0}
+ .h1 .logo b{font-size:18px}
+ .h1 nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:8px 14px 16px;gap:8px}
+ .h1 nav a{flex:0 0 auto;padding:9px 14px;font-size:13px;gap:8px}
+ .h1 .sidefoot{display:none}
+ .h1 .main{padding:18px}
+ .h1 h1{font-size:22px;line-height:1.4}
+ .h1 .kpis{grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+ .h1 .kpi{padding:13px 15px}.h1 .kpi b{font-size:25px}
+ .h1 .tbl .th{display:none}
+ .h1 .tbl .tr{grid-template-columns:1fr auto;gap:6px 12px;padding:13px 16px}
+ .h1 .tbl .nx{display:none}
+ .h1 .search{display:none}
+ /* 案2 スマホ：バナー縦積み＋ボードは状態ごとに縦積み */
+ .h2{min-height:auto}
+ .h2 .banner{flex-direction:column;align-items:flex-start;padding:22px 20px;gap:14px}
+ .h2 .banner h1{font-size:27px}
+ .h2 .banner .big{padding:10px 18px}.h2 .banner .big b{font-size:27px;display:inline;margin-right:8px}
+ .h2 .board{display:flex;flex-direction:column;padding:16px;gap:14px}
+ .h2 .col{min-height:0;width:100%}
+ /* 案3 スマホ：題字中央＋一欄記事 */
+ .h3{padding:18px;min-height:auto}
+ .h3 .mast{flex-direction:column;align-items:center;gap:4px;text-align:center}
+ .h3 .mast b{font-size:24px}
+ .h3 .grid{grid-template-columns:1fr;margin-top:18px}
+ .h3 .lead{padding-right:0;border-right:0}
+ .h3 .lead h1{font-size:33px}
+ .h3 .lead .deck{font-size:15.5px}
+ .h3 .cols3{columns:1;font-size:14px}
+ .h3 .side{padding-left:0;margin-top:26px}
+ /* 案4 スマホ：端末は名前＋状態＋バーのみ */
+ .h4{padding:12px;min-height:auto}
+ .h4 .scr{padding:18px 16px;font-size:12.5px;line-height:1.85}
+ .h4 .bar2 .ttl{font-size:11.5px;white-space:nowrap;overflow:hidden}
+ .h4 .row4{grid-template-columns:24px 1fr auto;gap:8px;padding:5px 4px}
+ .h4 .row4 .nx4,.h4 .row4 .tp4{display:none}
+ /* 案5 スマホ：縦書き見出しを上に、円相は中央に小さく */
+ .h5{min-height:auto}
+ .h5 .noren span{font-size:15px;padding:12px 0 18px}
+ .h5 .body5{grid-template-columns:1fr;padding:24px 20px 32px;gap:8px}
+ .h5 .right{order:-1;justify-content:flex-start;gap:18px}
+ .h5 .vert.main{font-size:34px}
+ .h5 .vert.sub{font-size:14px}
+ .h5 .enso{width:218px;height:218px;border-width:11px;margin:14px auto 0}
+ .h5 .enso .in b{font-size:46px}
+ .h5 .seal{top:auto;bottom:-6px;right:8px;width:78px;height:78px;font-size:20px}
+ .h5 .tags{margin-top:26px;gap:9px}
+ .h5 .tag5{min-width:0;flex:1;padding:10px 12px}.h5 .tag5 b{font-size:24px}
+ .h5 .left p{margin-top:22px;font-size:14.5px}
+}
+</style></head>
+<body class="t1">
+<div id="switcher"></div>
+<div id="hero"></div>
+
+<section id="sites"><div class="wrap">
+<div class="sec-tag">PROGRESS</div>
+<h2 class="sec-title">10サイトの進行を、一覧で見える化</h2>
+<p class="sec-lead">各サイトの状態・進捗・次にやることを一画面で共有します。状態ボタンで絞り込み、カードをクリックすると状態が進みます。※表示はすべてサンプルです。</p>
+<div class="filters" id="filters"></div>
+<div class="sites" id="siteList"></div>
+<p class="note">※サンプルデータです。実際は貴社のサイト一覧に合わせて構成し、毎月の納品時にこの一覧と作業内容をご報告します。</p>
+</div></section>
+
+<section id="work"><div class="wrap">
+<div class="sec-tag">PRODUCTION</div>
+<h2 class="sec-title">下層ページ量産と、AI文章の仕上げ</h2>
+<p class="sec-lead">既存ページの型を読み取り、同じトーンで下層ページを量産します。文章はAIで下書き・リライトし、人の目で整えて掲載します。</p>
+<div class="cols">
+<div class="panel"><h3>下層ページ制作の例（サンプル）</h3>
+<div class="mock"><div class="mhead"><span>さっぽろ整骨院（サンプル）</span><span>下層ページ</span></div>
+<div class="mbody"><h4>肩こり・腰痛の施術について</h4>
+<p>デスクワークによる肩の張りや、立ち仕事による腰の負担でお悩みの方へ。当院では姿勢の確認から行い、お一人おひとりの状態に合わせた施術をご提案します。</p>
+<p style="margin-top:8px"><span class="chip">料金案内</span><span class="chip">アクセス</span><span class="chip">よくある質問</span><span class="chip">ご予約</span></p>
+</div></div>
+<p class="note">トップページの見出し・余白・ボタン形状をそのまま踏襲し、違和感のない下層ページを追加します。</p></div>
+<div class="panel"><h3>AI文章リライト（前後比較）</h3>
+<div class="toggle"><button id="rwBefore" class="on" onclick="setRw(0)">リライト前</button><button id="rwAfter" onclick="setRw(1)">リライト後</button></div>
+<div class="rw" id="rwBox"></div>
+<p class="note">AIの下書きをそのまま載せず、読みやすさ・検索意図・店舗の言葉づかいに合わせて整えます。</p></div>
+</div></div></section>
+
+<section id="check"><div class="wrap">
+<div class="sec-tag">PRE-LAUNCH CHECK</div>
+<h2 class="sec-title">公開前チェックは、項目で漏れなく</h2>
+<p class="sec-lead">公開前に全項目を確認し、チェック結果をそのままご報告します。項目をクリックすると完了状態になります。</p>
+<div class="checks" id="checkList"></div>
+<p class="progline" id="progLine"></p>
+</div></section>
+
+<footer><div class="wrap">
+恐竜スタジオ｜Webサイト制作・立ち上げサポート<br>
+このページは提案用の実際のWebデモです。表示内容はサンプルであり、正式な進行は貴社のサイト構成に合わせて調整いたします。
+</div></footer>
+
+<script>
+const THEMES=["案1 管理画面","案2 カンバン","案3 新聞風","案4 ダーク","案5 和風"];
+const SITES=[
+["さっぽろ整骨院","整体・整骨院サイト","doing",70,"施術メニュー下層ページを量産中"],
+["北の味覚 まるや","飲食店サイト","check",90,"公開前チェック・写真差し替え待ち"],
+["道央リフォーム","リフォーム会社サイト","todo",15,"既存ページの型を確認し構成案作成"],
+["あおぞら歯科","歯科クリニックサイト","doing",55,"AI文章リライト・診療案内を整備中"],
+["函館みなと不動産","不動産サイト","done",100,"公開完了・月次報告済み"],
+["十勝ベーカリー麦畑","パン屋サイト","doing",40,"商品ページの画像選定・生成中"],
+["札幌中央法律事務所","士業サイト","todo",10,"方向性ヒアリング・素材整理から開始"],
+["えぞ鹿ジビエ直売所","ECサイト","check",85,"決済まわりの表示確認・最終修正"],
+["小樽ガラス工房","工房・体験サイト","doing",60,"体験予約ページの下層制作中"],
+["旭川あさひ塾","学習塾サイト","todo",20,"コース紹介ページの文章下書き作成"]];
+const ST={todo:"未着手",doing:"作業中",check:"確認中",done:"公開済み"};
+const ORDER=["todo","doing","check","done"];
+const CHECKS=[
+["リンク切れ確認","全ページの内部・外部リンクを巡回して確認"],
+["スマホ表示確認","主要ページを実機幅で崩れなく表示"],
+["フォーム送信テスト","問い合わせフォームの送受信を実際にテスト"],
+["画像の代替テキスト","主要画像に内容が伝わる説明文を設定"],
+["タイトル・説明文","各ページの検索向けタイトルと説明文を整備"],
+["アクセス解析の設置","計測タグが全ページで動作するか確認"],
+["誤字・表記ゆれ","店名・住所・電話番号の表記を統一"],
+["表示速度の確認","重い画像を圧縮し読み込みを軽くする"]];
+const RW=[
+"当院は肩こり腰痛などの施術を行っています。姿勢が悪いと肩こりになります。デスクワークの人は肩が凝ります。施術を受けると楽になります。気になる人は来てください。",
+"デスクワークで肩が張る、夕方になると腰が重い——そんなお悩みはありませんか。当院では<mark>姿勢の確認から</mark>行い、状態に合わせた施術をご提案します。まずはお気軽にご相談ください。"];
+let curTheme=1,curFilter="all";
+const cnt=st=>SITES.filter(s=>s[2]===st).length;
+const badge=st=>`<span class="badge st-${st}">${ST[st]}</span>`;
+function advance(i){const s=SITES[i];s[2]=ORDER[(ORDER.indexOf(s[2])+1)%4];renderHero();renderSites();}
+
+function hero1(){return `<div class="h1">
+<aside class="side"><div class="logo"><b>立ち上げ管理</b><span>LAUNCH CONSOLE</span></div>
+<nav><a class="on" href="#sites">ダッシュボード<em>10</em></a><a href="#sites">サイト一覧<em>${cnt("doing")}</em></a>
+<a href="#work">制作・AI文章</a><a href="#check">公開前チェック<em>8</em></a><a href="#check">月次報告</a></nav>
+<div class="sidefoot">恐竜スタジオ<br>進行管理デモ（サンプル）</div></aside>
+<div class="main"><div class="topbar"><div><div class="crumb">ホーム ／ 進行管理</div>
+<h1>制作途中10サイトの進行ダッシュボード</h1></div><div class="search">サイト名で検索…</div></div>
+<div class="kpis">
+<div class="kpi"><b>${cnt("todo")}</b><span>未着手</span></div>
+<div class="kpi"><b>${cnt("doing")}</b><span>作業中</span></div>
+<div class="kpi"><b>${cnt("check")}</b><span>確認中</span></div>
+<div class="kpi"><b>${cnt("done")}</b><span>公開済み</span></div></div>
+<div class="tbl"><div class="th"><span>サイト</span><span>状態</span><span>進捗</span><span>次の一手（クリックで状態更新）</span></div>
+${SITES.slice(0,7).map((s,i)=>`<div class="tr" onclick="advance(${i})"><div><div class="nm">${s[0]}</div><div class="tp">${s[1]}（サンプル）</div></div>
+<div>${badge(s[2])}</div><div><div class="bar"><i style="width:${s[3]}%"></i></div><div class="pc">${s[3]}%</div></div>
+<div class="nx">${s[4]}</div></div>`).join("")}
+</div><p class="note">※表示はサンプルです。行をクリックすると状態が進みます。</p></div></div>`;}
+
+function hero2(){return `<div class="h2">
+<div class="banner"><div><h1>10サイト、ボードで一目瞭然！</h1>
+<p>カードをクリックすると次の列へ進みます。3ヶ月で全部「公開済み」へ運びます。</p></div>
+<div class="big"><b>3ヶ月</b><span>立ち上げ期間</span></div></div>
+<div class="board">${ORDER.map(st=>`<div class="col" data-st="${st}">
+<div class="colh"><span>${ST[st]}</span><em>${cnt(st)}</em></div>
+${SITES.map((s,i)=>s[2]!==st?"":`<div class="kcard" data-st="${st}" onclick="advance(${i})">
+<div class="nm">${s[0]}</div><div class="tp">${s[1]}（サンプル）</div>
+<div class="bar"><i style="width:${s[3]}%;background:${st==="done"?"#1d9e62":st==="check"?"#7a4fd0":st==="doing"?"#e8860b":"#8a94a6"}"></i></div>
+<div class="nx">次：${s[4]}</div><div class="mv">進捗${s[3]}%　クリックで次へ →</div></div>`).join("")}
+</div>`).join("")}</div></div>`;}
+
+function hero3(){return `<div class="h3">
+<div class="mast"><span>札幌発・制作支援</span><b>立ち上げ新聞</b><span>サンプル号</span></div>
+<div class="grid"><article class="lead">
+<div class="kick">特集 ― 制作途中の十サイト</div>
+<h1>止まっていた十のサイト、<br>三ヶ月で公開へ</h1>
+<p class="deck">大まかな方向性だけをいただき、必要な作業はこちらで洗い出して判断する。コーディングと修正、下層ページの量産、AIによる文章と画像の仕上げ、公開前の点検まで、多サイト並行で自走する体制をご提案します。</p>
+<div class="cols3">
+<p>制作途中のサイトが十ほど残っている――その状態から完成と公開まで運ぶには、まず全体の見える化が要ります。どのサイトがどこまで進み、次に何をすべきかを一覧にし、優先順位をつけて着手します。</p>
+<p>デザインは既存の型を読み取り、見出しや余白、ボタンの形をそのまま踏襲します。文章はAIで下書きとリライトを行い、検索意図と店舗の言葉づかいに合わせて人の目で整えます。画像も選定と生成で不足分を補います。</p>
+<p>進め方は月ごとに区切ります。初月は状況整理と優先サイトへの着手、二ヶ月目は多サイト並行の本格進行、三ヶ月目は残サイトの完成と公開前チェック。各月の終わりに成果物を納品し、進捗を報告します。</p>
+</div></article>
+<aside class="side"><h2>サイト別・最新情報</h2><ul class="news">
+${SITES.slice(0,6).map((s,i)=>`<li onclick="advance(${i})"><span class="no">${String(i+1).padStart(2,"0")}</span>
+<div><b>${s[0]}（${ST[s[2]]}・${s[3]}%）</b><span>${s[4]}。${s[1]}、表示はサンプル。</span></div></li>`).join("")}
+</ul><div class="ed"><h3>編集部より</h3>
+<p>右の一覧をクリックすると状態が進みます。実際の進行では、この一覧と作業内容を毎月ご報告いたします。</p></div>
+</aside></div></div>`;}
+
+function hero4(){const bar4=p=>{const f=Math.round(p/10);return "█".repeat(f)+"░".repeat(10-f);};
+const cls={todo:"dim",doing:"warn",check:"vio",done:"ok"};
+return `<div class="h4"><div class="win">
+<div class="bar2"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>
+<span class="ttl">kyoryu@studio: ~/launch-support — zsh</span></div>
+<div class="scr">
+<div class="cmd">launch --sites 10 --months 3 --mode parallel</div>
+<div class="out">制作途中の10サイトを検出。状態を走査しています… <span class="ok">完了</span></div>
+<div class="out">対象: コーディング / 修正 / 下層ページ / AI文章・画像 / 公開前チェック</div>
+<div style="height:14px"></div>
+${SITES.map((s,i)=>`<div class="row4" onclick="advance(${i})"><span class="dim">${String(i+1).padStart(2,"0")}</span>
+<span>${s[0]}</span><span class="${cls[s[2]]}">[${ST[s[2]]}]</span>
+<span class="ascii">${bar4(s[3])} ${s[3]}%</span><span class="nx4 out">${s[4]}</span></div>`).join("")}
+<div style="height:14px"></div>
+<div class="out">公開済み <span class="ok">${cnt("done")}</span> / 確認中 <span class="vio">${cnt("check")}</span> / 作業中 <span class="warn">${cnt("doing")}</span> / 未着手 <span class="dim">${cnt("todo")}</span>　<span class="dim">※表示はサンプル。行クリックで状態更新</span></div>
+<div class="cmd">next --monthly-delivery <span class="cursor"></span></div>
+</div></div></div>`;}
+
+function hero5(){return `<div class="h5">
+<div class="noren">${"立ち上げ工房恐竜".split("").map(c=>`<span>${c}</span>`).join("")}</div>
+<div class="body5"><div class="left">
+<div class="enso"><div class="in"><div><b>十サイト</b><span>三ヶ月で公開</span></div></div></div>
+<div class="seal">公開<br>準備中</div>
+<div class="tags">${ORDER.map(st=>`<div class="tag5" data-st="${st}"><b>${cnt(st)}</b><span>${ST[st]}</span></div>`).join("")}</div>
+<p>大まかな方向性をいただければ、必要な作業は工房の側で見立てて進めます。既存デザインの型を守りながら下層ページを仕立て、文章と画像はAIの手も借りて整え、公開前の点検まで丁寧に運びます。※表示はサンプルです。</p>
+</div>
+<div class="right"><div class="vert sub">制作途中サイト立ち上げ支援</div>
+<div class="vert main">十のサイトを、<br><em>三ヶ月で公開</em>まで。</div></div>
+</div></div>`;}
+
+const HEROES=[hero1,hero2,hero3,hero4,hero5];
+function renderHero(){document.getElementById("hero").innerHTML=HEROES[curTheme-1]();}
+function setTheme(i){curTheme=i;document.body.className="t"+i+(document.body.classList.contains("bare")?" bare":"");
+ document.querySelectorAll("#switcher button").forEach((b,j)=>b.classList.toggle("on",j===i-1));renderHero();}
+const sw=document.getElementById("switcher");
+THEMES.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>setTheme(i+1);sw.appendChild(b);});
+const fl=document.getElementById("filters");
+[["all","すべて"],...Object.entries(ST)].forEach(([k,v],i)=>{
+ const b=document.createElement("button");b.textContent=v;if(i===0)b.className="on";
+ b.onclick=()=>{curFilter=k;fl.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");renderSites();};
+ fl.appendChild(b);});
+function renderSites(){const list=document.getElementById("siteList");list.innerHTML="";
+ SITES.forEach((s,i)=>{const d=document.createElement("div");
+  d.className="site"+(curFilter!=="all"&&s[2]!==curFilter?" hide":"");d.dataset.st=s[2];d.title="クリックで状態が進みます";
+  d.innerHTML=`<span class="idx">${String(i+1).padStart(2,"0")}</span><div><div class="nm">${s[0]}</div><div class="tp">${s[1]}（サンプル）</div></div>
+  <div>${badge(s[2])}</div>
+  <div><div class="bar"><i style="width:${s[3]}%"></i></div><div class="next">次：${s[4]}（進捗${s[3]}%）</div></div>`;
+  d.onclick=()=>advance(i);list.appendChild(d);});}
+function setRw(i){document.getElementById("rwBox").innerHTML=RW[i];
+ document.getElementById("rwBefore").classList.toggle("on",i===0);
+ document.getElementById("rwAfter").classList.toggle("on",i===1);}
+setRw(0);
+const cl=document.getElementById("checkList");
+function updProg(){const n=cl.querySelectorAll(".chk.done").length;
+ document.getElementById("progLine").textContent=`チェック進捗：${n} / ${CHECKS.length} 項目完了`+(n===CHECKS.length?"　― 公開準備が整いました":"");}
+CHECKS.forEach((c,i)=>{const d=document.createElement("div");d.className="chk"+(i<3?" done":"");
+ d.innerHTML=`<div class="box">${i<3?"✓":""}</div><div><b>${c[0]}</b><span>${c[1]}</span></div>`;
+ d.onclick=()=>{d.classList.toggle("done");d.querySelector(".box").textContent=d.classList.contains("done")?"✓":"";updProg();};
+ cl.appendChild(d);});
+updProg();renderSites();
+const q=new URLSearchParams(location.search);
+if(q.get("bare"))document.body.classList.add("bare");
+setTheme(parseInt(q.get("theme")||"1"));
+if(q.get("sec"))setTimeout(()=>{const el=document.getElementById(q.get("sec"));
+ if(el)window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-10);},60);
+</script></body></html>

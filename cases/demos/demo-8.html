@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>ComfyUI Character Consistency Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:"Noto Sans CJK JP",sans-serif}
+body{background:#10131c;color:#e8ecf4;width:1600px;height:1000px;overflow:hidden}
+header{height:64px;display:flex;align-items:center;gap:16px;padding:0 22px;background:#171b28;border-bottom:1px solid #262c40}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#7c5cff,#22c3aa);display:flex;align-items:center;justify-content:center;font-weight:800}
+header b{font-size:19px} header span{color:#8b94ab;font-size:14px}
+.sp{flex:1}.pill{border:1px solid #333c58;border-radius:999px;padding:6px 14px;font-size:13px;color:#aeb8cf}
+.pill.on{color:#3ddc97;border-color:#245c46}
+#run{background:#7c5cff;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:700;cursor:pointer}
+main{display:grid;grid-template-columns:250px 1fr 330px;height:936px}
+aside{padding:18px 16px;background:#141826;border-right:1px solid #262c40}
+aside h3,.right h3{font-size:13px;color:#8b94ab;letter-spacing:.08em;margin-bottom:12px}
+.theme{border:1px solid #2b3350;border-radius:14px;padding:14px;margin-bottom:12px;cursor:pointer;background:#181d2e}
+.theme b{font-size:16px;display:block;margin-bottom:5px}.theme p{font-size:12.5px;color:#93a0ba;line-height:1.5}
+.theme.act{border-color:#7c5cff;background:#211b3d;box-shadow:0 0 0 1px #7c5cff inset}
+.note{margin-top:16px;border:1px dashed #39436a;border-radius:12px;padding:12px;font-size:12.5px;color:#aeb8cf;line-height:1.7}
+.center{padding:18px 20px;display:flex;flex-direction:column;gap:14px;background:radial-gradient(circle at 70% 0,#1d2440,#10131c 55%)}
+.graph{position:relative;height:430px;border:1px solid #2b3350;border-radius:18px;background:#121627;background-image:radial-gradient(#2a3150 1.4px,transparent 1.4px);background-size:26px 26px}
+.node{position:absolute;width:196px;border-radius:13px;padding:11px 13px;background:#1c2236;border:1.5px solid #39436a;transition:.35s}
+.node b{font-size:14px;display:block}.node p{font-size:12px;color:#93a0ba;margin-top:3px;line-height:1.45}
+.node .dot{position:absolute;right:12px;top:13px;width:9px;height:9px;border-radius:50%;background:#4a5578}
+.node.lit{border-color:#3ddc97;box-shadow:0 0 22px #3ddc9755}.node.lit .dot{background:#3ddc97}
+.tag{display:inline-block;font-size:11px;border-radius:6px;padding:2px 8px;margin-top:7px;background:#2a3150;color:#c6cfe4}
+svg.wires{position:absolute;inset:0;width:100%;height:100%}
+.results{flex:1;border:1px solid #2b3350;border-radius:18px;background:#141826;padding:16px 18px}
+.results h3{font-size:15px;margin-bottom:4px}.results .sub{font-size:12.5px;color:#93a0ba;margin-bottom:12px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.shot{border-radius:14px;overflow:hidden;border:1px solid #333c58;background:#0d1020;opacity:.25;filter:blur(7px);transform:translateY(8px);transition:.7s}
+.shot.show{opacity:1;filter:none;transform:none}
+.shot svg{display:block;width:100%;height:196px}
+.shot figcaption{padding:8px 11px;font-size:12.5px;color:#c6cfe4;display:flex;justify-content:space-between}
+.shot figcaption em{font-style:normal;color:#3ddc97}
+.right{padding:18px 18px;background:#141826;border-left:1px solid #262c40}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;background:#1c2236;color:#aeb8cf;border:1px solid #333c58;border-radius:10px;padding:9px 0;font-size:13.5px;cursor:pointer}
+.tabs button.act{background:#7c5cff;color:#fff;border-color:#7c5cff}
+.row{margin-bottom:15px}.row label{font-size:13px;color:#aeb8cf;display:flex;justify-content:space-between;margin-bottom:7px}
+input[type=range]{width:100%;accent-color:#7c5cff}
+.seg{display:flex;gap:8px}.seg button{flex:1;background:#1c2236;color:#c6cfe4;border:1px solid #333c58;border-radius:9px;padding:9px 0;font-size:13px;cursor:pointer}
+.seg button.act{background:#2a9d8f;border-color:#2a9d8f;color:#fff}
+.log{background:#0d1020;border:1px solid #262c40;border-radius:12px;padding:12px;font-family:monospace;font-size:12px;line-height:1.75;color:#7ee2b8;height:196px;overflow:hidden}
+.bar{height:9px;background:#262c40;border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c5cff,#3ddc97);transition:width .4s}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+td,th{border-bottom:1px solid #262c40;padding:8px 6px;text-align:left;color:#c6cfe4}
+th{color:#8b94ab}.good{color:#3ddc97}.mid{color:#f2c14e}
+.deliv{border:1px solid #2b3350;border-radius:13px;padding:13px 14px;margin-bottom:11px;background:#181d2e}
+.deliv b{font-size:14.5px;display:block;margin-bottom:4px}.deliv p{font-size:12.5px;color:#93a0ba;line-height:1.6}
+.hidden{display:none}
+</style></head><body>
+<header><div class="logo">C</div><b>ComfyUI Character Studio</b><span>キャラクター一貫性・構図制御・カット接続 技術検証デモ</span>
+<div class="sp"></div><div class="pill on">ローカルPC環境 接続済み</div><div class="pill" id="queue">Queue 0</div>
+<button id="run" onclick="demoRun()">▶ Queue Prompt</button></header>
+<main>
+<aside><h3>検証テーマ</h3>
+<div class="theme act" id="th-identity" onclick="demoTheme('identity')"><b>① キャラクター一貫性</b><p>同一キャラを異なるカットでも同じ外見に保つ</p></div>
+<div class="theme" id="th-composition" onclick="demoTheme('composition')"><b>② 構図・カメラ・複数キャラ</b><p>角度と立ち位置を狙いどおりに制御する</p></div>
+<div class="theme" id="th-continuity" onclick="demoTheme('continuity')"><b>③ 前後カットの接続</b><p>カットをまたいでも絵と動きをつなぐ</p></div>
+<div class="note">検証は自社のローカルPC環境で実施。<br>使用モデルは商用利用可能なもののみ、事前にご相談のうえ選定します。</div>
+</aside>
+<section class="center">
+<div class="graph" id="graph">
+<svg class="wires" viewBox="0 0 980 430" preserveAspectRatio="none">
+<path d="M220 90 C 300 90, 320 150, 400 160" stroke="#7c5cff" fill="none" stroke-width="2.5"/>
+<path d="M220 230 C 300 230, 320 190, 400 180" stroke="#22c3aa" fill="none" stroke-width="2.5"/>
+<path d="M596 165 C 660 165, 680 120, 760 118" stroke="#f2a65a" fill="none" stroke-width="2.5"/>
+<path d="M596 195 C 660 200, 680 280, 760 282" stroke="#4cc9f0" fill="none" stroke-width="2.5"/>
+<path d="M430 300 C 470 260, 480 230, 500 205" stroke="#ef6f9c" fill="none" stroke-width="2.5"/>
+</svg>
+<div class="node" data-n="0" style="left:24px;top:52px"><span class="dot"></span><b>Load Checkpoint</b><p id="ckpt">flux1-dev.safetensors</p><span class="tag">商用利用可</span></div>
+<div class="node" data-n="1" style="left:24px;top:196px"><span class="dot"></span><b>Character LoRA</b><p>キャラ特徴を固定<br>strength <span id="loraV">0.85</span></p><span class="tag">同一人物の核</span></div>
+<div class="node" data-n="2" style="left:404px;top:128px"><span class="dot"></span><b>KSampler</b><p>steps 28 / CFG 3.5<br>seed <span id="seedV">421337</span> 固定</p></div>
+<div class="node" data-n="3" style="left:404px;top:292px"><span class="dot"></span><b>ControlNet</b><p id="cnP">depth / pose で構図指定</p><span class="tag">角度・立ち位置</span></div>
+<div class="node" data-n="4" style="left:764px;top:82px"><span class="dot"></span><b>VAE Decode</b><p>latent → 画像</p></div>
+<div class="node" data-n="5" style="left:764px;top:248px"><span class="dot"></span><b>Save / Preview</b><p>生成条件をメタデータ保存<br>再現手順書へ自動記録</p></div>
+</div>
+<div class="results"><h3 id="resTitle">生成結果 — 同一キャラクター・4カット</h3>
+<div class="sub" id="resSub">髪型・衣装・配色を固定し、カットだけを変えて一貫性を確認します</div>
+<div class="strip" id="strip"></div></div>
+</section>
+<section class="right">
+<div class="tabs"><button class="act" id="tab-param" onclick="demoTab('param')">パラメータ</button>
+<button id="tab-report" onclick="demoTab('report')">比較・評価</button>
+<button id="tab-deliv" onclick="demoTab('deliv')">成果物</button></div>
+<div id="pane-param">
+<h3>カメラ角度</h3><div class="row"><div class="seg" id="angles">
+<button class="act" onclick="demoAngle(0)">正面</button><button onclick="demoAngle(1)">斜め</button>
+<button onclick="demoAngle(2)">横顔</button><button onclick="demoAngle(3)">俯瞰</button></div></div>
+<div class="row"><label>Character LoRA strength <span id="lv">0.85</span></label>
+<input type="range" min="40" max="100" value="85" oninput="lv.textContent=(this.value/100).toFixed(2);loraV.textContent=(this.value/100).toFixed(2)"></div>
+<div class="row"><label>ControlNet weight <span id="cv">0.70</span></label>
+<input type="range" min="30" max="100" value="70" oninput="cv.textContent=(this.value/100).toFixed(2)"></div>
+<div class="row"><label>Steps <span id="sv">28</span></label>
+<input type="range" min="16" max="44" value="28" oninput="sv.textContent=this.value"></div>
+<div class="bar"><i id="prog"></i></div><div style="font-size:12px;color:#8b94ab" id="progT">待機中</div>
+<div class="log" id="log" style="margin-top:14px">[ready] local ComfyUI connected<br>[ready] workflow loaded: character_v3.json<br>[ready] 商用利用可モデルのみ使用</div>
+</div>
+<div id="pane-report" class="hidden"><h3>手法 × モデル 比較表</h3>
+<table><tr><th>手法</th><th>一貫性</th><th>構図</th><th>補完</th></tr>
+<tr><td>LoRAのみ</td><td class="good">◎</td><td class="mid">△</td><td>中</td></tr>
+<tr><td>LoRA+ControlNet</td><td class="good">◎</td><td class="good">◎</td><td>小</td></tr>
+<tr><td>参照画像方式</td><td class="mid">○</td><td class="good">◎</td><td>中</td></tr>
+<tr><td>seed固定のみ</td><td class="mid">△</td><td class="mid">△</td><td>大</td></tr></table>
+<div class="note" style="margin-top:16px">評価レポート：品質 / 再現性 / 補完成本 / 残課題をテーマごとに整理し、改善案まで提示します。</div>
+</div>
+<div id="pane-deliv" class="hidden"><h3>納品物</h3>
+<div class="deliv"><b>再利用できる workflow ファイル</b><p>そのまま実行できる形で納品。再現手順書付き。</p></div>
+<div class="deliv"><b>検証記録 一式</b><p>モデル・パラメータ・プロンプト・生成画像・所感をセットで記録。手法×モデル比較表と改善案を含む。</p></div>
+<div class="deliv"><b>評価レポート</b><p>品質・再現性・補完成本・残課題を整理。</p></div>
+<div class="note">NDA対応可。成果物の著作権は検収時に譲渡し、二次利用はいたしません。</div>
+</div>
+</section></main>
+<script>
+// abstract character: teal bob hair + amber scarf + navy outfit (same identity every shot)
+function char(x,y,s,flip,scarf){return `<g transform="translate(${x},${y}) scale(${flip?-s:s},${s})">
+<path d="M-34 118 Q-38 52 0 46 Q38 52 34 118 Z" fill="#26355e"/>
+<path d="M-34 118 Q0 96 34 118 L34 132 L-34 132 Z" fill="#1b2747"/>
+<rect x="-7" y="30" width="14" height="22" rx="6" fill="#f2c9a4"/>
+<circle cx="0" cy="2" r="34" fill="#f6d3ae"/>
+<path d="M-38 8 Q-42 -40 0 -42 Q42 -40 38 8 L34 44 Q26 18 24 -6 Q0 -26 -24 -6 Q-26 18 -34 44 Z" fill="#1f8a8c"/>
+<path d="M-38 8 Q-20 -14 8 -18 Q-6 -34 -30 -26 Q-40 -14 -38 8Z" fill="#27a6a8"/>
+<circle cx="-13" cy="4" r="3.4" fill="#223"/><circle cx="13" cy="4" r="3.4" fill="#223"/>
+<path d="M-6 17 Q0 21 6 17" stroke="#b56a4a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<circle cx="30" cy="-24" r="7" fill="#f2a65a"/>
+<path d="M-26 52 Q0 68 26 52 L20 76 Q0 88 -20 76 Z" fill="${scarf||'#f2a65a'}"/>
+<rect x="-4" y="66" width="9" height="34" rx="4" fill="${scarf||'#e08a3c'}"/></g>`}
+function scene(kind){
+ const bg={identity:['#f7e8d8','#f3d9c2'],comp:['#dfeaf5','#c9dcee'],cont:['#e6e2f4','#d3cbee']}[kind];
+ const head=`<svg viewBox="0 0 300 210"><defs><linearGradient id="g${Math.random()}" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs>
+ <rect width="300" height="210" fill="${bg[0]}"/><circle cx="252" cy="42" r="26" fill="#fff3"/>
+ <rect y="168" width="300" height="42" fill="#00000014"/>`;
+ if(kind==='identity')return[
+  head+char(150,58,1.05)+'</svg>',head+char(96,72,.82)+char(216,86,.6,true)+'</svg>',
+  head+char(150,44,1.28)+'</svg>',head+char(196,66,.9,true)+'<rect x="18" y="30" width="86" height="110" rx="8" fill="#ffffff55"/></svg>'];
+ if(kind==='comp')return[
+  head+char(150,58,1.05)+'</svg>',head+char(150,58,1.05,true)+'</svg>',
+  head+char(88,74,.85)+char(212,74,.85,true,'#7c5cff')+'</svg>',
+  head+char(70,92,.62)+char(150,66,.95)+char(232,92,.62,true,'#7c5cff')+'</svg>'];
+ return[
+  head+char(70,66,.95)+'</svg>',head+char(128,62,.98)+'</svg>',
+  head+char(186,62,.98)+'</svg>',head+char(238,66,.95,true)+'</svg>'];
+}
+const THEMES={
+ identity:{t:'生成結果 — 同一キャラクター・4カット',s:'髪型・衣装・配色を固定し、カットだけを変えて一貫性を確認します',
+  caps:[['カット01 正面','一致 ◎'],['カット02 引き','一致 ◎'],['カット03 寄り','一致 ◎'],['カット04 斜め','一致 ○']],kind:'identity'},
+ composition:{t:'生成結果 — 構図・角度・複数キャラ制御',s:'ControlNet で角度と立ち位置を指定し、狙いどおり出るか確認します',
+  caps:[['正面','指定どおり'],['斜め','指定どおり'],['2キャラ対面','位置 ◎'],['3キャラ配置','位置 ○']],kind:'comp'},
+ continuity:{t:'生成結果 — 前後カットの接続',s:'連続する4カットで外見・色味・位置のつながりを確認します',
+  caps:[['カットA','接続 ◎'],['カットB','接続 ◎'],['カットC','接続 ◎'],['カットD','接続 ○']],kind:'cont'}};
+let cur='identity',running=false;
+function render(show){
+ const th=THEMES[cur],svgs=scene(th.kind);
+ strip.innerHTML=svgs.map((s,i)=>`<figure class="shot${show?' show':''}" style="transition-delay:${i*0.45}s">${s}
+ <figcaption><span>${th.caps[i][0]}</span><em>${th.caps[i][1]}</em></figcaption></figure>`).join('');
+ resTitle.textContent=th.t;resSub.textContent=th.s;
+}
+function demoTheme(k){cur=k;document.querySelectorAll('.theme').forEach(e=>e.classList.remove('act'));
+ document.getElementById('th-'+k).classList.add('act');render(true);log2('[theme] '+k+' workflow loaded')}
+function demoAngle(i){document.querySelectorAll('#angles button').forEach((b,j)=>b.classList.toggle('act',i===j));
+ if(cur!=='composition')demoTheme('composition');render(false);setTimeout(()=>render(true),250);
+ log2('[controlnet] camera angle -> '+['front','three-quarter','profile','high angle'][i])}
+function demoTab(k){['param','report','deliv'].forEach(x=>{
+ document.getElementById('pane-'+x).classList.toggle('hidden',x!==k);
+ document.getElementById('tab-'+x).classList.toggle('act',x===k)})}
+function log2(s){log.innerHTML+='<br>'+s;log.scrollTop=9999}
+function demoRun(){if(running)return;running=true;render(false);
+ document.querySelectorAll('.node').forEach(n=>n.classList.remove('lit'));
+ queue.textContent='Queue 1';progT.textContent='生成中…';log2('[queue] prompt started');
+ let i=0;const iv=setInterval(()=>{const ns=document.querySelectorAll('.node');
+  if(i<ns.length){ns[i].classList.add('lit');prog.style.width=((i+1)/ns.length*100)+'%';i++}
+  else{clearInterval(iv);render(true);queue.textContent='Queue 0';progT.textContent='完了 — 4枚生成';
+   log2('[done] 4 images saved (seed fixed)');log2('[record] 条件を検証記録へ保存');running=false}},620)}
+render(true);
+</script></body></html>

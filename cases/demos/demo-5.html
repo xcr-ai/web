@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新開地カツサンド（冷凍）LPデモ｜八喜為</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans CJK JP",sans-serif;color:#3a2a1a;background:#f7efe0;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+section{padding:72px 0}
+.secEb{font-size:12px;letter-spacing:.35em;font-weight:700}
+h2.secT{font-size:34px;line-height:1.4;margin:8px 0 14px}
+.secLead{font-size:15px;opacity:.85;max-width:640px}
+#switcher{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:99;background:rgba(38,26,16,.94);border-radius:999px;padding:8px;display:flex;gap:6px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:96vw;overflow-x:auto}
+#switcher button{border:0;cursor:pointer;background:transparent;color:#e9dcc2;font:700 13px "Noto Sans CJK JP";padding:9px 15px;border-radius:999px;white-space:nowrap}
+#switcher button.on{background:#e8a33d;color:#2b1d0e}
+body.bare #switcher{display:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;max-width:1180px;margin:0 auto}
+.logo{font-family:"Noto Serif CJK JP",serif;font-weight:900;font-size:26px;letter-spacing:.14em}
+.logo small{display:block;font-family:"Noto Sans CJK JP";font-size:10px;letter-spacing:.42em;font-weight:700;opacity:.7}
+nav ul{display:flex;gap:26px;list-style:none;font-size:13px;font-weight:700}
+nav a{color:inherit;text-decoration:none}
+@media(max-width:700px){nav ul{display:none}section{padding:52px 0}h2.secT{font-size:27px}}
+.hero{position:relative;overflow:hidden}
+.heroIn{max-width:1180px;margin:0 auto;padding:20px 28px 70px;position:relative}
+.eyebrow{font-size:13px;font-weight:900;letter-spacing:.3em}
+h1{line-height:1.28}
+.heroCopy{font-size:15px;max-width:520px}
+.cta{display:inline-block;font-weight:900;padding:15px 34px;font-size:15px;cursor:pointer;border:0;text-decoration:none}
+.heroNote{font-size:12px;opacity:.75;margin-left:14px}
+.badge,.enBig,.noren,.rays{display:none}
+.sandNote{font-size:11px;opacity:.7;text-align:center;margin-top:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+@media(max-width:700px){.grid3{grid-template-columns:1fr}}
+.card{padding:28px 24px}
+.card .role{font-size:11px;font-weight:900;letter-spacing:.28em}
+.card h3{font-size:23px;margin:6px 0 8px}
+.card p{font-size:13.5px;opacity:.88}
+.stepNum{font-weight:900}
+.setBtns{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 18px}
+.setBtns button{cursor:pointer;font:900 15px "Noto Sans CJK JP";padding:12px 22px;background:#fff;border:2px solid #b98a52;color:#6b4a24;border-radius:999px}
+.setBtns button.on{background:#a85b1e;border-color:#a85b1e;color:#fff}
+#setOut{font-size:16px}#setOut b{color:#a85b1e;font-size:19px}
+.priceNote{font-size:12.5px;opacity:.75;margin-top:8px}
+.faq details{padding:18px 4px}
+.faq summary{cursor:pointer;font-weight:900;font-size:15.5px;list-style:none}
+.faq summary::before{content:"Q. "}
+.faq details p{font-size:14px;opacity:.88;padding:8px 0 2px 26px}
+.shopBox{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer{padding:34px 28px 90px;text-align:center;font-size:12px;opacity:.75}
+
+/* 案1 老舗和風：縦書き・暖簾・濃茶×金 */
+body.t1{background:#241708;color:#f3e7cf;font-family:"Noto Serif CJK JP",serif}
+body.t1 nav{border-bottom:1px solid #8a6a34}body.t1 .logo{color:#e9c877}
+body.t1 .noren{display:flex;gap:6px;max-width:1180px;margin:0 auto;padding:0 28px}
+body.t1 .noren i{flex:1;height:74px;background:linear-gradient(#5a3410,#4a2a0c);border-bottom:3px solid #c99b45;position:relative;font-style:normal}
+body.t1 .noren i::after{content:"八";position:absolute;inset:0;display:grid;place-items:center;color:#e9c877;font-size:30px;font-weight:900}
+body.t1 .hero{background:radial-gradient(circle at 18% 90%,rgba(201,155,69,.22),transparent 42%),#241708}
+body.t1 .heroIn{padding-top:44px}
+body.t1 #posterWrap{display:flex;flex-direction:row-reverse;gap:52px;align-items:stretch;min-height:540px}
+body.t1 #heroCols{display:contents}
+body.t1 .heroTxt{display:flex;flex-direction:row-reverse;gap:32px;align-items:flex-start}
+body.t1 h1{writing-mode:vertical-rl;font-size:54px;letter-spacing:.12em;color:#f7ecd2;border-right:1px solid #8a6a34;padding-right:24px}
+body.t1 h1 .acc{color:#e9c877}
+body.t1 .eyebrow{writing-mode:vertical-rl;color:#c99b45;letter-spacing:.5em}
+body.t1 .heroSide{max-width:290px;padding-top:8px}
+body.t1 .heroCopy{color:#e2d2ae}
+body.t1 .cta{background:#8a2f1d;color:#f7ecd2;border:1px solid #c99b45;border-radius:2px;margin-top:26px;letter-spacing:.2em}
+body.t1 .heroVisual{flex:1;display:grid;place-items:center;align-content:center;background:radial-gradient(circle,#3d2810 0 58%,transparent 59%);border:1px solid #8a6a34;outline:6px double #57401c;outline-offset:-16px;padding:36px}
+body.t1 section{border-top:1px solid #57401c}
+body.t1 .secEb{color:#c99b45}body.t1 h2.secT{color:#f7ecd2}
+body.t1 .grid3{gap:0;border:1px solid #8a6a34}
+body.t1 .card{background:#2e1e0b;border-right:1px solid #8a6a34;text-align:center;padding:38px 26px}
+body.t1 .card:last-child{border-right:0}
+body.t1 .card .role{color:#c99b45}
+body.t1 .card h3{writing-mode:vertical-rl;margin:14px auto;font-size:27px;letter-spacing:.3em;color:#f7ecd2;max-height:200px}
+body.t1 .stepNum{font-size:40px;color:#c99b45}
+body.t1 .setBtns button{background:transparent;border:1px solid #c99b45;color:#e9c877;border-radius:2px;font-family:"Noto Serif CJK JP"}
+body.t1 .setBtns button.on{background:#8a2f1d;color:#f7ecd2}
+body.t1 #setOut b{color:#e9c877}
+body.t1 .faq details{border-bottom:1px solid #57401c}
+body.t1 .shopBox{border:1px solid #8a6a34;padding:30px;background:#2e1e0b}
+@media(max-width:700px){body.t1 #posterWrap{flex-direction:column;min-height:0}body.t1 h1{font-size:38px}body.t1 .heroTxt{width:100%}body.t1 .heroSide{flex:1;max-width:none}body.t1 .card{border-right:0;border-bottom:1px solid #8a6a34}}
+
+/* 案2 雑誌エディトリアル：大英字・記事風・白地 */
+body.t2{background:#fdfaf3;color:#2b2118}
+body.t2 nav{border-bottom:3px double #2b2118}
+body.t2 .logo{font-family:"Noto Sans CJK JP";letter-spacing:.02em}
+body.t2 .enBig{display:block;font-weight:900;font-size:clamp(52px,10vw,132px);letter-spacing:-.015em;line-height:.95;color:transparent;-webkit-text-stroke:2.5px #7a4a1c;white-space:nowrap}
+body.t2 .enBig b{color:#7a4a1c;-webkit-text-stroke:0}
+body.t2 .magMeta{display:flex;justify-content:space-between;border-top:1px solid #2b2118;border-bottom:1px solid #2b2118;padding:8px 2px;font-size:12px;font-weight:700;letter-spacing:.22em;margin:16px 0 30px}
+body.t2 .heroCols{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:start}
+body.t2 .heroVisual{background:linear-gradient(160deg,#f3e2c2,#e7c491);padding:44px 30px;border:1px solid #2b2118;box-shadow:12px 12px 0 #7a4a1c}
+body.t2 h1{font-family:"Noto Serif CJK JP";font-size:44px;font-weight:900}
+body.t2 h1 .acc{color:#b3541e}
+body.t2 .eyebrow{color:#b3541e}
+body.t2 .heroCopy{margin-top:16px}
+body.t2 .heroCopy{border-left:3px solid #b3541e;padding-left:16px}
+body.t2 .cta{background:#2b2118;color:#fdfaf3;border-radius:0;margin-top:24px;letter-spacing:.14em}
+body.t2 section{border-top:1px solid #2b2118}
+body.t2 .secEb{color:#b3541e}
+body.t2 h2.secT{font-family:"Noto Serif CJK JP";font-weight:900;font-size:40px}
+body.t2 .grid3{display:block;margin-top:10px}
+body.t2 .card{display:grid;grid-template-columns:64px 1fr 1.4fr;gap:24px;align-items:baseline;padding:24px 2px;border-bottom:1px solid #d8c8a8;background:transparent}
+body.t2 .card .role{font-size:15px;letter-spacing:.1em;color:#b3541e;font-family:"Noto Serif CJK JP"}
+body.t2 .card h3{font-family:"Noto Serif CJK JP";font-size:26px;margin:0}
+body.t2 .stepNum{font-size:15px;color:#b3541e;letter-spacing:.2em}
+body.t2 .setBtns button{border-radius:0;border:1.5px solid #2b2118;color:#2b2118}
+body.t2 .setBtns button.on{background:#b3541e;border-color:#b3541e;color:#fff}
+body.t2 .faq details{border-bottom:1px solid #d8c8a8}
+body.t2 .shopBox{border-top:3px double #2b2118;border-bottom:3px double #2b2118;padding:26px 2px}
+@media(max-width:700px){body.t2 .heroCols{grid-template-columns:1fr}body.t2 .card{grid-template-columns:1fr;gap:4px}body.t2 h1{font-size:34px}}
+
+/* 案3 通販ポップ：太帯・バッジ・オレンジ */
+body.t3{background:#fff3df;color:#4a2c10}
+body.t3 nav{background:#e8760f;color:#fff;max-width:none;padding-left:max(28px,calc(50% - 562px));padding-right:max(28px,calc(50% - 562px))}
+body.t3 .logo{font-family:"Noto Sans CJK JP";color:#fff}
+body.t3 .hero{background:repeating-linear-gradient(-45deg,#ffe3b8 0 26px,#ffd9a0 26px 52px)}
+body.t3 .heroIn{text-align:center;padding-top:36px}
+body.t3 .eyebrow{display:inline-block;background:#c0391b;color:#fff;padding:7px 22px;border-radius:999px;letter-spacing:.14em;transform:rotate(-2deg)}
+body.t3 h1{font-size:48px;font-weight:900;color:#5a2d08;text-shadow:3px 3px 0 #fff;margin:18px 0 6px}
+body.t3 h1 .acc{color:#e8760f;background:#fff;padding:0 14px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+body.t3 .heroCopy{margin:14px auto 0;font-weight:700}
+body.t3 .heroVisual{position:relative;max-width:520px;margin:24px auto 0;background:#fff;border:4px solid #5a2d08;border-radius:28px;padding:20px 34px;box-shadow:0 14px 0 rgba(90,45,8,.18)}
+body.t3 .badge{display:grid;place-items:center;position:absolute;width:128px;height:128px;border-radius:50%;background:#c0391b;color:#fff;font-weight:900;font-size:17px;line-height:1.35;text-align:center;transform:rotate(12deg);border:4px dashed #ffd9a0;right:-34px;top:-40px;z-index:2;padding:12px}
+body.t3 .badge2{left:-34px;right:auto;top:auto;bottom:-34px;background:#7a9a2e;transform:rotate(-10deg)}
+body.t3 .cta{background:#e8760f;color:#fff;border-radius:999px;font-size:19px;padding:19px 52px;box-shadow:0 7px 0 #a85408;margin-top:38px}
+body.t3 .heroNote{display:block;margin:14px 0 0;font-weight:700}
+body.t3 section{padding:60px 0}
+body.t3 section.alt{background:#ffdfae}
+body.t3 .secEb{color:#c0391b}
+body.t3 h2.secT{font-weight:900;font-size:38px;color:#5a2d08}
+body.t3 .card{background:#fff;border:3px solid #5a2d08;border-radius:22px;box-shadow:6px 6px 0 #e8a33d}
+body.t3 .card .role{display:inline-block;background:#e8760f;color:#fff;padding:3px 14px;border-radius:999px;letter-spacing:.1em}
+body.t3 .card h3{font-weight:900}
+body.t3 .stepNum{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#c0391b;color:#fff;font-size:26px;margin-bottom:12px}
+body.t3 .setBtns button{border:3px solid #5a2d08;color:#5a2d08;border-radius:16px;padding:15px 26px;font-size:17px;box-shadow:0 5px 0 #d8b98a}
+body.t3 .setBtns button.on{background:#e8760f;color:#fff;box-shadow:0 2px 0 #a85408}
+body.t3 .faq details{background:#fff;border:3px solid #5a2d08;border-radius:18px;padding:16px 22px;margin-bottom:14px}
+body.t3 .shopBox{background:#5a2d08;color:#ffe9c9;border-radius:26px;padding:34px}
+@media(max-width:700px){body.t3 h1{font-size:38px}body.t3 .badge{width:96px;height:96px;font-size:13px;right:-8px}body.t3 .badge2{left:-8px}}
+
+/* 案4 高級ミニマル：余白・細字・黒茶×クリーム */
+body.t4{background:#f4efe6;color:#33261a;font-weight:300}
+body.t4 nav{max-width:860px}
+body.t4 .logo{font-weight:400;letter-spacing:.34em;font-size:20px}
+body.t4 nav ul{font-weight:400;letter-spacing:.2em;font-size:11px}
+body.t4 .wrap{max-width:860px}
+body.t4 section{padding:110px 0}
+body.t4 .heroIn{max-width:860px;text-align:center;padding:56px 28px 80px}
+body.t4 .eyebrow{letter-spacing:.55em;font-weight:400;font-size:11px;color:#9a7c52}
+body.t4 h1{font-family:"Noto Serif CJK JP";font-weight:400;font-size:38px;letter-spacing:.22em;line-height:1.8;margin:26px 0}
+body.t4 h1 .acc{color:#9a7c52}
+body.t4 .heroCopy{margin:0 auto;font-size:14px;letter-spacing:.08em;line-height:2.2}
+body.t4 .heroVisual{max-width:380px;margin:36px auto 0}
+body.t4 .cta{background:transparent;border:1px solid #33261a;color:#33261a;font-weight:400;letter-spacing:.4em;padding:16px 44px 16px 52px;margin-top:52px;border-radius:0}
+body.t4 .heroNote{display:block;margin:18px 0 0;letter-spacing:.2em}
+body.t4 .secEb{letter-spacing:.55em;font-weight:400;color:#9a7c52;font-size:11px}
+body.t4 h2.secT{font-family:"Noto Serif CJK JP";font-weight:400;letter-spacing:.18em;font-size:30px}
+body.t4 .grid3{display:block;margin-top:20px}
+body.t4 .card{display:grid;grid-template-columns:180px 1fr;gap:30px;padding:30px 0;border-top:1px solid #d9cdb4;background:transparent}
+body.t4 .card:last-child{border-bottom:1px solid #d9cdb4}
+body.t4 .card .role{letter-spacing:.4em;color:#9a7c52;font-weight:400;padding-top:8px}
+body.t4 .card h3{font-family:"Noto Serif CJK JP";font-weight:400;letter-spacing:.14em;font-size:21px}
+body.t4 .stepNum{font-family:"Noto Serif CJK JP";font-weight:400;color:#9a7c52;letter-spacing:.3em;font-size:14px}
+body.t4 .setBtns button{background:transparent;border:1px solid #b8a67f;color:#6b5636;border-radius:0;font-weight:400;letter-spacing:.16em}
+body.t4 .setBtns button.on{background:#33261a;color:#f4efe6;border-color:#33261a}
+body.t4 #setOut b{color:#9a7c52;font-weight:400}
+body.t4 .faq details{border-bottom:1px solid #d9cdb4}
+body.t4 .faq summary{font-weight:400;letter-spacing:.1em}
+body.t4 .shopBox{border-top:1px solid #33261a;border-bottom:1px solid #33261a;padding:44px 0}
+@media(max-width:700px){body.t4 h1{font-size:29px}body.t4 .card{grid-template-columns:1fr;gap:6px}body.t4 section{padding:76px 0}}
+
+/* 案5 昭和レトロ：喫茶ポスター・朱×茶×生成り */
+body.t5{background:#f6ead2;color:#4a2a14;background-image:radial-gradient(rgba(160,90,40,.14) 1.2px,transparent 1.3px);background-size:22px 22px}
+body.t5 nav{border-bottom:4px double #a83a1e}
+body.t5 .logo{color:#a83a1e}
+body.t5 .heroIn{padding-top:34px}
+body.t5 .poster{border:3px solid #4a2a14;outline:2px solid #a83a1e;outline-offset:8px;background:#fbf3df;padding:44px 40px 40px;position:relative;overflow:hidden;text-align:center}
+body.t5 .rays{display:block;position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 42%,rgba(232,163,61,.20) 0 7deg,transparent 7deg 14deg);pointer-events:none}
+body.t5 .poster>*{position:relative}
+body.t5 .eyebrow{display:inline-block;border:2px solid #a83a1e;color:#a83a1e;padding:5px 20px;letter-spacing:.34em;background:#fbf3df}
+body.t5 h1{font-family:"Noto Serif CJK JP";font-weight:900;font-size:50px;color:#4a2a14;margin:22px 0 4px;letter-spacing:.04em}
+body.t5 h1 .acc{color:#a83a1e}
+body.t5 .heroCopy{margin:16px auto 0;font-weight:700}
+body.t5 .heroVisual{position:relative;max-width:460px;margin:20px auto 0;background:#fff8ea;border:2px solid #4a2a14;border-radius:50%/46%;padding:38px 60px}
+body.t5 .badge{display:grid;place-items:center;position:absolute;width:118px;height:118px;border-radius:50%;border:3px double #a83a1e;color:#a83a1e;font-weight:900;font-size:16px;line-height:1.4;text-align:center;transform:rotate(-12deg);right:-30px;top:-24px;background:rgba(251,243,223,.92);padding:10px;z-index:2}
+body.t5 .badge2{display:none}
+body.t5 .cta{background:#a83a1e;color:#fbf3df;border-radius:999px;border:2px solid #4a2a14;box-shadow:0 5px 0 #4a2a14;margin-top:30px;letter-spacing:.16em}
+body.t5 .heroNote{display:block;margin:14px 0 0}
+body.t5 .secEb{color:#a83a1e}
+body.t5 h2.secT{font-family:"Noto Serif CJK JP";font-weight:900;color:#4a2a14}
+body.t5 .grid3{display:block;margin-top:16px;border:3px double #4a2a14;background:#fbf3df;padding:10px 34px}
+body.t5 .card{display:flex;align-items:baseline;gap:18px;padding:22px 0;border-bottom:2px dotted #b98a52;background:transparent}
+body.t5 .card:last-child{border-bottom:0}
+body.t5 .card .role{flex:none;background:#4a2a14;color:#f6ead2;padding:4px 14px;letter-spacing:.18em}
+body.t5 .card h3{font-family:"Noto Serif CJK JP";flex:none;margin:0}
+body.t5 .card p{flex:1}
+body.t5 .stepNum{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;border:3px double #a83a1e;color:#a83a1e;font-size:20px;flex:none;align-self:center}
+body.t5 .setBtns button{background:#fbf3df;border:2px dashed #a83a1e;color:#a83a1e;border-radius:6px}
+body.t5 .setBtns button.on{background:#a83a1e;color:#fbf3df;border-style:solid}
+body.t5 .faq details{border-bottom:2px dotted #b98a52}
+body.t5 .shopBox{border:3px double #4a2a14;background:#fbf3df;padding:32px}
+@media(max-width:700px){body.t5 h1{font-size:38px}body.t5 .card{flex-wrap:wrap}body.t5 .badge{width:92px;height:92px;font-size:13px;right:-6px}body.t5 .poster{padding:34px 18px}}
+</style></head>
+<body class="t1">
+<div id="switcher"></div>
+<nav><div class="logo">八喜為<small>HAKIDAME ・ 神戸 新開地</small></div>
+<ul><li><a href="#collab">3社コラボ</a></li><li><a href="#kodawari">こだわり</a></li><li><a href="#tabekata">食べ方</a></li><li><a href="#set">セット</a></li><li><a href="#faq">よくある質問</a></li></ul></nav>
+<div class="noren"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="hero"><div class="heroIn">
+<div id="posterWrap">
+<div class="rays"></div>
+<span class="enBig">KATSU<b>SANDO</b></span>
+<div class="magMeta" id="magMeta" style="display:none"><span>FOOD STORY</span><span>KOBE SHINKAICHI</span><span>FROZEN DELIVERY</span></div>
+<div id="heroCols">
+<div class="heroTxt">
+<p class="eyebrow">神戸・新開地から、ご家庭へ</p>
+<h1>老舗の味を、<br>冷凍でそのまま。<br><span class="acc">新開地カツサンド</span></h1>
+<div class="heroSide">
+<p class="heroCopy">創業から40年以上守り続ける秘伝の串かつソース、神戸ポークのブランド肉、そして地元ベーカリーの食パン。神戸・新開地の人気店「八喜為」が贈る、夢の3社コラボレーションです。</p>
+<a class="cta" href="#set">セットを見る</a><span class="heroNote">冷凍でお届け／トースターで焼きたての食感に</span>
+</div></div>
+<div class="heroVisual">
+<span class="badge">夢の<br>3社コラボ</span><span class="badge badge2">冷凍で<br>お届け</span>
+<svg viewBox="0 0 520 300" role="img" aria-label="カツサンドのイラスト" style="width:100%">
+<ellipse cx="260" cy="262" rx="190" ry="20" fill="rgba(90,50,20,.18)"/>
+<path d="M70 150 Q260 60 450 150 L450 168 Q260 128 70 168Z" fill="#e8b96f"/>
+<path d="M70 150 Q260 60 450 150" fill="none" stroke="#b97e35" stroke-width="7"/>
+<rect x="78" y="168" width="364" height="26" rx="12" fill="#7fae4c"/>
+<rect x="70" y="192" width="380" height="44" rx="16" fill="#a85b1e"/>
+<circle cx="150" cy="214" r="5" fill="#7c3f10"/><circle cx="250" cy="222" r="5" fill="#7c3f10"/><circle cx="350" cy="212" r="5" fill="#7c3f10"/>
+<path d="M78 236 L442 236 L430 262 Q260 282 90 262Z" fill="#f0cd8d"/>
+<path d="M170 92 q10 -22 0 -40 M260 84 q10 -22 0 -40 M350 92 q10 -22 0 -40" fill="none" stroke="#c99b45" stroke-width="6" stroke-linecap="round"/>
+</svg>
+<p class="sandNote">※写真は正式版で、ご支給いただく商品写真に差し替えます</p>
+</div>
+</div></div>
+</div></header>
+
+<section id="collab"><div class="wrap">
+<p class="secEb">COLLABORATION</p><h2 class="secT">夢の3社コラボレーション</h2>
+<p class="secLead">地元・神戸の3つの味が、ひとつのカツサンドに集まりました。</p>
+<div class="grid3">
+<div class="card"><p class="role">秘伝のソース</p><h3>八喜為</h3><p>神戸・新開地の老舗居酒屋。毎日つぼに追いダシを加え、創業から40年以上変わらない味を守り続けています。</p></div>
+<div class="card"><p class="role">ブランド肉</p><h3>神戸ポーク</h3><p>神戸髙尾牧場のブランド肉。雑味のない澄んだ旨みと、しっとりとした脂の甘みが特長です。</p></div>
+<div class="card"><p class="role">食パン</p><h3>大和家ベーカリー</h3><p>新開地の人気パン屋の食パン。サクサクの衣とジューシーなお肉を、やさしく包み込みます。</p></div>
+</div></div></section>
+
+<section id="kodawari" class="alt"><div class="wrap">
+<p class="secEb">こだわり</p><h2 class="secT">一口でわかる、老舗の仕事</h2>
+<div class="grid3">
+<div class="card"><p class="role">POINT 01</p><h3>昆布とかつおの秘伝ソース</h3><p>昆布とかつおを同割りにし、ウスターソースを加えた風味豊かなソース。やや甘めの仕上げが、カツの旨みを引き立てます。</p></div>
+<div class="card"><p class="role">POINT 02</p><h3>サクサクの衣、ジューシーなお肉</h3><p>手間をかけた丁寧な仕上げで、冷凍でも食感を損なわない工夫を。ご自宅で新開地の名物を堪能できます。</p></div>
+<div class="card"><p class="role">POINT 03</p><h3>ソース単品もご一緒に</h3><p>秘伝の串かつソースは単品でも販売中。焼そば・お好み焼き・たこ焼きなど、幅広い料理に合います。</p></div>
+</div></div></section>
+
+<section id="tabekata"><div class="wrap">
+<p class="secEb">食べ方</p><h2 class="secT">解凍して、焼くだけ</h2>
+<p class="secLead">忙しい日でも、焼きたての美味しさをお楽しみいただけます。</p>
+<div class="grid3">
+<div class="card"><p class="stepNum">1</p><h3>冷蔵庫で自然解凍</h3><p>食べる前に冷蔵庫へ移し、ゆっくり解凍してください。</p></div>
+<div class="card"><p class="stepNum">2</p><h3>トースターで軽く焼く</h3><p>トースターで軽く焼き上げると、衣がサクッとよみがえります。</p></div>
+<div class="card"><p class="stepNum">3</p><h3>外はサクッと、中はジューシー</h3><p>秘伝ソースの香りとともに、新開地の味をお楽しみください。</p></div>
+</div></div></section>
+
+<section id="set" class="alt"><div class="wrap">
+<p class="secEb">セットのご案内</p><h2 class="secT">ご家庭に合わせて選べる食数</h2>
+<p class="secLead">1食から6食まで、ソースとのセットもご用意しています。食数をタップすると内容が表示されます。</p>
+<div class="setBtns" id="setBtns"></div>
+<p id="setOut"></p>
+<p class="priceNote">価格・送料・賞味期限などの詳細は、正式版で販売ページの情報に合わせて掲載します。</p>
+<p style="margin-top:22px"><a class="cta" href="#faq">販売ページで注文する</a></p>
+</div></section>
+
+<section id="faq"><div class="wrap faq">
+<p class="secEb">FAQ</p><h2 class="secT">よくある質問</h2>
+<details open><summary>どのように届きますか？</summary><p>冷凍便でお届けします。お受け取り後は冷凍庫で保管してください。配送エリア・送料の詳細は正式版で販売ページに合わせて掲載します。</p></details>
+<details><summary>解凍と温め方の目安を教えてください。</summary><p>冷蔵庫で自然解凍したあと、トースターで軽く焼き上げてください。詳しい目安は商品同封のご案内にも記載します。</p></details>
+<details><summary>贈りものにも使えますか？</summary><p>ご家庭用はもちろん、大切な方への贈りものにもおすすめです。セット内容は食数に合わせてお選びいただけます。</p></details>
+<details><summary>お店でも食べられますか？</summary><p>神戸・新開地の店舗でもお召し上がりいただけます。営業時間などの詳細は公式サイトでご確認ください。</p></details>
+</div></section>
+
+<section id="shop"><div class="wrap"><div class="shopBox">
+<div><p class="secEb">店舗案内</p><h2 class="secT" style="margin-bottom:4px">八喜為（神戸・新開地）</h2>
+<p class="secLead">老舗居酒屋の味を、冷凍カツサンドで全国のご家庭へ。店舗・通販の詳細は正式版で掲載します。</p></div>
+<a class="cta" href="#set">セットを選ぶ</a>
+</div></div></section>
+<footer>新開地カツサンド（冷凍）LPデモ ― 写真・価格などの詳細は正式版で差し替えます</footer>
+<script>
+var NAMES=['案1 老舗和風','案2 雑誌風','案3 通販ポップ','案4 高級ミニマル','案5 昭和レトロ'];
+var SETS={1:'まずはお試しに。老舗の味を気軽にどうぞ。',2:'ご夫婦・お二人分にちょうどいいセットです。',3:'ご家族で分け合うのにちょうどいい人気のセットです。',4:'週末の食卓にも。まとめ買いにおすすめです。',5:'ご家族みんなで。ソースとのセットも人気です。',6:'たっぷり6食。贈りものやストックにもおすすめです。'};
+var sw=document.getElementById('switcher');
+NAMES.forEach(function(n,i){var b=document.createElement('button');b.textContent=n;b.onclick=function(){DEMO.setTheme(i+1)};sw.appendChild(b)});
+var sb=document.getElementById('setBtns');
+[1,2,3,4,5,6].forEach(function(n){var b=document.createElement('button');b.textContent=n===1?'1食':n+'食セット';b.dataset.n=n;b.onclick=function(){DEMO.pickSet(n)};sb.appendChild(b)});
+window.DEMO={
+ setTheme:function(n){
+  document.body.className='t'+n+(new URLSearchParams(location.search).get('bare')?' bare':'');
+  var pw=document.getElementById('posterWrap');
+  pw.className=(n===5)?'poster':'';
+  document.getElementById('heroCols').className=(n===2)?'heroCols':'';
+  document.getElementById('magMeta').style.display=(n===2)?'flex':'none';
+  Array.prototype.forEach.call(sw.children,function(b,i){b.className=(i===n-1)?'on':''});
+ },
+ pickSet:function(n){
+  Array.prototype.forEach.call(sb.children,function(b){b.className=(+b.dataset.n===n)?'on':''});
+  document.getElementById('setOut').innerHTML='<b>'+(n===1?'1食':n+'食セット')+'</b>　'+SETS[n];
+ }
+};
+var q=new URLSearchParams(location.search);
+DEMO.setTheme(+(q.get('theme')||1));
+DEMO.pickSet(3);
+if(q.get('sec')){var el=document.getElementById(q.get('sec'));if(el)document.documentElement.style.scrollBehavior='auto';setTimeout(function(){window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-6)},80)}
+</script>
+</body></html>

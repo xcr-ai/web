@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="ja" data-theme="1"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECサイト実演デモ｜デザイン5案</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fff;--ink:#1c1c1c;--sub:#777;--acc:#1c1c1c;--accInk:#fff;--card:#fff;--line:#e5e5e5;--rad:2px;--headFont:"Noto Serif CJK JP",serif;--bodyFont:"Noto Sans CJK JP",sans-serif;--heroBg:#f7f5f0;--badge:#1c1c1c}
+body{font-family:var(--bodyFont);background:var(--bg);color:var(--ink);transition:background .3s}
+button{font-family:inherit;cursor:pointer}
+#themeBar{background:#14161a;color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px;flex-wrap:wrap;position:sticky;top:0;z-index:200}
+#themeBar .tb{font-size:12px;letter-spacing:.14em;color:#9fb4c8;font-weight:700;margin-right:4px}
+#themeBar button{background:#232830;color:#dfe7ef;border:1px solid #39424e;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+#themeBar button.on{background:#ffb020;color:#14161a;border-color:#ffb020}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 34px;border-bottom:1px solid var(--line);background:var(--bg)}
+.logo{font-family:var(--headFont);font-size:25px;font-weight:700;letter-spacing:.22em}
+.logo small{display:block;font-size:10px;letter-spacing:.34em;color:var(--sub);font-family:var(--bodyFont);margin-top:2px}
+nav{display:flex;gap:24px;font-size:14px;font-weight:700}
+nav button{background:none;border:0;color:var(--ink);font-size:14px;font-weight:700;padding:6px 2px}
+nav button.on{border-bottom:3px solid var(--acc)}
+.hbtns{display:flex;gap:10px;align-items:center}
+.pill{background:var(--acc);color:var(--accInk);border:0;border-radius:var(--rad);padding:11px 20px;font-weight:800;font-size:14px}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--rad);padding:10px 18px;font-weight:700;font-size:14px}
+main{max-width:1180px;margin:0 auto;padding:0 34px 70px}
+.view{display:none}.view.on{display:block;animation:fin .25s ease both}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{background:var(--heroBg);margin:26px -34px 0;padding:64px 60px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;border-radius:var(--rad)}
+.hero .eb{font-size:12px;letter-spacing:.36em;font-weight:800;color:var(--sub)}
+.hero h1{font-family:var(--headFont);font-size:52px;line-height:1.28;margin:16px 0}
+.hero p{color:var(--sub);line-height:1.9;font-size:15px;max-width:520px}
+.hero .cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.heroArt{height:330px;border-radius:var(--rad);position:relative;overflow:hidden;background:linear-gradient(135deg,#d9cfc0,#a89a83)}
+.heroArt .big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--headFont);font-size:120px;color:rgba(255,255,255,.85)}
+.heroArt .tag{position:absolute;left:18px;bottom:16px;background:rgba(255,255,255,.92);color:#222;padding:8px 14px;font-size:12px;font-weight:700;border-radius:999px}
+.secT{display:flex;align-items:baseline;justify-content:space-between;margin:52px 0 20px}
+.secT h2{font-family:var(--headFont);font-size:30px}
+.secT span{color:var(--sub);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;text-align:left;padding:0;color:var(--ink);width:100%}
+.card .ph{height:190px;position:relative;display:flex;align-items:center;justify-content:center;font-family:var(--headFont);font-size:64px;color:rgba(255,255,255,.9)}
+.card .bd{padding:16px 18px 18px}
+.card .cat{font-size:11px;letter-spacing:.2em;color:var(--sub);font-weight:800}
+.card h3{font-size:16px;margin:7px 0 8px;line-height:1.45}
+.card .pr{font-weight:800;font-size:17px}
+.card .pr s{color:var(--sub);font-weight:400;font-size:13px;margin-left:8px}
+.bdg{position:absolute;top:12px;left:12px;background:var(--badge);color:#fff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;letter-spacing:.08em}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:54px}
+.feat{border:1px solid var(--line);border-radius:var(--rad);padding:24px;background:var(--card)}
+.feat b{display:block;font-size:16px;margin-bottom:9px}
+.feat p{color:var(--sub);font-size:13px;line-height:1.8}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:34px 0 8px}
+.search{flex:1;min-width:220px;display:flex;border:1.5px solid var(--line);border-radius:var(--rad);overflow:hidden;background:var(--card)}
+.search input{flex:1;border:0;padding:14px 16px;font-size:15px;background:transparent;color:var(--ink);outline:none}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px}
+.chip.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.count{color:var(--sub);font-size:14px;margin:14px 0 18px}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:46px;margin-top:38px}
+.dph{height:480px;border-radius:var(--rad);position:relative;display:flex;align-items:center;justify-content:center;font-family:var(--headFont);font-size:150px;color:rgba(255,255,255,.9)}
+.detail h1{font-family:var(--headFont);font-size:36px;line-height:1.4;margin:10px 0}
+.dprice{font-size:30px;font-weight:800;margin:14px 0}
+.dprice s{font-size:17px;color:var(--sub);font-weight:400;margin-left:10px}
+.desc{color:var(--sub);line-height:1.95;font-size:14.5px}
+.optT{font-weight:800;margin:26px 0 12px;font-size:14px;letter-spacing:.06em}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--rad);padding:12px 20px;font-weight:700;font-size:14px}
+.opt.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:var(--rad);overflow:hidden}
+.qty button{width:44px;height:46px;border:0;background:var(--card);color:var(--ink);font-size:20px}
+.qty b{width:52px;text-align:center}
+.addRow{display:flex;gap:14px;margin-top:32px;align-items:stretch}
+.addRow .pill{flex:1;font-size:16px;padding:16px}
+.note{margin-top:18px;background:var(--heroBg);border-radius:var(--rad);padding:16px 18px;font-size:13px;line-height:1.8;color:var(--sub)}
+#drawerWrap{position:fixed;inset:0;z-index:300;display:none}
+#drawerWrap.on{display:block}
+#shade{position:absolute;inset:0;background:rgba(10,12,16,.5)}
+#drawer{position:absolute;right:0;top:0;bottom:0;width:min(440px,92vw);background:#fff;color:#1c1c1c;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.25);animation:slide .28s ease both}
+@keyframes slide{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+#drawer .dh{padding:22px 26px;border-bottom:1px solid #e7e7e7;display:flex;justify-content:space-between;align-items:center}
+#drawer .dh b{font-size:20px}
+#drawer .items{flex:1;overflow:auto;padding:8px 26px}
+.citem{display:grid;grid-template-columns:74px 1fr auto;gap:16px;padding:18px 0;border-bottom:1px solid #eee;align-items:center}
+.citem .th{height:74px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--headFont);font-size:30px}
+.citem h4{font-size:14.5px;line-height:1.45}
+.citem .meta{color:#888;font-size:12.5px;margin:5px 0 9px;line-height:1.6}
+.citem .rm{background:none;border:0;color:#b03a2e;font-size:12.5px;font-weight:700;padding:0}
+.miniqty{display:inline-flex;border:1px solid #ddd;border-radius:6px;overflow:hidden}
+.miniqty button{width:30px;height:30px;border:0;background:#fff;font-size:16px}
+.miniqty b{width:36px;text-align:center;line-height:30px}
+#drawer .df{padding:22px 26px;border-top:1px solid #e7e7e7}
+.trow{display:flex;justify-content:space-between;padding:6px 0;font-size:14.5px;color:#555}
+.trow.total{font-size:19px;font-weight:800;color:#1c1c1c;border-top:1px dashed #ccc;margin-top:8px;padding-top:14px}
+#drawer .pill{width:100%;padding:17px;font-size:16px;margin-top:14px;background:#14161a;color:#fff;border-radius:8px}
+.form{max-width:760px;margin:38px auto 0}
+.form h1{font-family:var(--headFont);font-size:34px;margin-bottom:8px}
+.form .lead{color:var(--sub);line-height:1.9;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.fld label{display:block;font-size:13px;font-weight:800;margin-bottom:8px}
+.fld input,.fld select{width:100%;border:1.5px solid var(--line);border-radius:var(--rad);padding:14px 16px;font-size:15px;background:var(--card);color:var(--ink)}
+.fld.full{grid-column:1/-1}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.pay button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--rad);padding:18px 10px;font-weight:800;font-size:14px;line-height:1.6}
+.pay button small{display:block;font-weight:400;color:var(--sub);font-size:11.5px}
+.pay button.on{border-color:var(--acc);background:var(--heroBg);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.sumbox{border:1px solid var(--line);border-radius:var(--rad);padding:22px 26px;margin-top:28px;background:var(--card)}
+.bigBtn{width:100%;padding:18px;font-size:17px;margin-top:26px}
+.tabs{display:flex;gap:10px;margin-top:26px}
+.done{text-align:center;padding:80px 20px}
+.done .ok{width:96px;height:96px;margin:0 auto 26px;border-radius:50%;background:var(--acc);color:var(--accInk);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800}
+.done h1{font-family:var(--headFont);font-size:38px;margin-bottom:14px}
+.done p{color:var(--sub);line-height:2}
+table{width:100%;border-collapse:collapse;margin-top:26px;background:var(--card);border:1px solid var(--line)}
+th,td{padding:16px 18px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px;vertical-align:middle}
+th{background:var(--heroBg);font-size:12.5px;letter-spacing:.1em}
+.st{display:inline-block;padding:5px 13px;border-radius:999px;font-size:12px;font-weight:800;background:#eef2f7;color:#33506e}
+.st.ship{background:#e6f4ea;color:#1e6b34}.st.wait{background:#fdf0dc;color:#96660a}
+select.stsel{border:1.5px solid var(--line);border-radius:8px;padding:9px 12px;font-weight:700;background:var(--card);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.kpi{border:1px solid var(--line);border-radius:var(--rad);padding:22px;background:var(--card)}
+.kpi small{color:var(--sub);font-weight:700;letter-spacing:.08em}
+.kpi b{display:block;font-size:30px;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:34px;text-align:center;color:var(--sub);font-size:13px;line-height:2}
+#toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,80px);background:#14161a;color:#fff;padding:16px 28px;border-radius:999px;font-weight:800;font-size:15px;z-index:400;transition:transform .3s;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+#toast.on{transform:translate(-50%,0)}
+/* 案2 ポップマーケット */
+[data-theme="2"]{--bg:#fff6d9;--ink:#191919;--sub:#6b5d3f;--acc:#ff4d2e;--accInk:#fff;--card:#fff;--line:#191919;--rad:18px;--headFont:"Noto Sans CJK JP",sans-serif;--heroBg:#ffd23f;--badge:#ff4d2e}
+[data-theme="2"] header{border-bottom:3px solid #191919;background:#fff6d9}
+[data-theme="2"] .logo{letter-spacing:.02em;font-weight:900}
+[data-theme="2"] .hero{border:3px solid #191919;box-shadow:10px 10px 0 #191919}
+[data-theme="2"] .hero h1{font-weight:900}
+[data-theme="2"] .card{border:2.5px solid #191919;box-shadow:6px 6px 0 #191919}
+[data-theme="2"] .pill{border:2.5px solid #191919;box-shadow:4px 4px 0 #191919}
+[data-theme="2"] .chip{border:2px solid #191919}
+[data-theme="2"] .feat{border:2.5px solid #191919;box-shadow:5px 5px 0 #ffd23f}
+/* 案3 深夜ラグジュアリー */
+[data-theme="3"]{--bg:#101319;--ink:#ece5d3;--sub:#9a937f;--acc:#c9a45c;--accInk:#14161a;--card:#171c26;--line:#2b3242;--rad:0px;--headFont:"Noto Serif CJK JP",serif;--heroBg:#171c26;--badge:#c9a45c}
+[data-theme="3"] header{background:#101319}
+[data-theme="3"] .hero{grid-template-columns:1fr;text-align:center;padding:80px 60px}
+[data-theme="3"] .hero p{margin:0 auto}
+[data-theme="3"] .hero .cta{justify-content:center}
+[data-theme="3"] .heroArt{display:none}
+[data-theme="3"] .hero h1{letter-spacing:.14em}
+[data-theme="3"] .card .bd{text-align:center}
+[data-theme="3"] .secT{justify-content:center;flex-direction:column;align-items:center;gap:6px}
+/* 案4 ナチュラル */
+[data-theme="4"]{--bg:#f6f3ea;--ink:#33402e;--sub:#7c8a72;--acc:#5c7c4c;--accInk:#fff;--card:#fffdf6;--line:#ddd8c4;--rad:26px;--headFont:"Noto Serif CJK JP",serif;--heroBg:#e7ecd9;--badge:#5c7c4c}
+[data-theme="4"] header{background:#f6f3ea;border-bottom:0}
+[data-theme="4"] .hero{border-radius:40px}
+[data-theme="4"] .card{border:0;box-shadow:0 14px 34px rgba(80,100,60,.14)}
+[data-theme="4"] .grid{gap:28px}
+[data-theme="4"] .feat{border:0;box-shadow:0 10px 26px rgba(80,100,60,.12)}
+[data-theme="4"] .pill{border-radius:999px}
+[data-theme="4"] .logo{letter-spacing:.08em}
+/* 案5 テック */
+[data-theme="5"]{--bg:#eef1f6;--ink:#12233d;--sub:#64748f;--acc:#155eef;--accInk:#fff;--card:#fff;--line:#cfd9e8;--rad:6px;--headFont:"Noto Sans CJK JP",sans-serif;--heroBg:#12233d;--badge:#155eef}
+[data-theme="5"] header{background:#fff}
+[data-theme="5"] .hero{color:#fff}
+[data-theme="5"] .hero p{color:#b9c8de}
+[data-theme="5"] .hero .eb{color:#7fb0ff}
+[data-theme="5"] .logo{font-family:monospace;letter-spacing:.04em}
+[data-theme="5"] .grid{grid-template-columns:repeat(4,1fr);gap:14px}
+[data-theme="5"] .card .ph{height:140px}
+[data-theme="5"] .card .pr{font-family:monospace;color:#155eef}
+[data-theme="5"] .secT h2{font-size:24px;border-left:6px solid #155eef;padding-left:14px}
+@media(max-width:640px){
+ header{padding:14px 16px;flex-wrap:wrap}
+ .logo{font-size:19px}
+ nav{order:3;width:100%;overflow-x:auto;gap:16px;padding-top:6px}
+ nav button{white-space:nowrap;font-size:13px}
+ .ghost{display:none}
+ main{padding:0 16px 56px}
+ .hero{margin:16px -16px 0;padding:38px 24px;grid-template-columns:1fr;gap:24px}
+ .hero h1{font-size:34px}
+ .heroArt{height:200px}.heroArt .big{font-size:76px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+ .card .ph{height:128px;font-size:44px}
+ .feats{grid-template-columns:1fr 1fr;gap:12px}
+ .detail{grid-template-columns:1fr;gap:24px;margin-top:22px}
+ .dph{height:300px;font-size:96px}
+ .detail h1{font-size:27px}
+ .fgrid{grid-template-columns:1fr}
+ .pay{grid-template-columns:1fr}
+ .kpis{grid-template-columns:1fr 1fr}
+ table{display:block;overflow-x:auto;white-space:nowrap}
+ .secT h2{font-size:23px}
+ #themeBar button{padding:6px 10px;font-size:12px}
+}
+</style></head><body>
+<div id="themeBar"><span class="tb">デザイン案 切替</span></div>
+<header>
+ <div class="logo">YOUR BRAND<small>ONLINE STORE</small></div>
+ <nav id="nav">
+  <button data-go="home" class="on">ホーム</button>
+  <button data-go="list">商品一覧</button>
+  <button data-go="member">会員登録・ログイン</button>
+  <button data-go="orders">注文履歴</button>
+  <button data-go="admin">注文管理（管理側）</button>
+ </nav>
+ <div class="hbtns">
+  <span id="who" style="font-size:13px;font-weight:700"></span>
+  <button class="ghost" onclick="DEMO.go('member')">ログイン</button>
+  <button class="pill" id="cartBtn" onclick="DEMO.openCart()">カート（0）</button>
+ </div>
+</header>
+<main>
+<section class="view on" id="view-home">
+ <div class="hero">
+  <div>
+   <div class="eb">NEW ONLINE STORE</div>
+   <h1 id="heroTitle">ブランドの世界観を、<br>そのまま購入体験へ。</h1>
+   <p>商品一覧・詳細からカート、会員登録、オンライン決済、注文管理まで。初期は基本機能を確実に、将来は商品数・ユーザー数・機能を拡張できるECサイトです。</p>
+   <div class="cta">
+    <button class="pill" onclick="DEMO.go('list')">商品一覧を見る</button>
+    <button class="ghost" onclick="DEMO.go('member')">会員登録する</button>
+   </div>
+  </div>
+  <div class="heroArt"><div class="big">EC</div><div class="tag">商品画像はサンプルです</div></div>
+ </div>
+ <div class="secT"><h2>おすすめ商品</h2><span>正式版は企画書の商品に差し替えます</span></div>
+ <div class="grid" id="featGrid"></div>
+ <div class="feats">
+  <div class="feat"><b>表示速度</b><p>Next.jsの高速表示と画像最適化で、スマホでもストレスなく購入できます。</p></div>
+  <div class="feat"><b>セキュリティ</b><p>決済はStripe等の専門サービスに任せ、カード情報を自社で保持しません。</p></div>
+  <div class="feat"><b>保守性</b><p>フロント・API・DBを分けた構成で、修正と機能追加がしやすい設計です。</p></div>
+  <div class="feat"><b>拡張性</b><p>商品数・ユーザー数の増加、クーポンやポイント追加にも対応できます。</p></div>
+ </div>
+</section>
+
+<section class="view" id="view-list">
+ <div class="secT"><h2>商品一覧</h2><span>検索・カテゴリ絞り込みが実際に動きます</span></div>
+ <div class="tools">
+  <div class="search"><input id="q" placeholder="商品名で検索（例：ギフト）" oninput="DEMO.renderList()"></div>
+ </div>
+ <div class="tools" id="chips"></div>
+ <div class="count" id="count"></div>
+ <div class="grid" id="listGrid"></div>
+</section>
+
+<section class="view" id="view-detail"><div id="detailBox"></div></section>
+
+<section class="view" id="view-checkout">
+ <div class="form">
+  <h1>購入手続き</h1>
+  <p class="lead">配送先とお支払い方法を選んで注文を確定します。カード決済は、決済サービス（Stripe推奨）の選定後に正式接続します。本デモは決済画面の流れの実演です。</p>
+  <div class="fgrid">
+   <div class="fld"><label>お名前</label><input id="coName" value="山田 太郎"></div>
+   <div class="fld"><label>メールアドレス</label><input value="taro@example.com"></div>
+   <div class="fld"><label>郵便番号</label><input value="100-0001"></div>
+   <div class="fld"><label>住所</label><input value="東京都千代田区千代田1-1"></div>
+   <div class="fld full"><label>お支払い方法</label>
+    <div class="pay" id="payBox">
+     <button class="on" data-pay="クレジットカード（Stripe）">クレジットカード<small>Stripe決済・本人認証対応</small></button>
+     <button data-pay="コンビニ払い">コンビニ払い<small>全国のコンビニでお支払い</small></button>
+     <button data-pay="代金引換">代金引換<small>商品到着時にお支払い</small></button>
+    </div>
+   </div>
+  </div>
+  <div class="sumbox" id="coSum"></div>
+  <button class="pill bigBtn" onclick="DEMO.placeOrder()">注文を確定する</button>
+ </div>
+</section>
+
+<section class="view" id="view-complete">
+ <div class="done">
+  <div class="ok">✓</div>
+  <h1>ご注文ありがとうございます</h1>
+  <p id="doneTxt"></p>
+  <div class="cta" style="display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap">
+   <button class="pill" onclick="DEMO.go('orders')">注文履歴を見る</button>
+   <button class="ghost" onclick="DEMO.go('list')">買い物を続ける</button>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="view-member">
+ <div class="form">
+  <h1>会員登録・ログイン</h1>
+  <p class="lead">会員登録で注文履歴の確認、配送先の保存、次回購入の入力省略ができます。認証は安全な仕組みで実装し、パスワードは暗号化して管理します。</p>
+  <div class="tabs">
+   <button class="chip on" id="tabReg" onclick="DEMO.memberTab('reg')">新規会員登録</button>
+   <button class="chip" id="tabLog" onclick="DEMO.memberTab('log')">ログイン</button>
+  </div>
+  <div class="fgrid" id="regBox">
+   <div class="fld"><label>お名前</label><input id="regName" value="山田 太郎"></div>
+   <div class="fld"><label>メールアドレス</label><input value="taro@example.com"></div>
+   <div class="fld"><label>パスワード</label><input type="password" value="password123"></div>
+   <div class="fld"><label>電話番号</label><input value="090-0000-0000"></div>
+  </div>
+  <div class="fgrid" id="logBox" style="display:none">
+   <div class="fld"><label>メールアドレス</label><input value="taro@example.com"></div>
+   <div class="fld"><label>パスワード</label><input type="password" value="password123"></div>
+  </div>
+  <button class="pill bigBtn" id="memberBtn" onclick="DEMO.login()">会員登録してログイン</button>
+  <div class="note">正式版ではメール認証・パスワード再設定・ソーシャルログインの追加も可能です。</div>
+ </div>
+</section>
+
+<section class="view" id="view-orders">
+ <div class="secT"><h2>注文履歴（マイページ）</h2><span>購入者が自分の注文状況を確認できます</span></div>
+ <table><thead><tr><th>注文番号</th><th>注文日</th><th>商品</th><th>金額</th><th>お支払い</th><th>状況</th></tr></thead>
+ <tbody id="orderBody"></tbody></table>
+</section>
+
+<section class="view" id="view-admin">
+ <div class="secT"><h2>注文管理（管理側）</h2><span>運営担当者が受注・発送状況を管理します</span></div>
+ <div class="kpis">
+  <div class="kpi"><small>本日の受注</small><b id="kpiOrders">3件</b></div>
+  <div class="kpi"><small>本日の売上</small><b id="kpiSales">¥0</b></div>
+  <div class="kpi"><small>発送待ち</small><b id="kpiWait">0件</b></div>
+  <div class="kpi"><small>登録会員</small><b>1,248人</b></div>
+ </div>
+ <table><thead><tr><th>注文番号</th><th>顧客</th><th>商品</th><th>金額</th><th>状況を変更</th></tr></thead>
+ <tbody id="adminBody"></tbody></table>
+ <div class="note">管理側では商品登録・在庫・会員・クーポンの管理画面も初期範囲に含めて設計します。状況を変更すると、購入者の注文履歴にもそのまま反映されます。</div>
+</section>
+</main>
+<footer>
+ YOUR BRAND ONLINE STORE（実演デモ）<br>
+ 商品名・画像・価格は構成イメージです。正式版は企画書に合わせて完全カスタマイズします。
+</footer>
+
+<div id="drawerWrap"><div id="shade" onclick="DEMO.closeCart()"></div>
+ <aside id="drawer">
+  <div class="dh"><b>ショッピングカート</b><button class="ghost" style="display:block" onclick="DEMO.closeCart()">閉じる</button></div>
+  <div class="items" id="cartItems"></div>
+  <div class="df" id="cartFoot"></div>
+ </aside>
+</div>
+<div id="toast"></div>
+
+<script>
+const THEMES=["案1 余白のミニマル","案2 ポップマーケット","案3 深夜ラグジュアリー","案4 ナチュラル","案5 テック"];
+const PRODUCTS=[
+ {id:1,name:"プレミアムギフトセット（サンプル）",cat:"ギフト",price:8800,old:11000,badge:"人気No.1",g:"linear-gradient(135deg,#c9a45c,#8a6a33)",ch:"贈"},
+ {id:2,name:"ベーシックアイテム A（サンプル）",cat:"定番",price:4980,old:0,badge:"新着",g:"linear-gradient(135deg,#5c7c4c,#33402e)",ch:"A"},
+ {id:3,name:"ベーシックアイテム B（サンプル）",cat:"定番",price:6480,old:7980,badge:"セール",g:"linear-gradient(135deg,#155eef,#0b2f6e)",ch:"B"},
+ {id:4,name:"限定コレクション（サンプル）",cat:"限定",price:14800,old:0,badge:"限定",g:"linear-gradient(135deg,#2b3242,#101319)",ch:"限"},
+ {id:5,name:"スターターセット（サンプル）",cat:"ギフト",price:5980,old:7200,badge:"",g:"linear-gradient(135deg,#ff8a5c,#ff4d2e)",ch:"始"},
+ {id:6,name:"デイリーアイテム（サンプル）",cat:"定番",price:2980,old:0,badge:"",g:"linear-gradient(135deg,#7fb0ff,#155eef)",ch:"日"},
+ {id:7,name:"シーズナルアイテム（サンプル）",cat:"限定",price:9800,old:12000,badge:"期間限定",g:"linear-gradient(135deg,#a86fc9,#5b2a86)",ch:"季"},
+ {id:8,name:"ギフトカード 5,000円分（サンプル）",cat:"ギフト",price:5000,old:0,badge:"",g:"linear-gradient(135deg,#e0b64f,#b8860b)",ch:"券"},
+];
+const yen=n=>"¥"+n.toLocaleString("ja-JP");
+let cart=[],cat="すべて",payMethod="クレジットカード（Stripe）",memberName="";
+let orders=[
+ {no:"ORD-2026-0103",date:"2026/12/12",cust:"佐藤 花子",item:"プレミアムギフトセット ほか1点",amt:13780,pay:"クレジットカード",st:"発送済み"},
+ {no:"ORD-2026-0102",date:"2026/12/12",cust:"鈴木 一郎",item:"ベーシックアイテム A",amt:5640,pay:"コンビニ払い",st:"発送準備中"},
+ {no:"ORD-2026-0101",date:"2026/12/11",cust:"高橋 美咲",item:"限定コレクション",amt:15460,pay:"クレジットカード",st:"発送済み"},
+];
+let detail={p:null,size:"M",sizeAdd:0,color:"ブラック",gift:false,qty:1};
+const $=id=>document.getElementById(id);
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)}
+function cardHTML(p){return `<button class="card" data-pid="${p.id}" onclick="DEMO.openProduct(${p.id})">
+ <div class="ph" style="background:${p.g}">${p.badge?`<span class="bdg">${p.badge}</span>`:""}${p.ch}</div>
+ <div class="bd"><div class="cat">${p.cat}</div><h3>${p.name}</h3>
+ <div class="pr">${yen(p.price)}${p.old?`<s>${yen(p.old)}</s>`:""}</div></div></button>`}
+function totals(){const sub=cart.reduce((s,i)=>s+i.unit*i.qty,0);const ship=sub===0?0:(sub>=10000?0:660);return{sub,ship,total:sub+ship}}
+const DEMO={
+ setTheme(n){document.documentElement.dataset.theme=n;
+  document.querySelectorAll("#themeBar button").forEach((b,i)=>b.classList.toggle("on",i===n-1));
+  const titles={1:"ブランドの世界観を、<br>そのまま購入体験へ。",2:"楽しく選んで、<br>サクッと買えるお店！",3:"静かな高級感を、<br>指先の購入体験に。",4:"暮らしに寄り添う、<br>やさしいオンラインストア。",5:"高速・安全・拡張可能。<br>次世代ECの標準形。"};
+  $("heroTitle").innerHTML=titles[n];},
+ go(v){document.querySelectorAll(".view").forEach(e=>e.classList.remove("on"));
+  $("view-"+v).classList.add("on");
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v));
+  window.scrollTo({top:0}); if(v==="checkout")DEMO.renderCheckout();
+  if(v==="orders")DEMO.renderOrders(); if(v==="admin")DEMO.renderAdmin();},
+ filter(c){cat=c;document.querySelectorAll("#chips .chip").forEach(b=>b.classList.toggle("on",b.dataset.c===c));DEMO.renderList();},
+ renderList(){const q=($("q").value||"").trim();
+  const list=PRODUCTS.filter(p=>(cat==="すべて"||p.cat===cat)&&(!q||p.name.includes(q)));
+  $("listGrid").innerHTML=list.map(cardHTML).join("")||`<p style="color:var(--sub)">該当する商品がありません。</p>`;
+  $("count").textContent=`${list.length}件の商品を表示中（カテゴリ：${cat}${q?`／検索：${q}`:""}）`;},
+ openProduct(id){const p=PRODUCTS.find(x=>x.id===id);detail={p,size:"M",sizeAdd:0,color:"ブラック",gift:false,qty:1};
+  DEMO.renderDetail();DEMO.go("detail");},
+ renderDetail(){const p=detail.p,unit=p.price+detail.sizeAdd+(detail.gift?550:0);
+  $("detailBox").innerHTML=`<button class="ghost" onclick="DEMO.go('list')">← 商品一覧へ戻る</button>
+  <div class="detail">
+   <div class="dph" style="background:${p.g}">${p.badge?`<span class="bdg">${p.badge}</span>`:""}${p.ch}</div>
+   <div>
+    <div class="cat" style="font-size:12px;letter-spacing:.2em;color:var(--sub);font-weight:800">${p.cat}</div>
+    <h1>${p.name}</h1>
+    <div class="dprice" id="dPrice">${yen(unit)}${p.old?`<s>${yen(p.old)}</s>`:""}<span style="font-size:13px;color:var(--sub);font-weight:400"> 税込</span></div>
+    <p class="desc">商品説明・仕様・配送案内をここに掲載します。正式版では企画書の商品情報・画像・価格に差し替え、ブランドの世界観に合わせた見せ方に仕上げます。在庫状況や配送目安も商品ごとに表示できます。</p>
+    <div class="optT">サイズ</div>
+    <div class="opts" id="sizeOpts">
+     ${[["S",0],["M",0],["L",500]].map(([s,a])=>`<button class="opt ${detail.size===s?"on":""}" data-size="${s}" onclick="DEMO.setSize('${s}',${a})">${s}${a?`（+${yen(a)}）`:""}</button>`).join("")}
+    </div>
+    <div class="optT">カラー</div>
+    <div class="opts" id="colorOpts">
+     ${["ブラック","ホワイト","ベージュ"].map(c=>`<button class="opt ${detail.color===c?"on":""}" data-color="${c}" onclick="DEMO.setColor('${c}')">${c}</button>`).join("")}
+    </div>
+    <div class="optT">ギフト包装</div>
+    <div class="opts">
+     <button class="opt ${!detail.gift?"on":""}" onclick="DEMO.setGift(false)">なし</button>
+     <button class="opt ${detail.gift?"on":""}" id="giftBtn" onclick="DEMO.setGift(true)">あり（+¥550）</button>
+    </div>
+    <div class="optT">数量</div>
+    <span class="qty"><button onclick="DEMO.setQty(-1)">−</button><b id="dQty">${detail.qty}</b><button onclick="DEMO.setQty(1)">＋</button></span>
+    <div class="addRow"><button class="pill" id="addBtn" onclick="DEMO.addCart()">カートに入れる（<span id="addTotal">${yen(unit*detail.qty)}</span>）</button></div>
+    <div class="note">10,000円以上のご注文で送料無料。決済はStripe等の専門サービスで安全に処理し、カード情報は自社サーバーに保持しません。</div>
+   </div>
+  </div>`;},
+ setSize(s,a){detail.size=s;detail.sizeAdd=a;DEMO.renderDetail();},
+ setColor(c){detail.color=c;DEMO.renderDetail();},
+ setGift(g){detail.gift=g;DEMO.renderDetail();},
+ setQty(d){detail.qty=Math.max(1,detail.qty+d);DEMO.renderDetail();},
+ addCart(){const p=detail.p,unit=p.price+detail.sizeAdd+(detail.gift?550:0);
+  const key=`${p.id}-${detail.size}-${detail.color}-${detail.gift}`;
+  const ex=cart.find(i=>i.key===key);
+  if(ex)ex.qty+=detail.qty;else cart.push({key,p,unit,qty:detail.qty,meta:`サイズ ${detail.size}／${detail.color}${detail.gift?"／ギフト包装あり":""}`});
+  DEMO.renderCart();DEMO.openCart();},
+ renderCart(){const n=cart.reduce((s,i)=>s+i.qty,0);$("cartBtn").textContent=`カート（${n}）`;
+  $("cartItems").innerHTML=cart.length?cart.map((i,ix)=>`<div class="citem">
+   <div class="th" style="background:${i.p.g}">${i.p.ch}</div>
+   <div><h4>${i.p.name}</h4><div class="meta">${i.meta}<br>${yen(i.unit)} × ${i.qty}</div>
+   <span class="miniqty"><button onclick="DEMO.cartQty(${ix},-1)">−</button><b>${i.qty}</b><button onclick="DEMO.cartQty(${ix},1)">＋</button></span>
+   <button class="rm" onclick="DEMO.cartRm(${ix})">削除</button></div>
+   <b>${yen(i.unit*i.qty)}</b></div>`).join("")
+   :`<p style="padding:34px 0;color:#888;line-height:2">カートは空です。<br>商品一覧からお気に入りを見つけてください。</p>`;
+  const t=totals();
+  $("cartFoot").innerHTML=`<div class="trow"><span>小計</span><span>${yen(t.sub)}</span></div>
+   <div class="trow"><span>送料（10,000円以上で無料）</span><span>${t.ship===0?"無料":yen(t.ship)}</span></div>
+   <div class="trow total"><span>合計（税込）</span><span>${yen(t.total)}</span></div>
+   <button class="pill" id="toCheckout" onclick="DEMO.closeCart();DEMO.go('checkout')">購入手続きへ進む</button>`;},
+ cartQty(ix,d){cart[ix].qty+=d;if(cart[ix].qty<1)cart.splice(ix,1);DEMO.renderCart();},
+ cartRm(ix){cart.splice(ix,1);DEMO.renderCart();},
+ openCart(){$("drawerWrap").classList.add("on")},
+ closeCart(){$("drawerWrap").classList.remove("on")},
+ renderCheckout(){const t=totals();
+  $("coSum").innerHTML=cart.map(i=>`<div class="trow"><span>${i.p.name} × ${i.qty}</span><span>${yen(i.unit*i.qty)}</span></div>`).join("")
+   +`<div class="trow"><span>送料</span><span>${t.ship===0?"無料":yen(t.ship)}</span></div>
+     <div class="trow total"><span>合計（税込）</span><span>${yen(t.total)}</span></div>`;},
+ placeOrder(){if(!cart.length){toast("カートに商品がありません");return}
+  const t=totals(),no="ORD-2026-0"+(104+orders.length-3);
+  const item=cart[0].p.name+(cart.length>1?` ほか${cart.length-1}点`:"");
+  orders.unshift({no,date:"2026/12/13",cust:$("coName").value||"山田 太郎",item,amt:t.total,pay:payMethod,st:"発送準備中"});
+  $("doneTxt").innerHTML=`注文番号：<b>${no}</b><br>合計 ${yen(t.total)}（${payMethod}）<br>確認メールをお送りしました。発送状況は注文履歴で確認できます。`;
+  cart=[];DEMO.renderCart();DEMO.go("complete");},
+ memberTab(t){$("tabReg").classList.toggle("on",t==="reg");$("tabLog").classList.toggle("on",t==="log");
+  $("regBox").style.display=t==="reg"?"grid":"none";$("logBox").style.display=t==="log"?"grid":"none";
+  $("memberBtn").textContent=t==="reg"?"会員登録してログイン":"ログインする";},
+ login(){memberName=$("regName").value||"山田 太郎";$("who").textContent=memberName+" 様";toast("ログインしました");DEMO.go("orders");},
+ renderOrders(){$("orderBody").innerHTML=orders.map(o=>`<tr><td>${o.no}</td><td>${o.date}</td><td>${o.item}</td><td>${yen(o.amt)}</td><td>${o.pay}</td>
+  <td><span class="st ${o.st==="発送済み"?"ship":"wait"}">${o.st}</span></td></tr>`).join("");},
+ renderAdmin(){$("adminBody").innerHTML=orders.map((o,ix)=>`<tr><td>${o.no}</td><td>${o.cust}</td><td>${o.item}</td><td>${yen(o.amt)}</td>
+  <td><select class="stsel" data-ix="${ix}" onchange="DEMO.adminStatus(${ix},this.value)">
+   ${["発送準備中","発送済み","キャンセル"].map(s=>`<option ${o.st===s?"selected":""}>${s}</option>`).join("")}
+  </select></td></tr>`).join("");
+  $("kpiOrders").textContent=orders.length+"件";
+  $("kpiSales").textContent=yen(orders.reduce((s,o)=>s+o.amt,0));
+  $("kpiWait").textContent=orders.filter(o=>o.st==="発送準備中").length+"件";},
+ adminStatus(ix,v){orders[ix].st=v;DEMO.renderAdmin();toast("注文状況を更新しました（注文履歴にも反映）");},
+};
+window.DEMO=DEMO;
+$("themeBar").innerHTML='<span class="tb">デザイン案 切替</span>'+THEMES.map((t,i)=>`<button class="${i===0?"on":""}" onclick="DEMO.setTheme(${i+1})">${t}</button>`).join("");
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>DEMO.go(b.dataset.go));
+$("chips").innerHTML=["すべて","定番","ギフト","限定"].map(c=>`<button class="chip ${c==="すべて"?"on":""}" data-c="${c}" onclick="DEMO.filter('${c}')">${c}</button>`).join("");
+document.querySelectorAll("#payBox button").forEach(b=>b.onclick=()=>{payMethod=b.dataset.pay;
+ document.querySelectorAll("#payBox button").forEach(x=>x.classList.toggle("on",x===b));});
+$("featGrid").innerHTML=PRODUCTS.slice(0,4).map(cardHTML).join("");
+DEMO.renderList();DEMO.renderCart();
+</script></body></html>

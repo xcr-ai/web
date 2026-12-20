@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<title>KIGASURE Amazonサブ画像・A+ 構成案デモ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans CJK JP",sans-serif;background:#e9e9e7;color:#222}
+.scene{width:720px;height:1280px;margin:0 auto;background:#fbfbfa;position:relative;overflow:hidden;padding:44px 44px 96px}
+.eyebrow{font-size:17px;letter-spacing:.35em;color:#8a8a86;font-weight:700}
+.red{width:56px;height:4px;background:#c0392b;margin:18px 0}
+h1{font-family:"Noto Serif CJK JP",serif;font-size:46px;line-height:1.35;font-weight:700}
+h2{font-family:"Noto Serif CJK JP",serif;font-size:40px;line-height:1.4}
+.lead{font-size:22px;line-height:1.7;color:#555;margin-top:16px}
+.foot{position:absolute;left:0;right:0;bottom:0;background:#222;color:#fff;font-size:17px;padding:16px 44px;display:flex;justify-content:space-between}
+.foot b{color:#ffb3a7}
+.role{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #e2e2de;border-radius:14px;padding:15px 18px;margin-top:13px}
+.num{width:44px;height:44px;border-radius:50%;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex:none}
+.role h3{font-size:23px}.role p{font-size:18px;color:#666;margin-top:2px}
+.role .tag{margin-left:auto;font-size:15px;color:#c0392b;font-weight:700;white-space:nowrap}
+/* amazon sub image mock */
+.mock{background:#fff;border:1px solid #ddd;border-radius:18px;margin-top:26px;padding:34px 34px 30px;min-height:760px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.mock .kicker{font-size:16px;letter-spacing:.3em;color:#999;font-weight:700}
+.mock h3{font-family:"Noto Serif CJK JP",serif;font-size:42px;line-height:1.45;margin-top:14px}
+.mock .sub{font-size:21px;color:#666;line-height:1.65;margin-top:12px}
+.bottle{width:150px;height:300px;margin:26px auto 6px;background:linear-gradient(105deg,#fff,#ececea 60%,#dcdcd8);border:1px solid #cfcfc9;border-radius:18px 18px 26px 26px;position:relative;text-align:center}
+.bottle:before{content:"";position:absolute;top:-34px;left:45px;width:60px;height:36px;background:#333;border-radius:6px 6px 0 0}
+.bottle .brand{margin-top:86px;font-size:19px;letter-spacing:.22em;font-weight:700}
+.bottle .line{width:44px;height:3px;background:#c0392b;margin:14px auto}
+.bottle .new{font-size:16px;color:#777;letter-spacing:.2em}
+.note{font-size:15px;color:#999;text-align:center;margin-top:14px}
+.check{background:#f4f4f1;border-radius:14px;padding:20px 22px;margin-top:16px;font-size:23px;line-height:1.5;display:flex;gap:14px;align-items:flex-start}
+.check span{color:#c0392b;font-weight:700}
+.steps{display:flex;gap:12px;margin-top:30px}
+.step{flex:1;background:#f4f4f1;border-radius:14px;padding:22px 14px;text-align:center;position:relative}
+.step .ic{font-size:40px}
+.step h4{font-size:22px;margin:10px 0 6px}
+.step p{font-size:16px;color:#666;line-height:1.55}
+.arrow{align-self:center;font-size:26px;color:#c0392b;font-weight:700}
+.diagram{display:flex;gap:22px;align-items:center;margin-top:30px}
+.membrane{width:250px;height:250px;border-radius:50%;border:3px solid #bbb;background:radial-gradient(circle,#fff 30%,#efefec 70%);position:relative;flex:none}
+.membrane i{position:absolute;width:26px;height:26px;border-radius:50%;background:#c0392b;opacity:.75}
+.legend{flex:1}
+.legend div{background:#f4f4f1;border-radius:12px;padding:16px 18px;margin-bottom:12px;font-size:20px;line-height:1.5}
+.legend b{color:#c0392b}
+.timeline{margin-top:32px}
+.tl{display:flex;gap:18px;align-items:center;background:#f4f4f1;border-radius:14px;padding:20px 22px;margin-bottom:14px}
+.tl .t{font-size:20px;font-weight:700;color:#c0392b;width:110px;flex:none}
+.tl p{font-size:21px;line-height:1.55}
+table{width:100%;border-collapse:collapse;margin-top:28px;font-size:20px}
+th,td{border:1px solid #e0e0da;padding:16px 14px;text-align:left;line-height:1.45}
+th{background:#222;color:#fff}
+td:first-child{font-weight:700;background:#f7f7f4;width:34%}
+.cards3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:28px}
+.mini{background:#f4f4f1;border-radius:14px;padding:22px 16px;text-align:center}
+.mini .ic{font-size:38px}.mini h4{font-size:21px;margin:10px 0 6px}.mini p{font-size:16px;color:#666;line-height:1.55}
+.aplus{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.mod{background:#fff;border:1px solid #e2e2de;border-radius:14px;padding:20px}
+.mod .no{font-size:15px;color:#c0392b;font-weight:700;letter-spacing:.15em}
+.mod h3{font-size:23px;margin:8px 0 6px}.mod p{font-size:17px;color:#666;line-height:1.55}
+.wide{grid-column:1/3;background:#222;color:#fff}.wide p{color:#ccc}
+.price{background:#fff;border:1px solid #e2e2de;border-radius:16px;padding:26px 28px;margin-top:24px}
+.price .row{display:flex;justify-content:space-between;font-size:23px;padding:12px 0;border-bottom:1px solid #eee}
+.price .total{font-size:30px;font-weight:700;border-bottom:none;color:#c0392b}
+.free{margin-top:22px;background:#c0392b;color:#fff;text-align:center;font-size:26px;font-weight:700;border-radius:14px;padding:20px}
+.nav{position:absolute;top:40px;right:44px;font-size:16px;color:#999}
+.dots{position:absolute;bottom:64px;left:0;right:0;text-align:center;font-size:14px;letter-spacing:6px;color:#ccc}
+.dots b{color:#c0392b}
+</style></head><body>
+<script>
+const scenes=[
+`<div class="eyebrow">KIGASURE ｜ AMAZON</div><div class="red"></div>
+<h1>サブ画像7枚<br>構成案デモ</h1>
+<p class="lead">何を、どの順番で、どう見せるか。<br>スマホで3秒で伝わる情報の流れを設計しました。</p>
+${[['2枚目','悩みへの共感','選ぶときの物差しを提示'],['3枚目','商品の特徴を図解','届け方の仕組みを一目で'],['4枚目','成分・特性の図解','複雑な情報を図に変換'],['5枚目','飲み方・続けやすさ','1日の流れで具体化'],['6枚目','シリーズ比較・選び方','既存商品との違いを整理'],['7枚目','安心材料・開示','配合量と理由を明かす姿勢'],['8枚目','購入前の確認','迷いを解消して後押し']].map((r,i)=>`<div class="role"><div class="num">${i+2}</div><div><h3>${r[1]}</h3><p>${r[2]}</p></div><div class="tag">${r[0]}</div></div>`).join('')}`,
+
+`<div class="eyebrow">サブ画像 2枚目</div><div class="red"></div><h2>悩みへの共感</h2>
+<div class="mock"><div class="kicker">KIGASURE</div>
+<h3>「何mg入っているか」<br>だけで選んで<br>いませんか。</h3>
+<p class="sub">成分の量に加えて、届く形まで考えられているか。選ぶときの物差しを、もうひとつ。</p>
+<div class="check"><span>✓</span>成分の性質に合った形になっているか</div>
+<div class="check"><span>✓</span>配合量と、その理由が開示されているか</div>
+<div class="check"><span>✓</span>毎日続けやすい飲み方かどうか</div>
+<p class="note">※コピーは支給原稿・使用可能な訴求に基づき調整します</p></div>`,
+
+`<div class="eyebrow">サブ画像 3枚目</div><div class="red"></div><h2>商品の特徴を図解</h2>
+<div class="mock"><div class="kicker">NUTRITION SYSTEM</div>
+<h3>摂る栄養から、<br>届く栄養へ。</h3>
+<div class="bottle"><div class="brand">KIGASURE</div><div class="line"></div><div class="new">新商品</div></div>
+<div class="steps">
+<div class="step"><div class="ic">○</div><h4>摂る</h4><p>成分の性質に合わせた形</p></div><div class="arrow">›</div>
+<div class="step"><div class="ic">◎</div><h4>運ぶ</h4><p>体の中で運ばれる道すじ</p></div><div class="arrow">›</div>
+<div class="step"><div class="ic">●</div><h4>活かす</h4><p>受け取る体の土台</p></div></div>
+<p class="note">※商品写真は支給素材に差し替えます（構成イメージ）</p></div>`,
+
+`<div class="eyebrow">サブ画像 4枚目</div><div class="red"></div><h2>成分・特性の図解</h2>
+<div class="mock"><div class="kicker">DELIVERY SCIENCE</div>
+<h3>成分ごとに、<br>届け方を使い分ける。</h3>
+<div class="diagram"><div class="membrane">
+<i style="left:60px;top:70px"></i><i style="left:120px;top:50px"></i><i style="left:150px;top:120px"></i><i style="left:80px;top:150px"></i><i style="left:115px;top:105px"></i></div>
+<div class="legend">
+<div><b>形の工夫</b><br>溶けにくさなど、成分の性質に合わせて設計</div>
+<div><b>図解で説明</b><br>専門用語は図と短い言葉に変換</div>
+<div><b>根拠の提示</b><br>支給資料に基づき、確かめられる情報だけを掲載</div>
+</div></div>
+<p class="note">※図版は支給資料をもとに制作します（構成イメージ）</p></div>`,
+
+`<div class="eyebrow">サブ画像 5枚目</div><div class="red"></div><h2>飲み方・続けやすさ</h2>
+<div class="mock"><div class="kicker">HOW TO TAKE</div>
+<h3>毎日の流れに、<br>無理なく組み込む。</h3>
+<div class="timeline">
+<div class="tl"><div class="t">朝</div><p>起床後・朝食のタイミングに（目安は支給原稿に基づく）</p></div>
+<div class="tl"><div class="t">1日 ○粒</div><p>粒数・内容量・飲み方を大きく明記</p></div>
+<div class="tl"><div class="t">続け方</div><p>1袋で約○日分。買い足しの目安も一目で</p></div>
+<div class="tl"><div class="t">注意点</div><p>併用・保管などの注意事項は読みやすく整理</p></div>
+</div>
+<p class="note">※数値は支給原稿の確定後に反映します</p></div>`,
+
+`<div class="eyebrow">サブ画像 6枚目</div><div class="red"></div><h2>シリーズ比較・選び方</h2>
+<div class="mock"><div class="kicker">SERIES GUIDE</div>
+<h3>シリーズの中で、<br>どれを選ぶか。</h3>
+<table>
+<tr><th>シリーズ</th><th>視点</th><th>こんな方に</th></tr>
+<tr><td>VITAL CORE</td><td>活かす土台</td><td>体の土台から整えたい</td></tr>
+<tr><td>TRANSPORT</td><td>運ぶ土台</td><td>運ばれる道すじに着目</td></tr>
+<tr><td>ENHANCED<br>NUTRIENTS</td><td>届く形の栄養素</td><td>成分の形で選びたい</td></tr>
+<tr><td>新商品</td><td>支給原稿に基づく</td><td>目的から組み立てたい</td></tr>
+</table>
+<p class="note">※既存シリーズとトーンを統一し、今後の新商品にも展開できる型にします</p></div>`,
+
+`<div class="eyebrow">サブ画像 7枚目</div><div class="red"></div><h2>安心材料・開示</h2>
+<div class="mock"><div class="kicker">OUR PROMISES</div>
+<h3>届ける。明かす。守る。</h3>
+<p class="sub">誇張ではなく、確かめられることだけを。</p>
+<div class="cards3">
+<div class="mini"><div class="ic">◎</div><h4>届ける</h4><p>届くところまで設計で考える</p></div>
+<div class="mini"><div class="ic">○</div><h4>明かす</h4><p>配合量も理由も開示する</p></div>
+<div class="mini"><div class="ic">●</div><h4>守る</h4><p>原料調達から出荷まで責任を持つ</p></div>
+</div>
+<div class="check"><span>✓</span>何を、どれだけ、なぜその量なのかを明記</div>
+<div class="check"><span>✓</span>製造・品質に関する情報は支給資料に基づき掲載</div>
+<p class="note">※最終的な表現の判断は、貴社の確認を経て確定します</p></div>`,
+
+`<div class="eyebrow">サブ画像 8枚目</div><div class="red"></div><h2>購入前の確認</h2>
+<div class="mock"><div class="kicker">BEFORE YOU BUY</div>
+<h3>購入前に、<br>確認しておきたいこと。</h3>
+<div class="check"><span>✓</span>内容量・粒数・1日の目安</div>
+<div class="check"><span>✓</span>原材料・栄養成分表示の確認先</div>
+<div class="check"><span>✓</span>飲み方と注意事項</div>
+<div class="check"><span>✓</span>シリーズの選び方（6枚目へ誘導）</div>
+<div class="bottle" style="height:240px;margin-top:20px"><div class="brand" style="margin-top:60px">KIGASURE</div><div class="line"></div><div class="new">新商品</div></div>
+<p class="note">※商品写真は支給素材に差し替えます（構成イメージ）</p></div>`,
+
+`<div class="eyebrow">A+コンテンツ 別見積もり</div><div class="red"></div>
+<h2>A+モジュール構成案<br>（7〜8枚）</h2>
+<p class="lead">サブ画像の流れを、ブランドの物語として深掘りする構成です。</p>
+<div class="aplus">
+<div class="mod wide"><div class="no">MODULE 01</div><h3>ブランドヘッダー</h3><p>「気がする」を、確信に。世界観を一画面で</p></div>
+<div class="mod"><div class="no">MODULE 02</div><h3>考え方</h3><p>摂る栄養から、届く栄養へ</p></div>
+<div class="mod"><div class="no">MODULE 03</div><h3>届け方の技術</h3><p>成分ごとの工夫を図解</p></div>
+<div class="mod"><div class="no">MODULE 04</div><h3>シリーズ案内</h3><p>3シリーズ＋新商品の位置づけ</p></div>
+<div class="mod"><div class="no">MODULE 05</div><h3>比較表</h3><p>既存商品との違いを整理</p></div>
+<div class="mod"><div class="no">MODULE 06</div><h3>3つの約束</h3><p>届ける・明かす・守る</p></div>
+<div class="mod"><div class="no">MODULE 07</div><h3>飲み方・Q&amp;A</h3><p>続けやすさと疑問解消</p></div>
+</div>`,
+
+`<div class="eyebrow">進め方・お見積もり</div><div class="red"></div>
+<h2>構成案から納品まで</h2>
+<div class="role"><div class="num">1</div><div><h3>競合・既存ページ分析</h3><p>構成案をご提案（着手後1週間目安）</p></div></div>
+<div class="role"><div class="num">2</div><div><h3>デザイン制作</h3><p>構成案承認後3週間目安で最終納品</p></div></div>
+<div class="role"><div class="num">3</div><div><h3>納品</h3><p>Amazon掲載用画像＋編集可能な元データ</p></div></div>
+<div class="price">
+<div class="row"><span>サブ画像7枚（構成費含む）</span><b>¥36,000</b></div>
+<div class="row"><span>A+ 7〜8枚</span><b>¥22,000</b></div>
+<div class="row total"><span>合計（税込）</span><span>¥58,000</span></div>
+</div>
+<div class="free">対応期間中の質問・相談は無料です</div>
+<p class="lead" style="font-size:19px">修正は構成案・デザインの各段階で無制限に対応します。</p>`
+];
+const s=Math.min(scenes.length-1,Math.max(0,parseInt(new URLSearchParams(location.search).get('s')||'0')));
+document.body.innerHTML=scenes.map((c,i)=>`<section class="scene" id="s${i}">${c}
+<div class="dots">${scenes.map((_,j)=>j===i?'<b>●</b>':'●').join('')}</div>
+<div class="foot"><span>KIGASURE様向けに制作した<b>実際の構成案デモ</b>です</span><span>${i+1} / ${scenes.length}</span></div></section>`).join('');
+if(new URLSearchParams(location.search).has('s')){document.querySelectorAll('.scene').forEach((el,i)=>{if(i!==s)el.style.display='none'});}
+</script></body></html>

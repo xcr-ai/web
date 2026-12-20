@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>発泡スチロール減容機の製造販売｜シグマ機器株式会社</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--sans:"Noto Sans CJK JP","Hiragino Kaku Gothic ProN",sans-serif;--serif:"Noto Serif CJK JP","Hiragino Mincho ProN",serif}
+body{font-family:var(--sans);color:#26221c;background:#fff;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+/* ===== demo theme bar ===== */
+#demobar{background:#1c1a17;color:#fff;display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:13px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+#demobar::-webkit-scrollbar{display:none}
+#demobar b{color:#ffb020;letter-spacing:.12em}
+#demobar button{background:#33302b;color:#ddd;border:1px solid #55504a;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700}
+#demobar button.on{background:#ff7a00;border-color:#ff7a00;color:#fff}
+/* ===== header ===== */
+header.site{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 2px 14px rgba(60,40,0,.08)}
+.hd{display:flex;align-items:center;gap:16px;padding:14px 28px;max-width:1280px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;flex:none}
+.logo .mark{width:48px;height:48px;background:linear-gradient(135deg,#ffb400,#ff6a00);color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.logo .nm{font-size:21px;font-weight:900;letter-spacing:.06em;line-height:1.25}
+.logo .en{font-size:10px;letter-spacing:.28em;color:#8a7a5f;font-weight:700}
+nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+nav.main a{padding:8px 9px;font-weight:700;font-size:14.5px;white-space:nowrap;border-radius:8px}
+nav.main a:hover,nav.main a.on{background:#fff1de;color:#d95d00}
+.hd .cta{flex:none;background:#ff6a00;color:#fff;font-weight:900;padding:12px 22px;border-radius:999px;border:0;font-size:15px;box-shadow:0 6px 16px rgba(255,106,0,.35)}
+/* ===== pages ===== */
+.page{display:none}.page.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{color:#e06400;font-weight:900;letter-spacing:.22em;font-size:13px}
+h1{font-size:52px;line-height:1.28;font-weight:900;letter-spacing:.01em}
+h2.sec{font-size:34px;font-weight:900;line-height:1.4;margin:8px 0 14px}
+.lead{font-size:17px;color:#5c5344;max-width:640px}
+.btn{display:inline-block;background:#ff6a00;color:#fff;font-weight:900;padding:15px 34px;border-radius:999px;border:0;font-size:16px;box-shadow:0 8px 20px rgba(255,106,0,.32)}
+.btn.ghost{background:#fff;color:#d95d00;border:2px solid #ff8a2a;box-shadow:none}
+section.blk{padding:64px 0}
+.sec-head{margin-bottom:34px}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#fff7e8 0%,#ffe9c4 55%,#ffd98f 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:64px;position:relative;z-index:2}
+.hero h1 .hl{color:#e06400;background:linear-gradient(transparent 62%,#ffe08a 62%)}
+.hero .lead{margin:20px 0 30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.hero-chips span{background:#fff;border:1.5px solid #f0c98a;color:#8a5a12;font-weight:800;font-size:13.5px;padding:7px 16px;border-radius:999px}
+.hero-art{background:#fff;border-radius:24px;box-shadow:0 24px 50px rgba(160,90,0,.20);padding:26px}
+.hero-art .cap{font-weight:900;font-size:16px;margin-top:14px}
+.hero-art .sub{font-size:13.5px;color:#7a6a50}
+.blob{position:absolute;border-radius:50%;background:rgba(255,160,0,.22)}
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border:1.5px solid #f0e2cc;border-radius:18px;padding:26px;box-shadow:0 8px 24px rgba(120,80,0,.06)}
+.card h3{font-size:19px;font-weight:900;margin-bottom:8px;line-height:1.45}
+.card p{font-size:14.5px;color:#5c5344}
+.card .ic{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,#ffb400,#ff6a00);color:#fff;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.pcard{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.pcard .art{background:linear-gradient(160deg,#fff3dd,#ffe3b3);padding:22px 22px 6px}
+.pcard .bd{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:11.5px;font-weight:800;background:#fff1de;color:#c25700;padding:3px 10px;border-radius:999px}
+.pcard .spec{font-size:13.5px;color:#7a6a50}
+.pcard .more{margin-top:auto;align-self:flex-start;background:#26221c;color:#fff;border:0;font-weight:800;padding:10px 22px;border-radius:999px;font-size:14px}
+.band{background:linear-gradient(115deg,#ff8a00,#ff6a00);color:#fff}
+.band .wrap{display:flex;align-items:center;gap:36px;padding-top:52px;padding-bottom:52px;flex-wrap:wrap}
+.band h2{font-size:32px;font-weight:900;line-height:1.45}
+.band p{opacity:.92}
+.band .btn{background:#fff;color:#d95d00;margin-left:auto;box-shadow:0 10px 24px rgba(120,50,0,.3)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:st}
+.step{background:#fffaf1;border:1.5px solid #f0e2cc;border-radius:18px;padding:26px 22px;position:relative}
+.step::before{counter-increment:st;content:counter(st);position:absolute;top:-16px;left:20px;width:36px;height:36px;border-radius:50%;background:#ff6a00;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:17px}
+.step h3{font-size:17px;font-weight:900;margin:10px 0 6px}
+.step p{font-size:14px;color:#5c5344}
+/* sub page head */
+.phead{background:linear-gradient(115deg,#fff7e8,#ffe3b3);padding:52px 0 44px}
+.phead h1{font-size:40px}
+.crumb{font-size:13px;color:#8a7a5f;margin-bottom:10px;font-weight:700}
+/* products toolbar */
+.toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:2px solid #ecd9b8;background:#fff;color:#7a5a20;font-weight:800;padding:9px 20px;border-radius:999px;font-size:14.5px}
+.chips button.on{background:#ff6a00;border-color:#ff6a00;color:#fff}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;border:2px solid #ecd9b8;border-radius:999px;padding:8px 18px;background:#fff}
+.search input{border:0;outline:0;font-size:15px;font-family:inherit;width:190px;background:transparent}
+.count{font-weight:800;color:#8a5a12;font-size:14px;margin-bottom:16px}
+.empty{display:none;text-align:center;padding:50px 0;color:#8a7a5f;font-weight:700}
+/* detail modal */
+#modal{position:fixed;inset:0;background:rgba(30,20,5,.55);z-index:80;display:none;align-items:center;justify-content:center;padding:22px}
+#modal.on{display:flex}
+.mbox{background:#fff;border-radius:22px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:36px;position:relative;animation:fade .3s ease}
+.mbox .x{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:0;background:#fff1de;color:#c25700;font-size:20px;font-weight:900}
+.mbox h2{font-size:30px;font-weight:900;margin:6px 0 10px;padding-right:50px}
+table.spec{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px}
+table.spec th,table.spec td{border:1px solid #f0e2cc;padding:12px 16px;text-align:left;vertical-align:top}
+table.spec th{background:#fff7e8;width:32%;font-weight:800}
+/* tables / lists */
+table.data{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid #ecdcbe;padding:13px 16px;text-align:left}
+table.data th{background:#ff8a00;color:#fff;font-weight:900}
+table.data tr:nth-child(even) td{background:#fffaf1}
+.timeline{border-left:3px solid #f0c98a;margin-left:8px;padding-left:30px;display:flex;flex-direction:column;gap:22px}
+.timeline .yr{font-weight:900;color:#e06400;font-size:17px}
+.timeline p{color:#5c5344;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.note{background:#fff7e8;border:1.5px dashed #f0c98a;border-radius:14px;padding:18px 22px;font-size:14.5px;color:#7a5a20}
+/* access map schematic */
+.map{border-radius:20px;overflow:hidden;border:1.5px solid #f0e2cc;background:#fdf6e7;position:relative}
+.map svg{width:100%;height:auto}
+/* form */
+form.cf{display:flex;flex-direction:column;gap:20px;max-width:760px}
+.frow label{display:block;font-weight:800;font-size:15px;margin-bottom:7px}
+.frow .req{background:#e0342b;color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:2px}
+.frow input,.frow select,.frow textarea{width:100%;border:2px solid #e8d9bd;border-radius:12px;padding:13px 16px;font-size:16px;font-family:inherit;background:#fff;outline:none}
+.frow input:focus,.frow select:focus,.frow textarea:focus{border-color:#ff8a2a}
+.frow .err{display:none;color:#d92d20;font-size:13.5px;font-weight:700;margin-top:6px}
+.frow.bad input,.frow.bad textarea{border-color:#d92d20}
+.frow.bad .err{display:block}
+.confirm-box{background:#fffaf1;border:1.5px solid #f0e2cc;border-radius:18px;padding:30px;max-width:760px}
+.done-box{text-align:center;padding:56px 30px;max-width:760px;background:#fffaf1;border:1.5px solid #f0e2cc;border-radius:18px}
+.done-box .big{width:84px;height:84px;margin:0 auto 20px;border-radius:50%;background:linear-gradient(135deg,#ffb400,#ff6a00);color:#fff;font-size:42px;font-weight:900;display:flex;align-items:center;justify-content:center}
+footer.site{background:#26221c;color:#cfc6b4;padding:56px 0 34px;margin-top:0}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;font-size:16px;margin-bottom:14px}
+footer a{display:block;padding:4px 0;font-size:14.5px}
+footer a:hover{color:#ffb020}
+footer .base{border-top:1px solid #453f34;margin-top:40px;padding-top:22px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.demonote{font-size:12.5px;color:#a2947a}
+/* ============ THEME 2 工业黄黑 ============ */
+body.t2{background:#f4f2ec;color:#17150f}
+body.t2 header.site{background:#17150f;box-shadow:none}
+body.t2 .logo .nm{color:#fff}body.t2 .logo .en{color:#ffb400}
+body.t2 .logo .mark{border-radius:0;background:#ffb400;color:#17150f}
+body.t2 nav.main a{color:#e8e2d2;border-radius:0}body.t2 nav.main a:hover,body.t2 nav.main a.on{background:#ffb400;color:#17150f}
+body.t2 .hd .cta{border-radius:0;background:#ffb400;color:#17150f;box-shadow:none}
+body.t2 .hero{background:#17150f;color:#fff}body.t2 .blob,body.t4 .blob{display:none}
+body.t2 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(45deg,#ffb400 0 26px,#17150f 26px 52px)}
+body.t2 .hero .lead{color:#cfc6b4}body.t2 .hero h1 .hl{color:#ffb400;background:none}
+body.t2 .eyebrow{color:#ffb400}
+body.t2 .hero-art{border-radius:0;box-shadow:14px 14px 0 #ffb400}
+body.t2 .hero-chips span{background:transparent;border-color:#ffb400;color:#ffb400;border-radius:0}
+body.t2 .btn{border-radius:0;background:#ffb400;color:#17150f;box-shadow:none}
+body.t2 .btn.ghost{background:transparent;color:#ffb400;border-color:#ffb400}
+body.t2 .card,body.t2 .step{border-radius:0;border-color:#d8d2c2;box-shadow:none}
+body.t2 .card .ic{border-radius:0;background:#17150f;color:#ffb400}
+body.t2 .pcard .art{background:linear-gradient(160deg,#efe9da,#ddd3ba)}
+body.t2 .pcard .more{border-radius:0;background:#ffb400;color:#17150f}
+body.t2 .tags span{border-radius:0;background:#17150f;color:#ffb400}
+body.t2 .band{background:#ffb400;color:#17150f}body.t2 .band .btn{background:#17150f;color:#ffb400}
+body.t2 .phead{background:#17150f;color:#fff}body.t2 .crumb{color:#ffb400}
+body.t2 .chips button{border-radius:0;border-color:#17150f;color:#17150f}body.t2 .chips button.on{background:#17150f;color:#ffb400}
+body.t2 .search{border-radius:0;border-color:#17150f}
+body.t2 table.data th{background:#17150f;color:#ffb400}
+body.t2 .step::before{border-radius:0;background:#17150f;color:#ffb400}
+body.t2 .frow input,body.t2 .frow select,body.t2 .frow textarea{border-radius:0;border-color:#b9b09a}
+body.t2 .mbox{border-radius:0}body.t2 .map{border-radius:0}
+body.t2 h1,body.t2 h2.sec{letter-spacing:.02em}
+/* ============ THEME 3 暖色亲和 ============ */
+body.t3{background:#fff9f0;color:#4a3520;font-family:"Hiragino Maru Gothic ProN","Noto Sans CJK JP",sans-serif}
+body.t3 header.site{background:#fff9f0;box-shadow:0 4px 20px rgba(200,120,40,.10)}
+body.t3 .logo .mark{border-radius:50%;background:radial-gradient(circle at 32% 30%,#ffcf5e,#ff7a1a)}
+body.t3 nav.main a{border-radius:999px}body.t3 nav.main a:hover,body.t3 nav.main a.on{background:#ffe8cf;color:#c25700}
+body.t3 .hero{background:radial-gradient(900px 480px at 85% -10%,#ffe3ae,transparent),radial-gradient(700px 420px at -10% 110%,#ffd9c2,transparent),#fff3e0;border-radius:0 0 64px 64px}
+body.t3 .hero h1{font-size:47px}body.t3 .hero h1 .hl{color:#e06400;background:none;border-bottom:6px dotted #ffb400}
+body.t3 .hero-art{border-radius:44px;transform:rotate(1.2deg)}
+body.t3 .card,body.t3 .step{border-radius:30px;border-color:#f5dfc2;box-shadow:0 12px 28px rgba(200,120,40,.10)}
+body.t3 .card .ic{border-radius:50%}
+body.t3 .pcard .art{background:radial-gradient(300px 200px at 50% 0,#ffe9c4,#fff6e8)}
+body.t3 .btn{padding:16px 38px}
+body.t3 .band{background:linear-gradient(115deg,#ff9a3d,#ff7a1a);border-radius:64px;margin:0 18px}
+body.t3 .phead{background:#ffedd2;border-radius:0 0 48px 48px}
+body.t3 .step::before{background:#ff8a2a}
+body.t3 .mbox{border-radius:34px}body.t3 .map{border-radius:34px}
+body.t3 .frow input,body.t3 .frow select,body.t3 .frow textarea{border-radius:20px}
+/* ============ THEME 4 明朝余白 ============ */
+body.t4{background:#fdfcfa;color:#2b2620;font-family:var(--serif)}
+body.t4 header.site{background:#fdfcfa;box-shadow:none;border-bottom:1px solid #e6ded0}
+body.t4 .logo .mark{background:none;color:#c25700;border:1.5px solid #c25700;border-radius:0;font-family:var(--serif)}
+body.t4 .logo .nm{letter-spacing:.22em;font-weight:700}
+body.t4 nav.main a{font-weight:600;letter-spacing:.14em;font-size:14px}body.t4 nav.main a:hover,body.t4 nav.main a.on{background:none;color:#c25700;border-bottom:2px solid #e07b1f;border-radius:0}
+body.t4 .hd .cta{background:none;color:#c25700;border:1.5px solid #c25700;border-radius:0;box-shadow:none}
+body.t4 .hero{background:#fdfcfa}
+body.t4 .hero .wrap{padding-top:96px;padding-bottom:96px}
+body.t4 .hero h1{font-size:46px;font-weight:700;line-height:1.55;letter-spacing:.06em}
+body.t4 .hero h1 .hl{color:#c25700;background:none}
+body.t4 .eyebrow{color:#b08a4f;letter-spacing:.4em}
+body.t4 .hero-art{box-shadow:none;border:1px solid #e6ded0;border-radius:0;padding:34px}
+body.t4 .hero-chips span{border:0;border-left:3px solid #e07b1f;border-radius:0;background:none;padding:2px 12px;color:#6b5a40}
+body.t4 .btn{background:#2b2620;border-radius:0;box-shadow:none;letter-spacing:.14em;font-weight:700}
+body.t4 .btn.ghost{background:none;color:#c25700;border-color:#c25700}
+body.t4 section.blk{padding:92px 0}
+body.t4 h2.sec{font-weight:700;letter-spacing:.08em}
+body.t4 .card,body.t4 .step{border:0;border-top:1px solid #ddd2bc;border-radius:0;box-shadow:none;background:none;padding:28px 6px}
+body.t4 .card .ic{background:none;color:#c25700;font-family:var(--serif);font-size:34px;width:auto;height:auto;justify-content:flex-start}
+body.t4 .pcard{border:1px solid #e6ded0;padding:0;background:#fff}
+body.t4 .pcard .art{background:#faf6ec}
+body.t4 .pcard .bd{padding:22px 24px 26px}
+body.t4 .tags span{background:none;border:1px solid #d9c9a6;color:#8a6a35;border-radius:0}
+body.t4 .pcard .more{background:none;color:#c25700;border:1.5px solid #c25700;border-radius:0}
+body.t4 .band{background:#2b2620}body.t4 .band .btn{background:none;color:#ffb96a;border:1.5px solid #ffb96a}
+body.t4 .phead{background:#fdfcfa;border-bottom:1px solid #e6ded0;padding:72px 0 52px}
+body.t4 .phead h1{font-weight:700;letter-spacing:.1em}
+body.t4 .chips button{border-radius:0;border-color:#d9c9a6;color:#6b5a40;background:none}body.t4 .chips button.on{background:#2b2620;border-color:#2b2620;color:#fff}
+body.t4 .search{border-radius:0;border-color:#d9c9a6}
+body.t4 table.data th{background:#2b2620}
+body.t4 .step::before{background:none;color:#c25700;border:1.5px solid #c25700;font-family:var(--serif)}
+body.t4 .mbox{border-radius:0}body.t4 .map{border-radius:0}
+body.t4 .frow input,body.t4 .frow select,body.t4 .frow textarea{border-radius:0;border-color:#d9c9a6;font-family:var(--serif)}
+body.t4 footer.site{background:#2b2620}
+/* ============ THEME 5 深色高对比 ============ */
+body.t5{background:#14100c;color:#f3ead9}
+body.t5 header.site{background:rgba(20,16,12,.96);box-shadow:0 1px 0 #3a2c1a}
+body.t5 .logo .nm{color:#fff}body.t5 .logo .en{color:#ff9a3d}
+body.t5 nav.main a{color:#e6dac2}body.t5 nav.main a:hover,body.t5 nav.main a.on{background:#2b1f10;color:#ffb020}
+body.t5 .hero{background:radial-gradient(1000px 560px at 80% -20%,rgba(255,122,0,.34),transparent),radial-gradient(700px 500px at -10% 120%,rgba(255,180,0,.16),transparent),#14100c}
+body.t5 .hero .lead{color:#cbbc9e}body.t5 .hero h1 .hl{color:#ffb020;background:none;text-shadow:0 0 26px rgba(255,150,0,.45)}
+body.t5 .eyebrow{color:#ffb020}
+body.t5 .hero-art{background:#1e1811;border:1px solid #4a3517;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+body.t5 .hero-art .sub{color:#b3a284}
+body.t5 .hero-chips span{background:#1e1811;border-color:#6b4a1c;color:#ffb96a}
+body.t5 .btn{background:linear-gradient(115deg,#ffb400,#ff6a00);color:#1c1206;box-shadow:0 10px 30px rgba(255,122,0,.4)}
+body.t5 .btn.ghost{background:transparent;color:#ffb020;border-color:#ff8a2a}
+body.t5 .lead{color:#cbbc9e}
+body.t5 .card,body.t5 .step{background:#1e1811;border-color:#3a2c1a;box-shadow:none}
+body.t5 .card p,body.t5 .step p{color:#b3a284}
+body.t5 .pcard .art{background:linear-gradient(160deg,#2b1f10,#1a140d)}
+body.t5 .pcard .spec{color:#a08c68}
+body.t5 .tags span{background:#2b1f10;color:#ffb96a}
+body.t5 .pcard .more{background:#ffb400;color:#1c1206}
+body.t5 .band{background:linear-gradient(115deg,#ff8a00,#e85d00)}
+body.t5 .phead{background:radial-gradient(800px 400px at 85% -30%,rgba(255,122,0,.3),transparent),#14100c}
+body.t5 .crumb{color:#ff9a3d}
+body.t5 .chips button{background:#1e1811;border-color:#4a3517;color:#e6dac2}body.t5 .chips button.on{background:#ff7a00;border-color:#ff7a00;color:#fff}
+body.t5 .search{background:#1e1811;border-color:#4a3517}body.t5 .search input{color:#f3ead9}
+body.t5 table.data{background:#1e1811}body.t5 table.data th{background:#2b1f10;color:#ffb020}
+body.t5 table.data td{border-color:#3a2c1a}body.t5 table.data tr:nth-child(even) td{background:#241b11}
+body.t5 table.spec th{background:#2b1f10}body.t5 table.spec th,body.t5 table.spec td{border-color:#3a2c1a}
+body.t5 .mbox{background:#1e1811;color:#f3ead9}body.t5 .mbox .x{background:#2b1f10;color:#ffb020}
+body.t5 .note{background:#1e1811;border-color:#6b4a1c;color:#e0c491}
+body.t5 .confirm-box,body.t5 .done-box{background:#1e1811;border-color:#3a2c1a}
+body.t5 .frow input,body.t5 .frow select,body.t5 .frow textarea{background:#1e1811;border-color:#4a3517;color:#f3ead9}
+body.t5 .map{background:#1e1811;border-color:#3a2c1a}
+body.t5 .timeline p{color:#b3a284}
+body.t5 footer.site{background:#0d0a07}
+/* responsive */
+@media(max-width:900px){
+ .hd{flex-wrap:wrap;gap:12px;padding:12px 18px}
+ nav.main{order:3;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+ nav.main::-webkit-scrollbar{display:none}
+ nav.main a{white-space:nowrap;padding:7px 11px;font-size:14px}
+ .hd .cta{margin-left:auto;padding:10px 18px}
+ .logo .nm{font-size:18px}.logo .mark{width:42px;height:42px;font-size:26px}
+ .hero .wrap{grid-template-columns:1fr;padding-top:44px;padding-bottom:48px;gap:30px}
+ h1{font-size:34px}body.t3 .hero h1,body.t4 .hero h1{font-size:32px}
+ .phead h1{font-size:30px}
+ h2.sec{font-size:26px}
+ .grid3,.grid4,.steps,.two{grid-template-columns:1fr}
+ .grid4{gap:16px}.steps{gap:26px}
+ section.blk{padding:46px 0}body.t4 section.blk{padding:56px 0}
+ .wrap{padding:0 20px}
+ .band .btn{margin-left:0}
+ .search{margin-left:0;width:100%}.search input{flex:1;width:auto}
+ .mbox{padding:26px 20px}
+ footer .cols{grid-template-columns:1fr;gap:28px}
+ table.data{font-size:13.5px}table.data th,table.data td{padding:10px}
+ .tbl-scroll{overflow-x:auto}
+}
+</style></head>
+<body class="t1">
+<div id="demobar"><b>デザイン案</b><span style="color:#999">切替できます</span></div>
+<header class="site"><div class="hd">
+ <a class="logo" href="#" onclick="return DEMO.go('home')"><span class="mark">Σ</span><span><span class="nm">シグマ機器株式会社</span><br><span class="en">SIGMA KIKI CO., LTD.</span></span></a>
+ <nav class="main" id="mainnav"></nav>
+ <button class="cta" onclick="DEMO.go('contact')">お問い合わせ</button>
+</div></header>
+<main id="app"></main>
+<footer class="site"><div class="wrap">
+ <div class="cols">
+  <div><h4>シグマ機器株式会社</h4><p style="font-size:14.5px">発泡スチロール減容機・廃プラスチック処理機器の製造販売<br>本社 〒370-0012 群馬県太田市清原町6-3（太田流通団地内）<br>TEL 0276-37-8366 ／ FAX 0276-37-8363</p></div>
+  <div><h4>サイトマップ</h4><div id="footnav1"></div></div>
+  <div><h4>サポート</h4><div id="footnav2"></div><p class="demonote" style="margin-top:14px">※本ページはリニューアル提案用の実演デモです。写真・文章は正式制作時にご支給素材へ差し替えます。</p></div>
+ </div>
+ <div class="base"><span>© SIGMA KIKI CO., LTD.</span><span>群馬県太田市｜環境機械・自動制御機器・燃焼関連機器</span></div>
+</div></footer>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<script>
+const THEMES=[["案1 明快ポップ"],["案2 インダストリアル黄×黒"],["案3 暖色フレンドリー"],["案4 明朝・余白"],["案5 ダーク×オレンジ"]];
+const NAV=[["home","トップ"],["products","商品紹介"],["guide","減容機の選定"],["recycle","リサイクルの仕組み"],["company","会社紹介"],["about","会社概要"],["access","アクセス"],["catalog","カタログ"],["terms","利用規約"],["contact","お問い合わせ"]];
+const PRODUCTS=[
+{id:1,name:"エコアクションパッカー SS",cat:"兼用機",tags:["PS・PE・PP兼用","主力機"],cap:"20〜400kg/h",mat:"PS／PE／PP",desc:"PS・PE・PPの3種類の発泡スチロールを、素材によるオプション設備や設定変更なしに1台で溶融できる兼用機です。",feat:["素材ごとの設定変更が不要","破砕機並みの強靭設計","消音パネルを標準装備","外部電熱・スクリュー減容式で故障の少ない設計"],spec:[["対象素材","PS（ポリスチレン）・PE（ポリエチレン）・PP（ポリプロピレン）"],["処理能力","20〜400kg/h（機種・投入方式により異なります）"],["減容方式","溶融減容（外部電熱・スクリュー式）"],["投入方式","手投入／搬送コンベア／破砕機→ホッパー／大型投入口から選定"],["価格","要お見積もり"]]},
+{id:2,name:"エコアクションパッカー S",cat:"発泡スチロール",tags:["発泡スチロール","オール電気式"],cap:"〜100kg/h",mat:"発泡スチロール",desc:"発泡スチロール専用のオール電気式減容機。処理量に合わせて無理のない導入ができます。",feat:["オール電気式で扱いやすい","発泡スチロール処理に特化","投入方式の選定に対応"],spec:[["対象素材","発泡スチロール"],["処理能力","〜100kg/h"],["熱源","オール電気式"],["価格","要お見積もり"]]},
+{id:3,name:"エコデンパッカー",cat:"発泡スチロール",tags:["発泡スチロール","大型処理"],cap:"〜400kg/h",mat:"発泡スチロール",desc:"大量の発泡スチロールを処理する現場向けのオール電気式減容機です。",feat:["最大400kg/hクラスの処理能力","オール電気式","搬送コンベア・破砕機との組み合わせに対応"],spec:[["対象素材","発泡スチロール"],["処理能力","〜400kg/h"],["熱源","オール電気式"],["価格","要お見積もり"]]},
+{id:4,name:"プラデンパッカー",cat:"プラスチック",tags:["プラスチック類","オール電気式"],cap:"〜50kg/h",mat:"ミラーマット・ポリエチ等",desc:"ミラーマットやポリエチレン系など、熱可塑性プラスチック類の減容に対応する機種です。",feat:["プラスチック類の減容に対応","オール電気式","小口処理に適したサイズ"],spec:[["対象素材","ミラーマット・ポリエチレン等 熱可塑性プラスチック類"],["処理能力","〜50kg/h"],["熱源","オール電気式"],["価格","要お見積もり"]]},
+{id:5,name:"超軽量減容機 EAP-100SL-B",cat:"小型",tags:["超軽量","省スペース"],cap:"小型・省スペース",mat:"発泡スチロール",desc:"超軽量で省スペース。設置場所を取りにくく、店舗・倉庫の限られたスペースにも導入しやすい新商品です。",feat:["超軽量設計","省スペースで場所を取らない","店舗・小規模倉庫向け"],spec:[["対象素材","発泡スチロール"],["特長","超軽量・省スペース"],["価格","要お見積もり"]]},
+{id:6,name:"減容ブロック買取",cat:"サービス",tags:["買取","再資源化"],cap:"買取対応",mat:"減容ブロック（インゴット）",desc:"減容したブロック（インゴット）の買取に対応しています。処分ではなく再資源化へつなげる仕組みをご提案します。",feat:["減容ブロックの買取対応","再資源化の流れまでご相談可能","導入前の処理モデル構築もご提案"],spec:[["対象","減容ブロック（インゴット）"],["対応","買取条件は素材・量によりご相談"],["価格","要お見積もり"]]}];
+const FILTERS=["すべて","兼用機","発泡スチロール","プラスチック","小型","サービス"];
+let state={theme:1,page:"home",filter:"すべて",q:"",contactType:"製品について",contactProduct:""};
+function machineSVG(hue,label){return `<svg viewBox="0 0 520 300" role="img" aria-label="${label}">
+<defs><linearGradient id="g${hue}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb400"/><stop offset="1" stop-color="#ff6a00"/></linearGradient></defs>
+<rect x="30" y="258" width="460" height="10" rx="5" fill="rgba(120,80,0,.18)"/>
+<path d="M70 60 L210 60 L185 140 L95 140 Z" fill="#3a342a"/>
+<path d="M84 74 L196 74 L180 128 L100 128 Z" fill="#fff7e8"/>
+<circle cx="118" cy="96" r="13" fill="#ffd98f"/><circle cx="152" cy="88" r="10" fill="#ffe9c4"/><circle cx="140" cy="112" r="12" fill="#fff1de"/>
+<rect x="86" y="140" width="250" height="112" rx="14" fill="url(#g${hue})"/>
+<rect x="86" y="140" width="250" height="26" rx="13" fill="rgba(0,0,0,.16)"/>
+<circle cx="128" cy="196" r="24" fill="#fff" opacity=".92"/><circle cx="128" cy="196" r="11" fill="#e06400"/>
+<rect x="168" y="182" width="140" height="12" rx="6" fill="rgba(255,255,255,.75)"/>
+<rect x="168" y="206" width="104" height="12" rx="6" fill="rgba(255,255,255,.5)"/>
+<path d="M336 176 L420 196 L420 238 L336 238 Z" fill="#3a342a"/>
+<rect x="398" y="238" width="76" height="20" rx="6" fill="#8a5a12"/>
+<rect x="404" y="222" width="64" height="16" rx="5" fill="#c98a2d"/>
+<circle cx="112" cy="262" r="10" fill="#3a342a"/><circle cx="306" cy="262" r="10" fill="#3a342a"/>
+<path d="M238 96 q14-22 0-40 M272 96 q14-22 0-40" stroke="#ff9a3d" stroke-width="7" fill="none" stroke-linecap="round" opacity=".65"/>
+</svg>`}
+function pcard(p){return `<article class="card pcard" data-name="${p.name}">
+<div class="art">${machineSVG(p.id,p.name)}</div>
+<div class="bd"><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+<h3>${p.name}</h3><p>${p.desc}</p>
+<div class="spec">対象素材：${p.mat}　／　処理能力：${p.cap}</div>
+<button class="more" onclick="DEMO.openProduct(${p.id})">詳細を見る →</button></div></article>`}
+function phead(crumb,title,lead){return `<div class="phead"><div class="wrap"><div class="crumb">トップ ＞ ${crumb}</div><h1>${title}</h1><p class="lead" style="margin-top:14px">${lead}</p></div></div>`}
+const PAGES={
+home:()=>`
+<div class="hero"><div class="blob" style="width:340px;height:340px;right:-90px;top:-120px"></div><div class="blob" style="width:200px;height:200px;left:-70px;bottom:-90px"></div>
+<div class="wrap"><div>
+<div class="eyebrow">発泡スチロール減容機の製造販売</div>
+<h1 style="margin-top:16px">PS・PE・PPを、<br><span class="hl">1台で溶融減容。</span></h1>
+<p class="lead">素材によるオプション設備や設定の変更は必要ありません。1976年の創立以来、環境機械の開発に取り組んできたシグマ機器が、廃プラスチック処理の現場に合わせた減容機をご提案します。</p>
+<div class="hero-cta"><button class="btn" onclick="DEMO.go('products')">商品ラインナップを見る</button><button class="btn ghost" onclick="DEMO.go('guide')">減容機の選定ガイド</button></div>
+<div class="hero-chips"><span>1976年創立</span><span>PS・PE・PP 3素材兼用</span><span>群馬県太田市</span><span>減容ブロック買取対応</span></div>
+</div><div class="hero-art">${machineSVG(0,"エコアクションパッカー SS")}<div class="cap">エコアクションパッカー SS</div><div class="sub">3種類の発泡スチロールを溶融できる兼用機。投入方式は処理量に合わせて選定できます。</div></div>
+</div></div>
+<section class="blk"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">FEATURES</div><h2 class="sec">現場で選ばれる、4つの特長</h2></div>
+<div class="grid4">
+<div class="card"><div class="ic">強</div><h3>破砕機並みの強靭設計</h3><p>投入時の負荷に耐える、現場仕様の頑丈な設計です。</p></div>
+<div class="card"><div class="ic">静</div><h3>消音パネルを標準装備</h3><p>作業環境の改善に貢献する消音パネルを標準で備えています。</p></div>
+<div class="card"><div class="ic">安</div><h3>故障の少ない設計</h3><p>外部電熱・スクリュー減容式により、故障の少ない構造です。</p></div>
+<div class="card"><div class="ic">品</div><h3>国産一流メーカー部品</h3><p>主要部品には国産一流メーカー品を採用しています。</p></div>
+</div></div></section>
+<section class="blk" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">LINEUP</div><h2 class="sec">製品ラインナップ</h2><p class="lead">素材・処理量・設置スペースに合わせて選べる減容機と、減容ブロックの買取まで。</p></div>
+<div class="grid3">${PRODUCTS.slice(0,3).map(pcard).join("")}</div>
+<div style="text-align:center;margin-top:36px"><button class="btn ghost" onclick="DEMO.go('products')">全ての商品を見る</button></div>
+</div></section>
+<section class="blk" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">RECYCLE</div><h2 class="sec">発泡スチロールリサイクルの仕組み</h2></div>
+<div class="steps">
+<div class="step"><h3>回収・分別</h3><p>トレーや梱包材などの発泡スチロールを集め、素材を確認します。</p></div>
+<div class="step"><h3>投入</h3><p>手投入からコンベア・破砕機まで、処理量に合った投入方式で入れます。</p></div>
+<div class="step"><h3>溶融減容</h3><p>熱で溶かして体積を大きく減らし、インゴット（ブロック）にします。</p></div>
+<div class="step"><h3>再資源化</h3><p>減容ブロックは買取の対象となり、再資源化へつながります。</p></div>
+</div></div></section>
+<div class="band"><div class="wrap"><div><h2>処理量に合った機種選定から、<br>お気軽にご相談ください。</h2><p style="margin-top:10px">材質・形状・処理量をお知らせいただければ、最適な処理方法をご提案します。</p></div>
+<button class="btn" onclick="DEMO.go('contact')">お問い合わせはこちら</button></div></div>`,
+products:()=>`${phead("商品紹介","商品紹介","素材・処理量・設置スペースで絞り込めます。各製品の詳細・仕様もこのページからご確認いただけます。")}
+<section class="blk"><div class="wrap">
+<div class="toolbar"><div class="chips" id="chips">${FILTERS.map(f=>`<button data-f="${f}" class="${state.filter===f?'on':''}" onclick="DEMO.filter('${f}')">${f}</button>`).join("")}</div>
+<label class="search">⌕<input id="q" type="search" placeholder="製品名で検索" value="${state.q}" oninput="DEMO.search(this.value)"></label></div>
+<div class="count" id="count"></div>
+<div class="grid3" id="plist"></div>
+<div class="empty" id="empty">該当する製品がありません。検索条件を変えてお試しください。</div>
+<div class="note" style="margin-top:36px">掲載の処理能力は機種・投入方式・被減容物の状態により異なります。正式な仕様・価格はお見積もり時にご案内します。</div>
+</div></section>`,
+guide:()=>`${phead("減容機の選定","減容機の選定方法","廃プラ減容機は、被減容物の材質や形状、状態、処理量により最適な商品が異なります。")}
+<section class="blk"><div class="wrap">
+<div class="sec-head"><h2 class="sec">投入方式と処理量の目安</h2></div>
+<div class="tbl-scroll"><table class="data"><tr><th>投入部機器仕様</th><th>処理量</th><th>投入方式</th></tr>
+<tr><td>標準仕様</td><td>30〜60kg/h</td><td>手投入</td></tr>
+<tr><td>搬送コンベア</td><td>50〜150kg/h</td><td>投入コンベア</td></tr>
+<tr><td>破砕機→ホッパー仕様</td><td>80〜200kg/h</td><td>破砕機</td></tr>
+<tr><td>大型投入口仕様</td><td>100〜300kg/h</td><td>フォークリフトによる直接投入</td></tr></table></div>
+<div class="sec-head" style="margin-top:56px"><h2 class="sec">素材別の対応機種</h2></div>
+<div class="tbl-scroll"><table class="data"><tr><th>減容機</th><th>発泡スチロール</th><th>ミラーマット・ポリエチ等</th><th>熱可塑性プラスチック類</th><th>最大処理能力</th><th>熱源</th></tr>
+<tr><td>エコアクションパッカーSS</td><td>○</td><td>○</td><td>○</td><td>20〜400kg/h</td><td>電気式</td></tr>
+<tr><td>エコアクションパッカーS</td><td>◎</td><td>−</td><td>−</td><td>〜100kg/h</td><td>オール電気式</td></tr>
+<tr><td>エコデンパッカー</td><td>○</td><td>−</td><td>−</td><td>〜400kg/h</td><td>オール電気式</td></tr>
+<tr><td>プラデンパッカー</td><td>△</td><td>○</td><td>−</td><td>〜50kg/h</td><td>オール電気式</td></tr></table></div>
+<div class="note" style="margin-top:36px">ご希望の商品が見当たらない場合でも、ご相談いただければ最適な処理方法をご提案いたします。減容機の導入は、効率のよい廃プラ処理モデルを構築することでもあります。</div>
+<div style="margin-top:30px"><button class="btn" onclick="DEMO.go('contact')">選定について相談する</button></div>
+</div></section>`,
+recycle:()=>`${phead("リサイクルの仕組み","発泡スチロールリサイクルの仕組み","処分方法・種類・手順を、初めての方にも分かりやすく整理しました。")}
+<section class="blk"><div class="wrap">
+<div class="steps">
+<div class="step"><h3>処分方法を知る</h3><p>発泡スチロールは体積が大きく、運搬・保管コストがかさみます。減容することで保管スペースと運搬回数を抑えられます。</p></div>
+<div class="step"><h3>種類を確認する</h3><p>PS・PE・PPなど素材により適した処理が異なります。兼用機なら素材ごとの設定変更なしに対応できます。</p></div>
+<div class="step"><h3>溶融して減容する</h3><p>熱で溶かして固め、インゴット（ブロック）に。扱いやすい形に変わります。</p></div>
+<div class="step"><h3>再資源化へ</h3><p>減容ブロックは買取の対象です。廃棄から再資源化へつなげる流れをご提案します。</p></div>
+</div>
+<div class="two" style="margin-top:56px">
+<div class="card"><h3>なぜ減容するのか</h3><p>発泡スチロールは軽い反面かさばるため、そのままでは保管場所と運搬コストが負担になります。溶融減容により体積を大きく減らすことで、現場のスペースと物流の両面で効率化が図れます。</p></div>
+<div class="card"><h3>導入前のご相談</h3><p>現在の処理量・素材・保管状況をお知らせください。機種選定から投入方式、減容ブロックの取り扱いまで、処理モデル全体をご提案します。</p><button class="more" style="margin-top:18px;background:#26221c;color:#fff;border:0;font-weight:800;padding:10px 22px;border-radius:999px" onclick="DEMO.go('contact')">相談する →</button></div>
+</div></div></section>`,
+company:()=>`${phead("会社紹介","会社紹介","1976年の創立以来、環境機械・自動制御機器・燃焼関連機器を主力に、豊かな環境と未来への貢献を目指してきました。")}
+<section class="blk"><div class="wrap"><div class="two">
+<div><div class="eyebrow">MESSAGE</div><h2 class="sec">代表挨拶</h2>
+<p style="color:#5c5344">当社は昭和51年創立以来、環境機械・自動制御機器・燃焼関連機器等を主力に取扱い、微力ながら豊かな環境と未来に貢献してまいりました。発泡スチロール処理再生機の開発にも取り組み、平成元年にはクリーンジャパンセンターより公害防止貢献で表彰を受けました。</p>
+<p style="color:#5c5344;margin-top:16px">現在は廃プラスチックをはじめとするゴミ公害防止関連機器の緩和に尽力しております。これからも日々研鑽努力してまいりますので、今後ともご指導ご鞭撻の程、宜しくお願い申し上げます。</p>
+<p style="margin-top:22px;font-weight:900">代表取締役　守下 大輔</p></div>
+<div><div class="eyebrow">HISTORY</div><h2 class="sec">会社沿革</h2>
+<div class="timeline">
+<div><div class="yr">昭和51年（1976年）</div><p>太田市飯塚町の貸し事務所で、機械器具部品の取り扱い商社として設立（資本金300万円）。</p></div>
+<div><div class="yr">昭和53〜54年</div><p>オイルタンク、オイルバーナーの取り扱いを開始。</p></div>
+<div><div class="yr">昭和55年（1980年）</div><p>熱風式発泡スチロール処理再生機の開発を開始。</p></div>
+<div><div class="yr">昭和60年</div><p>新田倉庫事務所を開設。</p></div>
+<div><div class="yr">昭和62年（1987年）</div><p>蒸気式発泡スチロール処理再生機の開発を開始。</p></div>
+<div><div class="yr">平成元年（1989年）</div><p>クリーンジャパンセンターより、公害防止貢献で表彰。</p></div>
+</div></div>
+</div></div></section>`,
+about:()=>`${phead("会社概要","会社概要","シグマ機器株式会社の基本情報です。")}
+<section class="blk"><div class="wrap"><div class="tbl-scroll"><table class="data">
+<tr><th style="width:28%">会社名</th><td>シグマ機器株式会社</td></tr>
+<tr><th>代表者</th><td>代表取締役　守下 大輔</td></tr>
+<tr><th>創立</th><td>昭和51年（1976年）</td></tr>
+<tr><th>本社</th><td>〒370-0012 群馬県太田市清原町6-3（太田流通団地内）<br>TEL 0276-37-8366 ／ FAX 0276-37-8363</td></tr>
+<tr><th>新田工場</th><td>〒370-0314 群馬県太田市新田市野井町1540番地<br>TEL 0276-57-3646 ／ FAX 0276-20-9089</td></tr>
+<tr><th>事業内容</th><td>発泡スチロール減容機・廃プラスチック処理機器など、環境機械・自動制御機器・燃焼関連機器の製造販売</td></tr>
+<tr><th>主な製品</th><td>エコアクションパッカー SS／S、エコデンパッカー、プラデンパッカー、超軽量減容機 EAP-100SL-B ほか</td></tr>
+</table></div>
+<div class="note" style="margin-top:30px">※資本金・従業員数などの項目は、正式制作時に最新の会社情報で更新します。</div>
+</div></section>`,
+access:()=>`${phead("アクセス","地図・アクセス","本社（太田流通団地内）と新田工場の所在地です。")}
+<section class="blk"><div class="wrap"><div class="two">
+<div class="map"><svg viewBox="0 0 640 460">
+<rect width="640" height="460" fill="#fdf6e7"/>
+<path d="M0 120 H640 M0 300 H640 M150 0 V460 M430 0 V460" stroke="#fff" stroke-width="34"/>
+<path d="M0 120 H640 M0 300 H640 M150 0 V460 M430 0 V460" stroke="#e8d9bd" stroke-width="2" stroke-dasharray="14 10"/>
+<path d="M0 420 C180 380 380 440 640 390" stroke="#bcd6f2" stroke-width="22" fill="none"/>
+<rect x="470" y="150" width="130" height="110" rx="10" fill="#ffe3b3"/>
+<rect x="40" y="160" width="80" height="100" rx="10" fill="#f3e7cf"/>
+<rect x="190" y="330" width="200" height="80" rx="10" fill="#f3e7cf"/>
+<text x="535" y="212" text-anchor="middle" font-size="19" font-weight="800" fill="#8a5a12">太田流通団地</text>
+<text x="24" y="108" font-size="16" fill="#8a7a5f" font-weight="700">国道方面</text>
+<text x="452" y="288" font-size="16" fill="#8a7a5f" font-weight="700">清原町</text>
+<g><path d="M430 196 c0-34 52-34 52 0 c0 26-26 52-26 52 s-26-26-26-52z" fill="#ff6a00"/><circle cx="456" cy="196" r="11" fill="#fff"/></g>
+<text x="456" y="282" text-anchor="middle" font-size="20" font-weight="900" fill="#26221c">シグマ機器 本社</text>
+</svg></div>
+<div>
+<div class="card" style="margin-bottom:20px"><h3>本社</h3><p>〒370-0012 群馬県太田市清原町6-3（太田流通団地内）<br>TEL 0276-37-8366 ／ FAX 0276-37-8363</p></div>
+<div class="card" style="margin-bottom:20px"><h3>新田工場</h3><p>〒370-0314 群馬県太田市新田市野井町1540番地<br>TEL 0276-57-3646 ／ FAX 0276-20-9089</p></div>
+<div class="note">※地図は位置関係を示す模式図です。正式版ではGoogleマップ埋め込みに差し替え、住所検索からそのまま経路案内へ進める形にします。</div>
+<div style="margin-top:24px"><button class="btn" onclick="DEMO.go('contact')">来社・見学のご相談</button></div>
+</div></div></div></section>`,
+catalog:()=>`${phead("カタログ","カタログ・ダウンロード","製造・販売する機械のカタログをご用意しています。ご希望の製品をお選びください。")}
+<section class="blk"><div class="wrap">
+<div class="grid3">${PRODUCTS.slice(0,5).map(p=>`<div class="card"><div class="tags"><span>${p.cat}</span></div><h3 style="margin-top:10px">${p.name}</h3><p>対象素材：${p.mat}<br>処理能力：${p.cap}</p><button class="more" style="margin-top:16px;background:#ff6a00;color:#fff;border:0;font-weight:800;padding:10px 22px;border-radius:999px" onclick="DEMO.askCatalog('${p.name}')">カタログを請求する</button></div>`).join("")}
+<div class="card"><h3>その他のカタログ・図面</h3><p>ここに記載のないカタログや詳しい図面は、お問い合わせフォームよりご請求ください。</p><button class="more" style="margin-top:16px;background:#26221c;color:#fff;border:0;font-weight:800;padding:10px 22px;border-radius:999px" onclick="DEMO.askCatalog('その他カタログ・図面')">問い合わせる</button></div></div>
+<div class="note" style="margin-top:34px">正式版ではPDFカタログの直接ダウンロードにも対応します（ご支給PDFをWordPress管理画面から差し替え可能にします）。</div>
+</div></section>`,
+terms:()=>`${phead("利用規約","利用規約","本サイトのご利用にあたっての取り決めです。")}
+<section class="blk"><div class="wrap" style="max-width:880px">
+<h2 class="sec" style="font-size:24px">掲載情報について</h2><p style="color:#5c5344">本サイトに掲載する製品仕様・処理能力等は、被減容物の材質・形状・状態や投入方式により異なる場合があります。正式な仕様はお見積もり・ご契約時の書面をご確認ください。</p>
+<h2 class="sec" style="font-size:24px;margin-top:36px">著作権について</h2><p style="color:#5c5344">本サイトの文章・画像等の無断転載はご遠慮ください。</p>
+<h2 class="sec" style="font-size:24px;margin-top:36px">お問い合わせ情報の取り扱い</h2><p style="color:#5c5344">お問い合わせフォームでお預かりした情報は、回答およびご案内の目的にのみ使用します。</p>
+<div class="note" style="margin-top:36px">※正式版では貴社の規約文面に差し替えます。プライバシーポリシーの追加も可能です。</div>
+</div></section>`,
+contact:()=>`${phead("お問い合わせ","お問い合わせ","製品・選定・カタログ請求など、お気軽にご相談ください。必須項目をご記入の上、「送信内容を確認」へお進みください。")}
+<section class="blk"><div class="wrap"><div id="cfwrap"></div>
+<div class="note" style="margin-top:34px;max-width:760px">お電話でのお問い合わせ：本社 TEL 0276-37-8366 ／ 新田工場 TEL 0276-57-3646<br><span class="demonote">※本画面は実演デモです。実際の送信は行われません。</span></div>
+</div></section>`};
+function contactForm(){const t=state.contactType,p=state.contactProduct;
+return `<form class="cf" id="cf" novalidate>
+<div class="frow" id="r-company"><label>会社名<span class="req">必須</span></label><input id="f-company" placeholder="例）株式会社○○"><div class="err">会社名を入力してください</div></div>
+<div class="frow" id="r-name"><label>ご担当者名<span class="req">必須</span></label><input id="f-name" placeholder="例）山田 太郎"><div class="err">ご担当者名を入力してください</div></div>
+<div class="frow" id="r-mail"><label>メールアドレス<span class="req">必須</span></label><input id="f-mail" type="email" placeholder="例）info@example.co.jp"><div class="err">メールアドレスの形式をご確認ください</div></div>
+<div class="frow"><label>電話番号</label><input id="f-tel" placeholder="例）0276-00-0000"></div>
+<div class="frow"><label>お問い合わせ種別</label><select id="f-type">${["製品について","減容機の選定相談","カタログ請求","減容ブロック買取について","その他"].map(o=>`<option ${o===t?"selected":""}>${o}</option>`).join("")}</select></div>
+<div class="frow" id="r-msg"><label>お問い合わせ内容<span class="req">必須</span></label><textarea id="f-msg" rows="5" placeholder="処理したい素材・量・現在の保管状況などをお知らせください">${p?`「${p}」について詳しく知りたいです。`:""}</textarea><div class="err">お問い合わせ内容を入力してください</div></div>
+<button type="button" class="btn" style="align-self:flex-start" onclick="DEMO.confirmContact()">送信内容を確認する</button></form>`}
+const DEMO={
+setTheme(n){state.theme=n;document.body.className="t"+n;document.querySelectorAll("#demobar button").forEach((b,i)=>b.classList.toggle("on",i===n-1));window.scrollTo(0,0)},
+go(page){state.page=page;document.getElementById("app").innerHTML=PAGES[page]();
+ document.querySelectorAll("#mainnav a").forEach(a=>a.classList.toggle("on",a.dataset.p===page));
+ if(page==="products")DEMO.renderList();
+ if(page==="contact")document.getElementById("cfwrap").innerHTML=contactForm();
+ window.scrollTo(0,0);return false},
+filter(f){state.filter=f;document.querySelectorAll("#chips button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));DEMO.renderList()},
+search(q){state.q=q;DEMO.renderList()},
+renderList(){const list=PRODUCTS.filter(p=>(state.filter==="すべて"||p.cat===state.filter)&&(p.name.includes(state.q)||p.mat.includes(state.q)||p.desc.includes(state.q)));
+ document.getElementById("plist").innerHTML=list.map(pcard).join("");
+ document.getElementById("count").textContent=`${list.length} 件の製品・サービス`;
+ document.getElementById("empty").style.display=list.length?"none":"block"},
+openProduct(id){const p=PRODUCTS.find(x=>x.id===id);
+ document.getElementById("mbox").innerHTML=`<button class="x" onclick="DEMO.closeModal()">×</button>
+ <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div><h2>${p.name}</h2><p style="color:#5c5344">${p.desc}</p>
+ <div style="margin:16px auto;max-width:500px">${machineSVG(p.id+10,p.name)}</div>
+ <h3 style="font-weight:900">特長</h3><ul style="margin:8px 0 4px 20px;color:#5c5344">${p.feat.map(f=>`<li>${f}</li>`).join("")}</ul>
+ <table class="spec">${p.spec.map(s=>`<tr><th>${s[0]}</th><td>${s[1]}</td></tr>`).join("")}</table>
+ <button class="btn" onclick="DEMO.askProduct('${p.name}')">この製品について問い合わせる</button>`;
+ document.getElementById("modal").classList.add("on")},
+closeModal(){document.getElementById("modal").classList.remove("on")},
+askProduct(name){DEMO.closeModal();state.contactType="製品について";state.contactProduct=name;DEMO.go("contact")},
+askCatalog(name){state.contactType="カタログ請求";state.contactProduct=name;DEMO.go("contact")},
+fillContact(){const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
+ set("f-company","サンプル物流株式会社");set("f-name","山田 太郎");set("f-mail","yamada@example.co.jp");set("f-tel","0276-00-0000");
+ set("f-msg","発泡スチロール（PS・PE混在）を1日あたり約200kg処理したいと考えています。適した機種と概算見積もりを教えてください。")},
+confirmContact(){const v=id=>document.getElementById(id).value.trim();
+ const checks=[["r-company",v("f-company")],["r-name",v("f-name")],["r-mail",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("f-mail"))?v("f-mail"):""],["r-msg",v("f-msg")]];
+ let ok=true;checks.forEach(([r,val])=>{const bad=!val;document.getElementById(r).classList.toggle("bad",bad);if(bad)ok=false});
+ if(!ok)return false;
+ document.getElementById("cfwrap").innerHTML=`<div class="confirm-box"><h2 style="font-size:24px;font-weight:900;margin-bottom:18px">送信内容の確認</h2>
+ <table class="spec">
+ <tr><th>会社名</th><td>${v("f-company")}</td></tr><tr><th>ご担当者名</th><td>${v("f-name")}</td></tr>
+ <tr><th>メールアドレス</th><td>${v("f-mail")}</td></tr><tr><th>電話番号</th><td>${v("f-tel")||"（未入力）"}</td></tr>
+ <tr><th>種別</th><td>${v("f-type")}</td></tr><tr><th>内容</th><td>${v("f-msg")}</td></tr></table>
+ <div style="display:flex;gap:14px;flex-wrap:wrap"><button class="btn" onclick="DEMO.sendContact()">この内容で送信する</button>
+ <button class="btn ghost" onclick="DEMO.go('contact')">入力に戻る</button></div></div>`;
+ window.scrollTo(0,0);return true},
+sendContact(){document.getElementById("cfwrap").innerHTML=`<div class="done-box"><div class="big">✓</div>
+ <h2 style="font-size:26px;font-weight:900">お問い合わせを受け付けました</h2>
+ <p style="color:#5c5344;margin-top:12px">受付番号：SG-2026-0001<br>担当者より折り返しご連絡いたします。<br><span class="demonote">※実演デモのため、実際の送信は行われていません。</span></p>
+ <button class="btn" style="margin-top:26px" onclick="DEMO.go('home')">トップへ戻る</button></div>`;window.scrollTo(0,0)}
+};
+window.DEMO=DEMO;
+document.getElementById("demobar").insertAdjacentHTML("beforeend",THEMES.map((t,i)=>`<button class="${i===0?'on':''}" onclick="DEMO.setTheme(${i+1})">${t[0]}</button>`).join(""));
+document.getElementById("mainnav").innerHTML=NAV.slice(0,8).map(n=>`<a href="#" data-p="${n[0]}" onclick="return DEMO.go('${n[0]}')">${n[1]}</a>`).join("");
+document.getElementById("footnav1").innerHTML=NAV.slice(0,5).map(n=>`<a href="#" onclick="return DEMO.go('${n[0]}')">${n[1]}</a>`).join("");
+document.getElementById("footnav2").innerHTML=NAV.slice(5).map(n=>`<a href="#" onclick="return DEMO.go('${n[0]}')">${n[1]}</a>`).join("");
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")DEMO.closeModal()});
+DEMO.go("home");
+</script></body></html>

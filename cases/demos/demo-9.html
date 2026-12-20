@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>AI編集アシスタント — Premiere Pro プラグイン デモ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Noto Sans CJK JP","Hiragino Sans",sans-serif}
+body{background:#1b1b1f;color:#e8e8ec;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+header{height:52px;background:#26262c;display:flex;align-items:center;gap:18px;padding:0 20px;border-bottom:1px solid #111;flex:none}
+.logo{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#7b61ff,#00c2ff);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#fff}
+header b{font-size:17px} header span{color:#9a9aa5;font-size:14px}
+header .proj{margin-left:auto;color:#c9c9d2;font-size:14px;background:#1b1b1f;padding:7px 14px;border-radius:8px}
+main{flex:1;display:flex;min-height:0}
+.left{flex:1;display:flex;flex-direction:column;min-width:0}
+.monitor{flex:1;margin:18px 18px 12px;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(120deg,#2b3a67,#7b61ff 55%,#ff7a59);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.monitor .sun{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#ffe9b0,#ffb347 60%,transparent 72%);top:8%;right:10%;opacity:.9}
+.monitor .hill{position:absolute;left:-10%;right:-10%;bottom:-32%;height:62%;background:linear-gradient(180deg,#1d2b4f,#121a30);border-radius:50% 50% 0 0}
+.monitor .hill2{bottom:-42%;background:linear-gradient(180deg,#16223f,#0c1222);left:32%}
+.monitor .rec{position:absolute;top:20px;left:24px;background:rgba(0,0,0,.45);padding:7px 14px;border-radius:8px;font-size:15px;letter-spacing:1px}
+.monitor .rec i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff4757;margin-right:8px;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.monitor .tc{position:absolute;top:20px;right:24px;background:rgba(0,0,0,.45);padding:7px 14px;border-radius:8px;font-size:16px;font-variant-numeric:tabular-nums}
+.telop{position:absolute;left:0;right:0;bottom:17%;text-align:center;font-size:64px;font-weight:900;color:#fff;text-shadow:0 4px 0 #e65100,0 8px 24px rgba(0,0,0,.55);letter-spacing:2px;opacity:0;transform:scale(.8);transition:all .35s cubic-bezier(.2,1.6,.4,1)}
+.telop.on{opacity:1;transform:scale(1)}
+.subtitle{position:absolute;left:50%;transform:translateX(-50%);bottom:6%;background:rgba(0,0,0,.72);color:#fff;font-size:30px;font-weight:700;padding:10px 26px;border-radius:10px;white-space:nowrap;opacity:0;transition:opacity .3s}
+.subtitle.on{opacity:1}
+.timeline{height:318px;margin:0 18px 18px;background:#232329;border-radius:14px;padding:16px 20px;flex:none;position:relative}
+.tl-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.tl-head b{font-size:16px}.tl-head span{color:#9a9aa5;font-size:14px}
+.dur{margin-left:auto;background:#1b1b1f;padding:6px 14px;border-radius:8px;font-size:15px;font-variant-numeric:tabular-nums}
+.dur b{color:#ffd166}
+.ruler{position:relative;height:22px;margin-left:64px;color:#777783;font-size:12px;border-bottom:1px solid #34343c}
+.ruler i{position:absolute;top:0;font-style:normal;transform:translateX(-50%)}
+.track{display:flex;align-items:center;height:52px;margin-top:8px}
+.tlabel{width:64px;flex:none;font-size:14px;color:#b9b9c4;font-weight:700}
+.tlane{flex:1;position:relative;height:46px;background:#1d1d22;border-radius:8px}
+.clip{position:absolute;top:4px;height:38px;border-radius:7px;font-size:14px;font-weight:700;display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden;transition:left .9s cubic-bezier(.4,0,.2,1),width .9s cubic-bezier(.4,0,.2,1),opacity .4s,transform .4s}
+.clip.v{background:linear-gradient(90deg,#3a5f9e,#4a7fc9);color:#eaf2ff}
+.clip.cap{background:linear-gradient(90deg,#7b61ff,#9a7bff);color:#fff;opacity:0;transform:translateY(8px)}
+.clip.cap.on{opacity:1;transform:none}
+.clip.cap.teloped{background:linear-gradient(90deg,#ff7a59,#ffb347)}
+.clip.bgm{background:linear-gradient(90deg,#1f9d7a,#2ecc9e);color:#eafff6;opacity:0;transform:scaleX(.6);transform-origin:left}
+.clip.bgm.on{opacity:1;transform:none}
+.clip.se{background:#ffd166;color:#5b4300;justify-content:center;padding:0;opacity:0}
+.clip.se.on{opacity:1}
+canvas.wave{position:absolute;inset:0;width:100%;height:100%}
+.silence{position:absolute;top:2px;height:42px;background:rgba(255,71,87,.28);border:2px dashed #ff4757;border-radius:7px;opacity:0;transition:opacity .4s;display:flex;align-items:center;justify-content:center;color:#ff8b96;font-size:13px;font-weight:900}
+.silence.on{opacity:1}
+.silence.cut{opacity:0;transform:scaleX(0)}
+.playhead{position:absolute;top:44px;bottom:14px;width:3px;background:#ff4757;left:84px;z-index:5;pointer-events:none}
+.playhead:before{content:"";position:absolute;top:-2px;left:-6px;border:7px solid transparent;border-top:10px solid #ff4757}
+.panel{width:412px;flex:none;background:#26262c;border-left:1px solid #111;padding:22px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.panel h1{font-size:23px;display:flex;align-items:center;gap:12px}
+.panel h1 .logo{width:36px;height:36px;font-size:17px}
+.panel .sub{color:#9a9aa5;font-size:14px;margin-top:-8px}
+.btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#32323a;border:2px solid #3d3d47;color:#fff;border-radius:14px;padding:15px 18px;cursor:pointer;transition:all .25s}
+.btn:hover{border-color:#7b61ff}
+.btn.active{border-color:#00c2ff;background:#2b3550;box-shadow:0 0 0 3px rgba(0,194,255,.25)}
+.btn.done{border-color:#2ecc9e}
+.btn .ic{width:44px;height:44px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff}
+.btn b{font-size:18px;display:block}
+.btn small{color:#a7a7b3;font-size:13px}
+.btn .chk{margin-left:auto;color:#2ecc9e;font-size:22px;font-weight:900;opacity:0}
+.btn.done .chk{opacity:1}
+.settings{display:flex;gap:10px}
+.chip{flex:1;background:#1d1d22;border:1px solid #3d3d47;border-radius:10px;padding:10px 12px;font-size:13px;color:#a7a7b3}
+.chip b{display:block;color:#fff;font-size:15px;margin-top:2px}
+.progress{height:12px;background:#1d1d22;border-radius:6px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7b61ff,#00c2ff);border-radius:6px;transition:width .3s}
+.log{flex:1;background:#17171b;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.75;color:#b9e7d4;overflow:hidden;font-variant-numeric:tabular-nums}
+.log .dim{color:#777783}
+.saved{background:linear-gradient(90deg,#123c2e,#14532d);border:1px solid #2ecc9e;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;display:none}
+.saved.on{display:block}
+.saved b{color:#2ecc9e;font-size:20px}
+</style></head><body>
+<header><div class="logo">AI</div><b>Premiere Pro</b><span>編集ワークスペース</span>
+<span class="proj">YouTube動画_本編.prproj</span></header>
+<main>
+<div class="left">
+  <div class="monitor">
+    <div class="sun"></div><div class="hill"></div><div class="hill hill2"></div>
+    <div class="rec"><i></i>プログラムモニター</div>
+    <div class="tc" id="tc">00:00:00:00</div>
+    <div class="telop" id="telop">ここがポイント！</div>
+    <div class="subtitle" id="subtitle"></div>
+  </div>
+  <div class="timeline" id="timeline">
+    <div class="tl-head"><b>タイムライン</b><span>シーケンス 01</span>
+      <div class="dur">尺 <b id="dur">12:34</b></div></div>
+    <div class="ruler" id="ruler"></div>
+    <div class="track"><div class="tlabel">V2</div><div class="tlane" id="laneCap"></div></div>
+    <div class="track"><div class="tlabel">V1</div><div class="tlane" id="laneV"></div></div>
+    <div class="track"><div class="tlabel">A1</div><div class="tlane" id="laneA"><canvas class="wave" id="wave"></canvas></div></div>
+    <div class="track"><div class="tlabel">A2</div><div class="tlane" id="laneBgm"></div></div>
+    <div class="playhead" id="playhead"></div>
+  </div>
+</div>
+<aside class="panel">
+  <h1><span class="logo">AI</span>AI編集アシスタント</h1>
+  <div class="sub">繰り返し作業を、ワンクリックで。</div>
+  <button class="btn" id="btnSub" onclick="runSubtitle()">
+    <span class="ic" style="background:linear-gradient(135deg,#7b61ff,#9a7bff)">字</span>
+    <span><b>自動字幕生成</b><small>Whisperで文字起こし→字幕トラックへ</small></span><span class="chk">✓</span></button>
+  <button class="btn" id="btnSil" onclick="runSilence()">
+    <span class="ic" style="background:linear-gradient(135deg,#ff4757,#ff7a59)">切</span>
+    <span><b>無音カット</b><small>無音区間を検出して自動で詰める</small></span><span class="chk">✓</span></button>
+  <button class="btn" id="btnTel" onclick="runTelop()">
+    <span class="ic" style="background:linear-gradient(135deg,#ff7a59,#ffb347)">画</span>
+    <span><b>テロップ補助</b><small>強調ワードを検出してデザイン適用</small></span><span class="chk">✓</span></button>
+  <button class="btn" id="btnBgm" onclick="runBgm()">
+    <span class="ic" style="background:linear-gradient(135deg,#1f9d7a,#2ecc9e)">音</span>
+    <span><b>BGM・SE自動配置</b><small>シーンに合わせて挿入・音量調整</small></span><span class="chk">✓</span></button>
+  <div class="settings">
+    <div class="chip">言語<b>日本語</b></div>
+    <div class="chip">認識精度<b>高精度</b></div>
+    <div class="chip">無音しきい値<b>-38dB</b></div>
+  </div>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="log" id="log"><span class="dim">準備完了。ボタンを押すと処理を開始します。</span></div>
+  <div class="saved" id="saved">手作業 約45分 → <b>ワンクリック</b> で完了</div>
+</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const CLIPS=[[0,18],[22,40],[46,64],[68,88],[91,100]]; // % [start,end]
+const SIL=[[18,22],[40,46],[64,68],[88,91]];
+const CAPS=[[1,16,"今日は編集の自動化について"],[23,38,"まず字幕を自動で付けます"],[47,62,"無音部分は自動でカット"],[69,86,"テロップも強調できます"],[92,99,"これで完成です"]];
+const ruler=$('ruler');
+for(let i=0;i<=10;i++){const t=document.createElement('i');t.style.left=(i*10)+'%';t.textContent='00:'+String(i*12).padStart(2,'0');ruler.appendChild(t);}
+// video clips
+CLIPS.forEach((c,i)=>{const d=document.createElement('div');d.className='clip v';d.dataset.i=i;
+  d.style.left=c[0]+'%';d.style.width=(c[1]-c[0])+'%';d.textContent='素材_'+(i+1)+'.mp4';$('laneV').appendChild(d);});
+// caption clips
+CAPS.forEach(c=>{const d=document.createElement('div');d.className='clip cap';
+  d.style.left=c[0]+'%';d.style.width=(c[1]-c[0])+'%';d.textContent=c[2];$('laneCap').appendChild(d);});
+// silence zones on A1 and V1
+SIL.forEach(s=>{['laneA','laneV'].forEach(l=>{const d=document.createElement('div');d.className='silence';
+  d.style.left=s[0]+'%';d.style.width=(s[1]-s[0])+'%';d.textContent='無音';$(l).appendChild(d);});});
+// bgm + se
+const bgm=document.createElement('div');bgm.className='clip bgm';bgm.style.left='0%';bgm.style.width='100%';
+bgm.textContent='BGM.mp3（自動で音量調整済み）';$('laneBgm').appendChild(bgm);
+[22,46,68,91].forEach(p=>{const d=document.createElement('div');d.className='clip se';
+  d.style.left=p+'%';d.style.width='3.4%';d.textContent='SE';$('laneBgm').appendChild(d);});
+// waveform
+function drawWave(cut){
+  const cv=$('wave'),lane=$('laneA');cv.width=lane.clientWidth*2;cv.height=92;
+  const g=cv.getContext('2d');g.fillStyle='#2ecc9e';
+  let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+  const n=220,bw=cv.width/n;
+  for(let i=0;i<n;i++){const p=i/n*100;const sil=SIL.some(s=>p>=s[0]&&p<s[1]);
+    const amp=sil?0.05:0.35+rnd()*0.6;const h=amp*84;
+    g.fillStyle=sil?'#55555f':'#2ecc9e';g.fillRect(i*bw+1,(92-h)/2,bw-2,h);}
+}
+drawWave();addEventListener('resize',drawWave);
+// playhead + timecode
+let phT=0,phOn=true;
+function phLoop(){if(phOn){phT=(phT+0.016)%1;
+  const tl=$('timeline'),lane=$('laneV');
+  const x=lane.getBoundingClientRect().left-tl.getBoundingClientRect().left+lane.clientWidth*phT;
+  $('playhead').style.left=x+'px';
+  const sec=Math.floor(phT*754);$('tc').textContent='00:'+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')+':'+String(Math.floor(phT*3000)%30).padStart(2,'0');}
+  requestAnimationFrame(phLoop);}
+phLoop();
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function log(t,dim){const l=$('log');if(l.querySelector('.dim')&&l.children.length===1)l.innerHTML='';
+  const d=document.createElement('div');if(dim)d.className='dim';d.textContent=t;l.appendChild(d);
+  while(l.children.length>7)l.removeChild(l.firstChild);}
+async function prog(to,ms){const p=$('prog'),from=parseFloat(p.style.width)||0,t0=performance.now();
+  return new Promise(res=>{function s(t){const k=Math.min(1,(t-t0)/ms);
+    p.style.width=(from+(to-from)*k)+'%';if(k<1)requestAnimationFrame(s);else res();}requestAnimationFrame(s);});}
+async function runSubtitle(){
+  $('btnSub').classList.add('active');log('音声を解析中…（Whisper）');await prog(45,1400);
+  log('文字起こし完了：128文を検出');await prog(70,700);
+  const caps=document.querySelectorAll('.clip.cap'),sub=$('subtitle');
+  for(let i=0;i<caps.length;i++){caps[i].classList.add('on');
+    sub.textContent=CAPS[i][2];sub.classList.add('on');await wait(620);}
+  await prog(100,500);log('字幕トラックへ配置完了 ✓');
+  $('btnSub').classList.replace('active','done');checkSaved();}
+async function runSilence(){
+  $('btnSil').classList.add('active');log('無音区間を検出中…');await prog(40,1100);
+  document.querySelectorAll('.silence').forEach(s=>s.classList.add('on'));
+  log('無音 4か所（合計 2分46秒）を検出');await wait(1300);
+  log('カットして詰めています…');await prog(85,900);
+  document.querySelectorAll('.silence').forEach(s=>s.classList.add('cut'));
+  // compress clips contiguously (scale to remaining 84%)
+  let acc=0;const total=CLIPS.reduce((a,c)=>a+(c[1]-c[0]),0);
+  document.querySelectorAll('.clip.v').forEach((d,i)=>{const w=(CLIPS[i][1]-CLIPS[i][0]);
+    d.style.left=acc+'%';d.style.width=w+'%';acc+=w;});
+  document.querySelectorAll('.clip.cap').forEach((d,i)=>{d.style.left=(CAPS[i][0]*0.84)+'%';});
+  $('dur').textContent='09:48';await prog(100,600);
+  log('無音カット完了：12:34 → 09:48 ✓');
+  $('btnSil').classList.replace('active','done');checkSaved();}
+async function runTelop(){
+  $('btnTel').classList.add('active');log('強調ワードを解析中…');await prog(50,1000);
+  document.querySelectorAll('.clip.cap').forEach(c=>{c.classList.add('on','teloped');});
+  $('telop').classList.add('on');await prog(100,800);
+  log('テロップデザインを適用 ✓');
+  $('btnTel').classList.replace('active','done');checkSaved();}
+async function runBgm(){
+  $('btnBgm').classList.add('active');log('シーンを解析してBGMを選定中…');await prog(45,1000);
+  bgm.classList.add('on');await wait(500);
+  const ses=document.querySelectorAll('.clip.se');
+  for(const s of ses){s.classList.add('on');await wait(420);}
+  await prog(100,600);log('BGM・SE配置と音量調整が完了 ✓');
+  $('btnBgm').classList.replace('active','done');checkSaved();}
+function checkSaved(){if(document.querySelectorAll('.btn.done').length>=2)$('saved').classList.add('on');}
+window.__demo={runSubtitle,runSilence,runTelop,runBgm};
+</script></body></html>

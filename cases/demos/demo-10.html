@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<title>配信用画面・パネル デザイン5案デモ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans CJK JP","Hiragino Maru Gothic ProN",sans-serif;background:#241a33;color:#fff}
+#toolbar{display:flex;gap:10px;align-items:center;padding:14px 20px;flex-wrap:wrap;background:#1a1228}
+#toolbar .ttl{font-weight:900;font-size:18px;margin-right:8px}
+#toolbar button{border:2px solid #8f7cc0;background:#2e2148;color:#e9e2ff;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+#toolbar button.on{background:linear-gradient(90deg,#ff7eb6,#a78bfa);color:#fff;border-color:#fff}
+#stageWrap{display:flex;justify-content:center;padding:18px}
+#scaler{position:relative;overflow:hidden;border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.55);flex:none}
+#scene{width:1920px;height:1080px;position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+body.bare #toolbar{display:none}body.bare #stageWrap{padding:0}
+.layer{position:absolute;transition:transform .8s cubic-bezier(.34,1.3,.5,1)}
+.win{border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 44px rgba(40,16,80,.35)}
+.winbar{display:flex;align-items:center;gap:10px;padding:14px 20px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.layer[data-layer=deco]{z-index:5}.layer[data-layer=panels]{z-index:10}.layer[data-layer=char]{z-index:13}.layer[data-layer=chat],.layer[data-layer=game]{z-index:10}.layer[data-layer=topic]{z-index:11}.layer[data-layer=clock]{z-index:12}
+.dot{width:20px;height:20px;border-radius:50%;flex:none}
+.winbar .sp{flex:1}.wbtn{width:34px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900}
+.chatbody{padding:22px 24px;display:flex;flex-direction:column;gap:16px;flex:1}
+.chatinput{margin-top:auto;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.85);border:3px solid rgba(143,124,192,.45);border-radius:999px;padding:12px 20px;color:#8a76ad;font-weight:700}
+.chatinput .send{background:linear-gradient(90deg,#ff7eb6,#a78bfa);color:#fff;border-radius:999px;padding:6px 20px;font-weight:900}
+.msg{border-radius:18px;padding:14px 18px;font-size:26px;line-height:1.45;color:#43355e;box-shadow:0 4px 12px rgba(80,50,140,.12)}
+.msg .nm{display:inline-block;font-size:20px;font-weight:900;color:#fff;border-radius:999px;padding:2px 14px;margin-bottom:6px}
+.clock{border-radius:20px;padding:16px 30px;text-align:center;box-shadow:0 14px 34px rgba(40,16,80,.35)}
+.clock .tm{font-size:64px;font-weight:900;letter-spacing:.06em;line-height:1;color:#fff;text-shadow:0 3px 0 rgba(90,40,140,.35)}
+.clock .dt{font-size:23px;font-weight:800;color:#ffe9f4;letter-spacing:.14em;margin-top:6px}
+.live{display:inline-flex;align-items:center;gap:10px;background:#ff3b6b;color:#fff;font-weight:900;font-size:28px;letter-spacing:.18em;border-radius:999px;padding:10px 26px;box-shadow:0 10px 26px rgba(255,59,107,.5)}
+.live i{width:16px;height:16px;border-radius:50%;background:#fff;display:block}
+.topic{border-radius:16px;padding:16px 28px;box-shadow:0 12px 30px rgba(40,16,80,.3)}
+.topic .lb{font-size:21px;font-weight:900;letter-spacing:.22em}
+.topic .tx{font-family:"Noto Serif CJK JP",serif;font-size:40px;font-weight:700;line-height:1.3}
+.char{border:4px dashed rgba(255,255,255,.85);border-radius:36px;background:rgba(255,255,255,.14);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
+.char .sil{opacity:.92}
+.char .cl{font-size:24px;white-space:nowrap;font-weight:900;letter-spacing:.14em;color:#fff;background:rgba(60,30,110,.55);border-radius:999px;padding:7px 20px;margin:12px 0 20px}
+.gameph{width:100%;height:100%;position:relative;overflow:hidden}
+.taskbar{display:flex;align-items:center;gap:16px;padding:12px 22px;font-weight:900;font-size:24px}
+.panel{width:640px;height:200px;border-radius:24px;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(40,16,80,.35);flex:none}
+.panel .pin{position:absolute;left:22px;top:50%;transform:translateY(-50%)}
+.panel .ptx{position:absolute;left:162px;top:50%;transform:translateY(-50%);right:20px;z-index:2}
+.panel .pt{font-size:40px;white-space:nowrap;font-weight:900;letter-spacing:.03em;line-height:1.1}
+.panel .ps{font-size:22px;white-space:nowrap;font-weight:700;opacity:.92;margin-top:8px;line-height:1.4}
+.lab{position:absolute;font-size:24px;font-weight:900;color:#fff;background:#ff3b6b;border-radius:999px;padding:6px 20px;box-shadow:0 8px 20px rgba(0,0,0,.35);z-index:60;white-space:nowrap}
+</style></head><body>
+<div id="toolbar"><span class="ttl">配信用画面・パネル 5案デモ</span><span id="tbtns"></span>
+<button data-m="chat">雑談画面</button><button data-m="game">ゲーム画面</button><button data-m="panels">Twitchパネル7枚</button>
+<button id="explodeBtn">レイヤー分解</button></div>
+<div id="stageWrap"><div id="scaler"><div id="scene"></div></div></div>
+<script>
+const $=s=>document.querySelector(s);
+function svg(inner,vb){return `<svg viewBox="${vb||'0 0 200 200'}" width="100%" height="100%">${inner}</svg>`}
+const ICON={
+cat:c=>svg(`<path d="M38 78 L30 26 L76 52 Q100 40 124 52 L170 26 L162 78 Q176 104 168 132 Q156 172 100 172 Q44 172 32 132 Q24 104 38 78Z" fill="${c||'#eaf4ff'}" stroke="#7d6bb0" stroke-width="5"/>
+<path d="M44 66 L40 40 L66 54Z" fill="#ffb7d5"/><path d="M156 66 L160 40 L134 54Z" fill="#ffb7d5"/>
+<path d="M58 108 Q70 98 82 108" fill="none" stroke="#4a3a6e" stroke-width="6" stroke-linecap="round"/>
+<path d="M118 108 Q130 98 142 108" fill="none" stroke="#4a3a6e" stroke-width="6" stroke-linecap="round"/>
+<circle cx="70" cy="106" r="24" fill="none" stroke="#e33e5a" stroke-width="5"/><circle cx="130" cy="106" r="24" fill="none" stroke="#e33e5a" stroke-width="5"/><path d="M94 104 Q100 98 106 104" fill="none" stroke="#e33e5a" stroke-width="5"/>
+<path d="M94 132 Q100 138 106 132" fill="none" stroke="#4a3a6e" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="48" cy="130" rx="13" ry="8" fill="#ffc2da"/><ellipse cx="152" cy="130" rx="13" ry="8" fill="#ffc2da"/>`),
+jelly:(a,b)=>svg(`<path d="M100 14 Q168 14 172 84 Q173 108 150 104 Q138 118 124 106 Q112 120 100 107 Q88 120 76 106 Q62 118 50 104 Q27 108 28 84 Q32 14 100 14Z" fill="${a||'#bfe6ff'}" fill-opacity=".88" stroke="${b||'#7d6bb0'}" stroke-width="5"/>
+<ellipse cx="72" cy="52" rx="20" ry="12" fill="#fff" opacity=".65"/>
+<circle cx="82" cy="80" r="5" fill="#4a3a6e"/><circle cx="118" cy="80" r="5" fill="#4a3a6e"/>
+<path d="M92 92 Q100 98 108 92" fill="none" stroke="#4a3a6e" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="62" cy="92" rx="11" ry="7" fill="#ffc2da"/><ellipse cx="138" cy="92" rx="11" ry="7" fill="#ffc2da"/>
+<path d="M56 112 Q44 140 58 162 Q70 182 56 196" fill="none" stroke="${b||'#8f7cc0'}" stroke-width="9" stroke-linecap="round"/>
+<path d="M100 116 Q88 144 102 166 Q114 184 100 198" fill="none" stroke="${a||'#a5d8ff'}" stroke-width="9" stroke-linecap="round"/>
+<path d="M144 112 Q156 140 142 162 Q130 182 144 196" fill="none" stroke="${b||'#8f7cc0'}" stroke-width="9" stroke-linecap="round"/>`),
+burger:()=>svg(`<path d="M28 84 Q34 30 100 30 Q166 30 172 84Z" fill="#f7b955" stroke="#b06a28" stroke-width="5"/>
+<ellipse cx="72" cy="56" rx="9" ry="5" fill="#fff3d6" transform="rotate(-18 72 56)"/><ellipse cx="112" cy="46" rx="9" ry="5" fill="#fff3d6" transform="rotate(14 112 46)"/><ellipse cx="136" cy="66" rx="9" ry="5" fill="#fff3d6" transform="rotate(-10 136 66)"/>
+<path d="M24 92 Q44 108 64 94 Q84 110 104 95 Q124 110 144 94 Q162 106 176 92 L176 104 Q150 120 100 118 Q50 120 24 104Z" fill="#7ed491" stroke="#3f9e5f" stroke-width="4"/>
+<rect x="30" y="112" width="140" height="20" rx="10" fill="#8a4b2a"/>
+<path d="M36 132 L164 132 L150 152 L118 140 L96 156 L70 141 L48 152Z" fill="#ffc93c" stroke="#d99a16" stroke-width="4"/>
+<path d="M30 152 Q100 178 170 152 L166 168 Q100 192 34 168Z" fill="#f7b955" stroke="#b06a28" stroke-width="5"/>`),
+fries:()=>svg(`<g stroke="#d99a16" stroke-width="4"><rect x="52" y="34" width="20" height="86" rx="8" fill="#ffd93c" transform="rotate(-10 62 80)"/><rect x="82" y="20" width="20" height="100" rx="8" fill="#ffe066"/><rect x="112" y="28" width="20" height="92" rx="8" fill="#ffd93c" transform="rotate(9 122 80)"/><rect x="66" y="44" width="18" height="76" rx="8" fill="#ffec99" transform="rotate(-4 75 80)"/><rect x="100" y="44" width="18" height="76" rx="8" fill="#ffec99" transform="rotate(4 109 80)"/></g>
+<path d="M38 92 L162 92 L148 182 Q100 196 52 182Z" fill="#ff5d7e" stroke="#c22e50" stroke-width="5"/>
+<path d="M38 92 Q100 122 162 92 L158 118 Q100 146 42 118Z" fill="#ff87a3"/>
+<circle cx="86" cy="146" r="5" fill="#5b2333"/><circle cx="114" cy="146" r="5" fill="#5b2333"/><path d="M92 158 Q100 164 108 158" fill="none" stroke="#5b2333" stroke-width="5" stroke-linecap="round"/>`),
+drink:()=>svg(`<path d="M118 12 L96 66" stroke="#ff5d7e" stroke-width="15" stroke-linecap="round"/><path d="M118 12 L132 34" stroke="#ff5d7e" stroke-width="15" stroke-linecap="round"/>
+<path d="M48 62 L152 62 L142 184 Q100 196 58 184Z" fill="#bfe6ff" fill-opacity=".75" stroke="#6aa8d8" stroke-width="5"/>
+<path d="M52 96 L148 96 L142 184 Q100 196 58 184Z" fill="#ff87a3"/>
+<circle cx="82" cy="130" r="9" fill="#fff" opacity=".7"/><circle cx="116" cy="156" r="7" fill="#fff" opacity=".7"/><circle cx="104" cy="116" r="6" fill="#fff" opacity=".7"/>
+<rect x="42" y="50" width="116" height="18" rx="9" fill="#fff" stroke="#6aa8d8" stroke-width="4"/>
+<circle cx="88" cy="140" r="5" fill="#5b2333"/><circle cx="114" cy="140" r="5" fill="#5b2333"/>`),
+paw:c=>svg(`<ellipse cx="100" cy="132" rx="46" ry="38" fill="${c||'#ff9ec4'}"/>
+<ellipse cx="42" cy="92" rx="19" ry="26" fill="${c||'#ff9ec4'}" transform="rotate(-22 42 92)"/>
+<ellipse cx="78" cy="66" rx="20" ry="28" fill="${c||'#ff9ec4'}" transform="rotate(-7 78 66)"/>
+<ellipse cx="120" cy="66" rx="20" ry="28" fill="${c||'#ff9ec4'}" transform="rotate(7 120 66)"/>
+<ellipse cx="157" cy="92" rx="19" ry="26" fill="${c||'#ff9ec4'}" transform="rotate(22 157 92)"/>`),
+star:c=>svg(`<path d="M100 6 L118 82 L194 100 L118 118 L100 194 L82 118 L6 100 L82 82Z" fill="${c||'#fff'}"/>`),
+heart:c=>svg(`<path d="M100 178 Q22 116 30 62 Q36 24 74 28 Q94 31 100 52 Q106 31 126 28 Q164 24 170 62 Q178 116 100 178Z" fill="${c||'#ff5d7e'}" stroke="#c22e50" stroke-width="5"/>`)
+};
+function deco(kind,x,y,s,extra){return `<div class="layer" data-layer="deco" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;${extra||''}">${kind}</div>`}
+function stars(n,seed,color){let h='',r=seed;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
+for(let i=0;i<n;i++){const s=14+rnd()*30;h+=`<div class="layer" data-layer="bg" style="left:${rnd()*1880}px;top:${rnd()*880}px;width:${s}px;height:${s}px;opacity:${.45+rnd()*.55}">${ICON.star(color||'#fff')}</div>`}return h}
+function bubbles(n,seed){let h='',r=seed;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
+for(let i=0;i<n;i++){const s=16+rnd()*54;h+=`<div class="layer" data-layer="bg" style="left:${rnd()*1880}px;top:${rnd()*1000}px;width:${s}px;height:${s}px;border:${3+rnd()*3}px solid rgba(200,240,255,.75);border-radius:50%;background:rgba(190,235,255,.16)"></div>`}return h}
+function silhouette(w,h,label){return `<div class="char" style="width:${w}px;height:${h}px">
+<svg class="sil" viewBox="0 0 300 380" style="width:${Math.min(w*.74,h*.8)}px">
+<path d="M104 58 L88 14 L132 40Z" fill="#6a5bb8"/><path d="M196 58 L212 14 L168 40Z" fill="#ff9ec4"/>
+<path d="M150 30 Q226 30 232 122 Q236 196 220 262 L188 262 Q200 190 192 132 Q184 82 150 80 Q116 82 108 132 Q100 190 112 262 L80 262 Q64 196 68 122 Q74 30 150 30Z" fill="#8f7cc0"/>
+<ellipse cx="150" cy="138" rx="54" ry="60" fill="#ffe9f4"/>
+<path d="M96 128 Q104 76 150 74 Q196 76 204 128 Q186 98 164 106 Q150 92 134 106 Q112 98 96 128Z" fill="#8f7cc0"/>
+<path d="M118 146 Q128 138 138 146" fill="none" stroke="#4a3a6e" stroke-width="6" stroke-linecap="round"/>
+<path d="M162 146 Q172 138 182 146" fill="none" stroke="#4a3a6e" stroke-width="6" stroke-linecap="round"/>
+<path d="M140 172 Q150 180 160 172" fill="none" stroke="#c22e50" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="112" cy="166" rx="12" ry="7" fill="#ffc2da"/><ellipse cx="188" cy="166" rx="12" ry="7" fill="#ffc2da"/>
+<rect x="130" y="186" width="40" height="58" rx="16" fill="#ffe9f4"/><path d="M52 380 Q62 244 150 236 Q238 244 248 380Z" fill="#6a5bb8"/>
+<path d="M118 240 Q150 264 182 240 L174 278 Q150 294 126 278Z" fill="#ff9ec4"/></svg>
+<div class="cl">${label||'立ち絵 配置エリア'}</div></div>`}
+const CHAT=[["ねこまんま","#ff7eb6","こんばんは〜！今日もかわいい画面だね"],["くらげファン","#7c9eff","クラゲモチーフ増えてる！"],["ポテト勢","#ffb020","ジャンクフードの話しよう"],["ゆきうさぎ","#9b7ede","猫ちゃんの眼鏡がおそろいなの尊い"],["もちもち","#3ec6a7","初見です！よろしくお願いします"]];
+function chatWin(t,w,h,title,compact){const msgs=CHAT.slice(0,compact?4:5).map(m=>`<div class="msg" style="background:${t.msgBg};${compact?'font-size:23px;padding:11px 15px':''}"><span class="nm" style="background:${m[1]};${compact?'font-size:19px':''}">${m[0]}</span><br>${m[2]}</div>`).join('');
+return `<div class="win" style="width:${w}px;height:${h}px;background:${t.winBg};border:5px solid ${t.winBd}">
+<div class="winbar" style="background:${t.barBg};color:${t.barTx};font-size:${compact?25:29}px">
+<span class="dot" style="background:#ff5d7e"></span><span class="dot" style="background:#ffc93c"></span><span class="dot" style="background:#3ec6a7"></span>
+<span style="margin-left:8px">${title}</span><span class="sp"></span>
+<span class="wbtn" style="background:${t.btnBg};color:${t.barTx}">−</span><span class="wbtn" style="background:${t.btnBg};color:${t.barTx}">□</span><span class="wbtn" style="background:#ff5d7e;color:#fff">×</span></div>
+<div class="chatbody" style="${compact?'padding:16px 18px;gap:12px':''}">${msgs}<div class="chatinput" style="font-size:${compact?21:24}px"><span style="flex:1">コメントを入力…</span><span class="send">送信</span></div></div></div>`}
+function clockLive(t){return `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:16px">
+<div class="clock" style="background:${t.clockBg}"><div class="tm">21:47</div><div class="dt">SAT ・ 12.13</div></div>
+<div class="live"><i></i>LIVE</div></div>`}
+function topicTag(t,txt){return `<div class="topic" style="background:${t.topicBg};border:4px solid ${t.topicBd}">
+<div class="lb" style="color:${t.topicLb}">今日の話題</div><div class="tx" style="color:${t.topicTx}">${txt}</div></div>`}
+function gamePlaceholder(t){return `<div class="gameph" style="background:linear-gradient(180deg,#2b3a8f 0%,#5a4bb0 46%,#c86bb8 78%,#ffb7d5 100%)">
+${stars(26,77,'#fff')}
+<div style="position:absolute;left:70px;top:56px;width:120px;height:120px">${ICON.star('#ffe9a8')}</div>
+<div style="position:absolute;right:110px;top:70px;width:150px;height:150px;opacity:.95">${ICON.jelly('#cfeeff','#a78bfa')}</div>
+<svg viewBox="0 0 1300 300" style="position:absolute;left:0;bottom:0;width:100%"><path d="M0 210 Q220 120 430 185 Q640 250 850 170 Q1080 86 1300 180 L1300 300 L0 300Z" fill="#3a2a6e"/><path d="M0 252 Q300 190 620 240 Q950 292 1300 232 L1300 300 L0 300Z" fill="#2a1e52"/></svg>
+<div style="position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;color:#fff">
+<div style="font-size:64px;font-weight:900;letter-spacing:.1em;text-shadow:0 4px 0 rgba(40,16,80,.5)">GAME SCREEN</div>
+<div style="font-size:30px;font-weight:800;margin-top:12px;background:rgba(40,16,80,.55);border-radius:999px;padding:8px 30px">ゲーム画面はここに配置（四隅に貼らず余白あり）</div></div></div>`}
+const THEMES=[
+{name:"案1 夢の夜空・レトロOS風の窓",desc:"今の画面の世界観を進化。猫にクラゲとジャンクフードを足した推奨案",
+ bg:"linear-gradient(180deg,#8f7cc0 0%,#c99bc4 42%,#f3cdd8 72%,#fdf3e3 100%)",
+ winBg:"rgba(255,251,240,.96)",winBd:"#a78bfa",barBg:"linear-gradient(90deg,#ffe9a8,#ffc2da)",barTx:"#5b4370",btnBg:"rgba(255,255,255,.75)",msgBg:"#ffffff",
+ clockBg:"linear-gradient(135deg,#ff7eb6,#a78bfa)",topicBg:"rgba(226,238,250,.96)",topicBd:"#8fb8dd",topicLb:"#5b84b8",topicTx:"#2e4a7a",
+ panelBg:"linear-gradient(120deg,#a78bfa,#ff7eb6)",panelTx:"#ffffff"},
+{name:"案2 クラゲ水族館",desc:"深い青紫の海にクラゲと泡。猫とバーガーは小さな住人として漂う",
+ bg:"linear-gradient(180deg,#1d2a6e 0%,#3a3f9e 45%,#6a5bb8 78%,#9b7ede 100%)",
+ winBg:"rgba(232,244,255,.95)",winBd:"#6fd3e7",barBg:"linear-gradient(90deg,#6fd3e7,#a78bfa)",barTx:"#1d2a6e",btnBg:"rgba(255,255,255,.8)",msgBg:"#ffffff",
+ clockBg:"linear-gradient(135deg,#4a6fd8,#9b7ede)",topicBg:"rgba(220,242,252,.96)",topicBd:"#6fd3e7",topicLb:"#2e7aa8",topicTx:"#1d4a7a",
+ panelBg:"linear-gradient(120deg,#2b3a8f,#6fd3e7)",panelTx:"#ffffff"},
+{name:"案3 ジャンクフード・ダイナー",desc:"ピンクのダイナーとメニュー表。バーガーとポテトが主役、猫とクラゲは店員",
+ bg:"linear-gradient(180deg,#ffd9e8 0%,#ffb7d5 55%,#ff9ec4 100%)",
+ winBg:"rgba(255,250,238,.97)",winBd:"#ff5d7e",barBg:"linear-gradient(90deg,#ff5d7e,#ffb020)",barTx:"#ffffff",btnBg:"rgba(255,255,255,.35)",msgBg:"#fff5f8",
+ clockBg:"linear-gradient(135deg,#ff5d7e,#ff9a3c)",topicBg:"rgba(255,250,238,.97)",topicBd:"#ffb020",topicLb:"#c2660a",topicTx:"#7a3a10",
+ panelBg:"linear-gradient(120deg,#ff5d7e,#ffb020)",panelTx:"#ffffff"},
+{name:"案4 猫カフェ窓辺",desc:"クリーム色の窓辺と肉球模様。猫ぬいぐるみ風アイコンが案内役",
+ bg:"linear-gradient(180deg,#fdf3e3 0%,#fbe3ee 55%,#f3cdd8 100%)",
+ winBg:"rgba(255,255,255,.97)",winBd:"#e8a2c0",barBg:"linear-gradient(90deg,#f3cdd8,#d9c8f5)",barTx:"#6e4370",btnBg:"rgba(255,255,255,.85)",msgBg:"#fdf3f8",
+ clockBg:"linear-gradient(135deg,#e88bb8,#b79ced)",topicBg:"rgba(255,255,255,.97)",topicBd:"#e8a2c0",topicLb:"#b85c8a",topicTx:"#6e2e52",
+ panelBg:"linear-gradient(120deg,#f0a8c8,#b79ced)",panelTx:"#ffffff"},
+{name:"案5 ピクセルゲーム部屋",desc:"ドット絵とタスクバー。レトロゲームの部屋に三つのモチーフを配置",
+ bg:"linear-gradient(180deg,#241a4a 0%,#3a2a6e 60%,#5a3a8a 100%)",
+ winBg:"rgba(246,242,255,.97)",winBd:"#3ec6a7",barBg:"linear-gradient(90deg,#3a2a6e,#5a3a8a)",barTx:"#c8ffe9",btnBg:"rgba(255,255,255,.18)",msgBg:"#ffffff",
+ clockBg:"linear-gradient(135deg,#3a2a6e,#3ec6a7)",topicBg:"rgba(36,26,74,.95)",topicBd:"#ffc93c",topicLb:"#ffc93c",topicTx:"#ffffff",
+ panelBg:"linear-gradient(120deg,#3a2a6e,#3ec6a7)",panelTx:"#ffffff"}
+];
+function themeDeco(i){
+ if(i===0)return stars(34,13)+
+  `<div class="layer" data-layer="bg" style="left:1560px;top:60px;width:210px;height:210px"><svg viewBox="0 0 200 200"><path d="M138 22 Q74 44 70 104 Q74 164 138 182 Q88 196 46 158 Q4 118 16 70 Q28 20 84 8 Q114 2 138 22Z" fill="#ffe9a8"/></svg></div>`+
+  deco(ICON.jelly('#cfeeff','#a78bfa'),700,90,190)+deco(ICON.jelly('#ffd9ec','#c99bc4'),1720,560,150)+
+  deco(ICON.cat(),680,330,210)+deco(ICON.burger(),1580,800,170)+deco(ICON.fries(),1740,845,130)+
+  `<svg viewBox="0 0 1920 220" style="position:absolute;left:0;bottom:0;width:1920px" data-layer="bg"><path d="M0 150 Q180 70 380 130 Q560 60 760 125 Q960 55 1160 125 Q1360 60 1560 130 Q1760 70 1920 140 L1920 220 L0 220Z" fill="rgba(255,255,255,.85)"/></svg>`;
+ if(i===1)return bubbles(30,29)+stars(14,41,'#cfeeff')+
+  deco(ICON.jelly('#bfe6ff','#6fd3e7'),640,300,150)+deco(ICON.jelly('#ffd9ec','#a78bfa'),1690,330,190)+
+  deco(ICON.jelly('#d9c8f5','#8f7cc0'),820,40,170)+deco(ICON.cat('#dff2ff'),1660,780,210)+
+  deco(ICON.burger(),640,715,165)+deco(ICON.drink(),845,740,135)+
+  `<svg viewBox="0 0 1920 200" style="position:absolute;left:0;bottom:0;width:1920px"><path d="M0 130 Q240 60 480 120 Q720 180 960 115 Q1200 55 1440 120 Q1680 180 1920 110 L1920 200 L0 200Z" fill="rgba(20,30,90,.55)"/></svg>`;
+ if(i===2)return `<div class="layer" data-layer="bg" style="left:0;bottom:0;width:1920px;height:190px;background:repeating-conic-gradient(#fff 0% 25%,#ff87a3 0% 50%) 0 0/96px 96px;opacity:.85"></div>`+
+  deco(ICON.burger(),1620,700,220)+deco(ICON.fries(),878,80,175)+deco(ICON.drink(),1680,400,170)+
+  deco(ICON.cat(),660,90,200)+deco(ICON.jelly('#cfeeff','#ff87a3'),750,695,155)+deco(ICON.heart('#ff5d7e'),635,450,90)+
+  deco(ICON.star('#fff'),1080,60,70)+deco(ICON.star('#ffe9a8'),420,90,56);
+ if(i===3)return `<div class="layer" data-layer="bg" style="left:640px;top:60px;width:760px;height:640px;border:14px solid #e8a2c0;border-radius:380px 380px 28px 28px;background:linear-gradient(180deg,#cfeeff,#fdf3e3)"></div>`+
+  deco(ICON.paw('#f3b8d2'),90,80,120)+deco(ICON.paw('#e8c8f5'),1740,330,120)+deco(ICON.paw('#f3b8d2'),1680,820,110)+
+  deco(ICON.cat(),1580,660,230)+deco(ICON.jelly('#ffe3f0','#e8a2c0'),700,120,170)+
+  deco(ICON.burger(),680,690,180)+deco(ICON.fries(),890,730,140)+deco(ICON.star('#ffc2da'),1240,90,64);
+ return `<div class="layer" data-layer="bg" style="inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 3px,transparent 3px),linear-gradient(90deg,rgba(255,255,255,.07) 3px,transparent 3px);background-size:48px 48px"></div>`+
+  stars(22,53,'#c8ffe9')+deco(ICON.cat('#e6dcff'),1240,55,175)+deco(ICON.jelly('#bfe6ff','#3ec6a7'),700,80,200)+
+  deco(ICON.burger(),690,630,195)+deco(ICON.fries(),905,675,140)+deco(ICON.heart('#ff5d7e'),1115,65,90)+
+  deco(ICON.star('#ffc93c'),1690,430,72)+
+  `<div class="layer" data-layer="deco" style="left:0;bottom:0;width:1920px"><div class="taskbar" style="background:#1a1228;color:#c8ffe9;border-top:5px solid #3ec6a7"><span style="background:#3ec6a7;color:#1a1228;border-radius:10px;padding:6px 22px">▶ START</span><span>CHAT</span><span>GAME</span><span>PANEL</span><span style="flex:1"></span><span>21:47</span></div></div>`;
+}
+function sceneChat(i){const t=THEMES[i];
+ return `<div class="layer" data-layer="bg" style="inset:0;background:${t.bg}"></div>${themeDeco(i)}
+ <div class="layer" data-layer="chat" style="left:56px;top:56px">${chatWin(t,560,968,"CHAT ・ コメント欄")}</div>
+ <div class="layer" data-layer="clock" style="right:64px;top:56px">${clockLive(t)}</div>
+ <div class="layer" data-layer="char" style="left:1060px;top:190px">${silhouette(580,800)}</div>
+ <div class="layer" data-layer="topic" style="left:660px;bottom:64px">${topicTag(t,"猫とクラゲと、夜食の話")}</div>`}
+function gameBgDeco(i){
+ const trio=deco(ICON.cat(),545,908,122)+deco(ICON.jelly('#cfeeff','#a78bfa'),688,898,122)+deco(ICON.burger(),832,916,122)+deco(ICON.fries(),972,928,102);
+ if(i===0)return stars(30,13)+`<div class="layer" data-layer="bg" style="left:1500px;top:36px;width:200px;height:200px"><svg viewBox="0 0 200 200"><path d="M138 22 Q74 44 70 104 Q74 164 138 182 Q88 196 46 158 Q4 118 16 70 Q28 20 84 8 Q114 2 138 22Z" fill="#ffe9a8"/></svg></div>`+trio+
+  `<svg viewBox="0 0 1920 220" style="position:absolute;left:0;bottom:0;width:1920px" data-layer="bg"><path d="M0 150 Q180 70 380 130 Q560 60 760 125 Q960 55 1160 125 Q1360 60 1560 130 Q1760 70 1920 140 L1920 220 L0 220Z" fill="rgba(255,255,255,.85)"/></svg>`;
+ if(i===1)return bubbles(26,29)+stars(12,41,'#cfeeff')+trio;
+ if(i===2)return `<div class="layer" data-layer="bg" style="left:0;bottom:0;width:1920px;height:190px;background:repeating-conic-gradient(#fff 0% 25%,#ff87a3 0% 50%) 0 0/96px 96px;opacity:.85"></div>`+trio;
+ if(i===3)return deco(ICON.paw('#f3b8d2'),1740,330,120)+trio;
+ return `<div class="layer" data-layer="bg" style="inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 3px,transparent 3px),linear-gradient(90deg,rgba(255,255,255,.07) 3px,transparent 3px);background-size:48px 48px"></div>`+stars(20,53,'#c8ffe9')+trio+
+  `<div class="layer" data-layer="deco" style="left:0;bottom:0;width:1920px"><div class="taskbar" style="background:#1a1228;color:#c8ffe9;border-top:5px solid #3ec6a7"><span style="background:#3ec6a7;color:#1a1228;border-radius:10px;padding:6px 22px">▶ START</span><span>CHAT</span><span>GAME</span><span>PANEL</span><span style="flex:1"></span><span>21:47</span></div></div>`;
+}
+function sceneGame(i){const t=THEMES[i];
+ return `<div class="layer" data-layer="bg" style="inset:0;background:${t.bg}"></div>${gameBgDeco(i)}
+ <div class="layer" data-layer="game" style="left:56px;top:84px"><div class="win" style="width:1180px;height:760px;background:${t.winBg};border:5px solid ${t.winBd}">
+ <div class="winbar" style="background:${t.barBg};color:${t.barTx};font-size:27px"><span class="dot" style="background:#ff5d7e"></span><span class="dot" style="background:#ffc93c"></span><span class="dot" style="background:#3ec6a7"></span>
+ <span style="margin-left:8px">GAME ・ プレイ画面</span><span class="sp"></span><span class="wbtn" style="background:${t.btnBg};color:${t.barTx}">−</span><span class="wbtn" style="background:${t.btnBg};color:${t.barTx}">□</span><span class="wbtn" style="background:#ff5d7e;color:#fff">×</span></div>
+ <div style="height:682px">${gamePlaceholder(t)}</div></div></div>
+ <div class="layer" data-layer="chat" style="right:48px;top:236px">${chatWin(t,400,660,"CHAT",true)}</div>
+ <div class="layer" data-layer="clock" style="right:64px;top:44px;transform:scale(.82);transform-origin:top right">${clockLive(t)}</div>
+ <div class="layer" data-layer="char" style="left:1180px;top:590px">${silhouette(280,450)}</div>
+ <div class="layer" data-layer="topic" style="left:96px;bottom:44px">${topicTag(t,"まったりプレイ中")}</div>`}
+const PANELS=[
+["About me","プロフィール",ICON.cat(),"配信内容・自己紹介テキストが入ります"],
+["ルール","配信の約束事",ICON.paw('#ffd9ec'),"コメントのルールはこちら"],
+["X","フォローしてね",ICON.star('#fff'),"@your_account（告知・日常）"],
+["YouTube","アーカイブ・切り抜き",ICON.heart('#ff5d7e'),"チャンネル登録はこちら"],
+["credit","素材・お借りしたもの",ICON.jelly('#cfeeff','#fff'),"イラスト／BGMクレジット"],
+["support","応援ありがとう",ICON.burger(),"サポート・ほしい物リスト"],
+["discord","コミュニティ",ICON.fries(),"サーバー参加はこちらから"]];
+function panelHTML(i,p){const t=THEMES[i];
+ return `<div class="panel" style="background:${t.panelBg};color:${t.panelTx}">
+ <div style="position:absolute;right:-36px;bottom:-52px;width:132px;height:132px;opacity:.16">${ICON.paw('#fff')}</div>
+ <div class="pin" style="width:122px;height:122px">${p[2]}</div>
+ <div class="ptx"><div class="pt">${p[0]} <span style="font-size:26px">${p[1]}</span></div><div class="ps">${p[3]}</div></div></div>`}
+function scenePanels(i){const t=THEMES[i];
+ const cells=PANELS.map(p=>panelHTML(i,p)).join('');
+ return `<div class="layer" data-layer="bg" style="inset:0;background:${t.bg}"></div>${stars(16,97,'rgba(255,255,255,.8)')}
+ <div class="layer" data-layer="panels" style="left:96px;top:52px;width:1728px">
+ <div style="font-size:52px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(60,30,110,.45);margin-bottom:30px">Twitch パネル 7枚セット <span style="font-size:30px">（640×200・正式版は文言差し替え）</span></div>
+ <div style="display:grid;grid-template-columns:640px 640px;gap:30px 56px;justify-content:center">${cells}</div></div>`}
+let cur={theme:0,mode:'chat',explode:false};
+function render(){const s=$('#scene');
+ s.innerHTML=cur.mode==='chat'?sceneChat(cur.theme):cur.mode==='game'?sceneGame(cur.theme):scenePanels(cur.theme);
+ document.querySelectorAll('#toolbar button[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===cur.mode));
+ document.querySelectorAll('#tbtns button').forEach((b,j)=>b.classList.toggle('on',j===cur.theme));
+ if(cur.explode)applyExplode();
+ fit()}
+function applyExplode(){const off={bg:[-20,-14],deco:[26,-22],chat:[-30,16],game:[-30,12],clock:[24,-18],char:[10,10],topic:[-20,36],panels:[0,0]};
+ const labs={chat:'コメント窓レイヤー',game:'ゲーム窓レイヤー',clock:'時計・LIVEレイヤー',char:'立ち絵レイヤー',topic:'話題タグレイヤー'};
+ const labPos={chat:'left:18px;top:-54px',game:'left:18px;top:-54px',char:'left:16px;top:16px',topic:'left:18px;top:-54px',clock:'right:calc(100% + 16px);top:64px'};
+ document.querySelectorAll('#scene .layer[data-layer]').forEach(el=>{const k=el.dataset.layer;const o=off[k]||[0,0];
+  if(k!=='clock')el.style.transform=`translate(${o[0]}px,${o[1]}px)`;
+  el.style.outline='4px dashed rgba(255,59,107,.85)';el.style.outlineOffset='6px';
+  if(labs[k]&&!el.querySelector('.lab')){const l=document.createElement('div');l.className='lab';l.textContent=labs[k];l.style.cssText=(k==='chat'&&el.offsetWidth<500)?'left:-128px;top:-54px':labPos[k];el.appendChild(l)}})}
+function fit(){const bare=document.body.classList.contains('bare');
+ const availW=bare?innerWidth:Math.min(innerWidth-36,1500);
+ const sc=availW/1920;$('#scene').style.transform=`scale(${sc})`;
+ const scEl=$('#scaler');scEl.style.width=(1920*sc)+'px';scEl.style.height=(1080*sc)+'px'}
+addEventListener('resize',fit);
+const q=new URLSearchParams(location.search);
+if(q.get('bare'))document.body.classList.add('bare');
+if(q.get('theme'))cur.theme=+q.get('theme')-1;
+if(q.get('mode'))cur.mode=q.get('mode');
+if(q.get('explode'))cur.explode=true;
+$('#tbtns').innerHTML=THEMES.map((t,i)=>`<button data-t="${i}">${t.name.split(' ')[0]}</button>`).join(' ');
+document.querySelectorAll('#tbtns button').forEach(b=>b.onclick=()=>{cur.theme=+b.dataset.t;render()});
+document.querySelectorAll('#toolbar button[data-m]').forEach(b=>b.onclick=()=>{cur.mode=b.dataset.m;render()});
+$('#explodeBtn').onclick=()=>{cur.explode=!cur.explode;render()};
+window.DEMO={setTheme:i=>{cur.theme=i-1;render()},setMode:m=>{cur.mode=m;render()},
+ setExplode:v=>{cur.explode=!!v;render()},
+ nudge:(layer,dx,dy)=>{document.querySelectorAll(`#scene .layer[data-layer="${layer}"]`).forEach(el=>{el.style.transform=`translate(${dx}px,${dy}px)`})},
+ themes:THEMES.map(t=>({name:t.name,desc:t.desc}))};
+render();
+</script>
+</body></html>
